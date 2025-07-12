@@ -1,11 +1,225 @@
+use anyhow::Result;
+use clap::Parser;
+use serde::{
+    de::{Error, Visitor},
+    Deserialize, Deserializer,
+};
+use std::fs::File;
+use std::io::BufReader;
+
+#[derive(Parser, Debug)]
+struct Args {
+    /// Name of the file to parse
+    filename: String,
+}
+
+struct U64Visitor;
+
+impl<'de> Visitor<'de> for U64Visitor {
+    type Value = u64;
+
+    fn expecting(&self, formatter: &mut std::fmt::Formatter) -> std::fmt::Result {
+        write!(formatter, "a decimal or hex integer")
+    }
+
+    fn visit_str<E>(self, v: &str) -> Result<Self::Value, E>
+    where
+        E: Error,
+    {
+        let original = v.to_ascii_lowercase();
+        let digits = original.trim_start_matches("0x");
+        let radix = if &original == digits {
+            10 // No 0x prefix => decimal
+        } else {
+            16 // 0x prefix present => hex
+        };
+
+        u64::from_str_radix(digits, radix).map_err(|e| {
+            Error::custom(&format!(
+                "Invalid integer (base {}): {} '{}'",
+                radix, e, digits
+            ))
+        })
+    }
+}
+
+#[derive(Debug)]
+struct U32(u32);
+
+impl<'de> Deserialize<'de> for U32 {
+    fn deserialize<D>(deserializer: D) -> Result<Self, D::Error>
+    where
+        D: Deserializer<'de>,
+    {
+        deserializer
+            .deserialize_str(U64Visitor)
+            .map(|n| U32(n as u32))
+    }
+}
+
+#[derive(Debug)]
+struct Usize(usize);
+
+impl<'de> Deserialize<'de> for Usize {
+    fn deserialize<D>(deserializer: D) -> Result<Self, D::Error>
+    where
+        D: Deserializer<'de>,
+    {
+        deserializer
+            .deserialize_str(U64Visitor)
+            .map(|n| Usize(n as usize))
+    }
+}
+
+#[derive(Debug)]
+enum Access {
+    ReadOnly,
+    WriteOnly,
+    ReadWrite,
+}
+
+impl<'de> Deserialize<'de> for Access {
+    fn deserialize<D>(deserializer: D) -> Result<Self, D::Error>
+    where
+        D: Deserializer<'de>,
+    {
+        deserializer.deserialize_str(AccessVisitor)
+    }
+}
+
+struct AccessVisitor;
+
+impl<'de> Visitor<'de> for AccessVisitor {
+    type Value = Access;
+
+    fn expecting(&self, formatter: &mut std::fmt::Formatter) -> std::fmt::Result {
+        write!(formatter, "an Access enum string")
+    }
+
+    fn visit_str<E>(self, v: &str) -> Result<Self::Value, E>
+    where
+        E: serde::de::Error,
+    {
+        match v {
+            "read-only" => Ok(Access::ReadOnly),
+            "write-only" => Ok(Access::WriteOnly),
+            "read-write" => Ok(Access::ReadWrite),
+            _ => Err(Error::custom(&format!("Invalid access value: {}", v))),
+        }
+    }
+}
+
+#[derive(Deserialize, Debug)]
+#[serde(rename_all = "camelCase")]
+struct AddressBlock {
+    offset: Usize,
+    size: Usize,
+    usage: String,
+}
+
+#[derive(Deserialize, Debug)]
+#[serde(rename_all = "camelCase")]
+struct Interrupt {
+    name: String,
+    description: String,
+    value: U32,
+}
+
+#[derive(Deserialize, Debug)]
+#[serde(rename_all = "camelCase")]
+struct Field {
+    name: String,
+    description: String,
+    bit_offset: usize,
+    bit_width: usize,
+}
+
+#[derive(Deserialize, Debug)]
+struct Fields {
+    #[serde(rename = "field")]
+    fields: Vec<Field>,
+}
+
+#[derive(Deserialize, Debug)]
+#[serde(rename_all = "camelCase")]
+struct Register {
+    name: String,
+    display_name: String,
+    description: String,
+    addressOffset: Usize,
+    size: Usize,
+    access: Option<Access>,
+    reset_value: U32,
+}
+
+#[derive(Deserialize, Debug)]
+struct Registers {
+    #[serde(rename = "register")]
+    registers: Vec<Register>,
+}
+
+#[derive(Deserialize, Debug)]
+#[serde(rename_all = "camelCase")]
+struct Peripheral {
+    name: String,
+
+    description: Option<String>,
+
+    group_name: Option<String>,
+
+    base_address: Option<U32>,
+
+    address_block: Option<AddressBlock>,
+
+    interrupt: Option<Vec<Interrupt>>,
+
+    registers: Option<Registers>,
+}
+
+#[derive(Deserialize, Debug)]
+struct Peripherals {
+    #[serde(rename = "peripheral")]
+    peripherals: Vec<Peripheral>,
+}
+
+#[derive(Deserialize, Debug)]
+#[serde(rename_all = "camelCase")]
+struct Device {
+    name: String,
+
+    version: String,
+
+    description: String,
+
+    // XXX(RLB) Omitted:
+    // cpu
+    // addressUnitBits
+    // width
+    // size
+    // reset_value
+    // reset_mask
+    peripherals: Peripherals,
+}
+
+fn main() -> Result<()> {
+    let args = Args::parse();
+
+    let file = File::open(&args.filename)?;
+    let reader = BufReader::new(file);
+    let device: Device = serde_xml_rs::from_reader(reader)?;
+
+    println!("device: {:?}", device);
+
+    Ok(())
+}
+
+/*
+
 use std::env;
 use std::fs::File;
 use std::io::BufReader;
 use xml::reader::{EventReader, XmlEvent};
 
-//use std::num;
-
-//use num_traits::Num;
 
 use convert_case::{Case, Casing};
 
@@ -356,3 +570,4 @@ fn main() {
         eprintln!("Error: {}", err);
     }
 }
+*/
