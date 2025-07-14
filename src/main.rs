@@ -6,7 +6,6 @@ use serde::{
     de::{Error, Visitor},
     Deserialize, Deserializer,
 };
-use std::convert::TryFrom;
 use std::fs::File;
 use std::io::BufReader;
 
@@ -15,10 +14,22 @@ struct Args {
     filename: String,
 }
 
-struct U64Visitor;
+#[derive(Debug)]
+struct U32(u32);
 
-impl Visitor<'_> for U64Visitor {
-    type Value = u64;
+impl<'de> Deserialize<'de> for U32 {
+    fn deserialize<D>(deserializer: D) -> Result<Self, D::Error>
+    where
+        D: Deserializer<'de>,
+    {
+        deserializer.deserialize_str(U32Visitor)
+    }
+}
+
+struct U32Visitor;
+
+impl Visitor<'_> for U32Visitor {
+    type Value = U32;
 
     fn expecting(&self, formatter: &mut std::fmt::Formatter) -> std::fmt::Result {
         write!(formatter, "a decimal or hex integer")
@@ -36,40 +47,14 @@ impl Visitor<'_> for U64Visitor {
             16 // 0x prefix present => hex
         };
 
-        u64::from_str_radix(digits, radix).map_err(|e| {
-            Error::custom(format!(
-                "Invalid integer (base {}): {} '{}'",
-                radix, e, digits
-            ))
-        })
-    }
-}
-
-#[derive(Debug)]
-struct U32(u32);
-
-impl<'de> Deserialize<'de> for U32 {
-    fn deserialize<D>(deserializer: D) -> Result<Self, D::Error>
-    where
-        D: Deserializer<'de>,
-    {
-        deserializer
-            .deserialize_str(U64Visitor)
-            .map(|n| U32(u32::try_from(n).unwrap()))
-    }
-}
-
-#[derive(Debug)]
-struct Usize(usize);
-
-impl<'de> Deserialize<'de> for Usize {
-    fn deserialize<D>(deserializer: D) -> Result<Self, D::Error>
-    where
-        D: Deserializer<'de>,
-    {
-        deserializer
-            .deserialize_str(U64Visitor)
-            .map(|n| Usize(usize::try_from(n).unwrap()))
+        u32::from_str_radix(digits, radix)
+            .map(|n| U32(n))
+            .map_err(|e| {
+                Error::custom(format!(
+                    "Invalid integer (base {}): {} '{}'",
+                    radix, e, digits
+                ))
+            })
     }
 }
 
@@ -159,7 +144,7 @@ struct Fields {
 #[serde(rename_all = "camelCase")]
 struct Register {
     name: String,
-    address_offset: Usize,
+    address_offset: U32,
     // size: Usize, // TODO: Do something with this
     access: Option<Access>,
     fields: Fields,
@@ -175,8 +160,8 @@ impl ToTokens for Register {
 
         tokens.extend(quote! {
             /// #display_name
-            mod #name {
-                use crate::Field;
+            pub mod #name {
+                use crate::*;
 
                 const ADDR: u32 = super::BASE_ADDR + #address_offset;
 
@@ -215,7 +200,7 @@ impl ToTokens for Peripheral {
         let registers = registers.registers.iter();
 
         tokens.extend(quote! {
-            mod #name {
+            pub mod #name {
                 const BASE_ADDR: u32 = #base_addr;
 
                 #(#registers)*
@@ -237,24 +222,28 @@ struct Device {
 }
 
 const PRELUDE: &str = "
-struct ReadOnly;
-struct WriteOnly;
-struct ReadWrite;
+#![allow(non_snake_case)]
+#![allow(non_camel_case_types)]
+#![allow(clippy::identity_op)]
 
-trait FromU32 {
-    fn from(x: u32) -> Self;
+pub struct ReadOnly;
+pub struct WriteOnly;
+pub struct ReadWrite;
+
+pub trait FromU32 {
+    fn from_u32(x: u32) -> Self;
 }
 
 impl FromU32 for bool {
-    fn from(x: u32) -> Self { x != 0 }
+    fn from_u32(x: u32) -> Self { x != 0 }
 }
 
 impl FromU32 for u8 {
-    fn from(x: u32) -> Self { x as Self }
+    fn from_u32(x: u32) -> Self { x as Self }
 }
 
 impl FromU32 for u16 {
-    fn from(x: u32) -> Self { x as Self }
+    fn from_u32(x: u32) -> Self { x as Self }
 }
 
 #[derive(Default)]
@@ -273,9 +262,9 @@ impl<T, const ADDR: u32, const OFF: usize, const W: usize> Field<T, ADDR, OFF, {
 where
     T: FromU32,
 {
-    fn read(t: T) -> T {
+    pub fn read() -> T {
         let raw = unsafe { Self::ADDRESS.read_volatile() };
-        T::from((raw & Self::MASK) >> Self::OFFSET)
+        T::from_u32((raw & Self::MASK) >> Self::OFFSET)
     }
 }
 
@@ -283,7 +272,7 @@ impl<T, const ADDR: u32, const OFF: usize, const W: usize> Field<T, ADDR, OFF, {
 where
     u32: From<T>,
 {
-    fn write(t: T) {
+    pub fn write(t: T) {
         // TODO: Enforce a critical section around this
         let v = u32::from(t) << Self::OFFSET;
         let curr = unsafe { Self::ADDRESS.read_volatile() };
@@ -294,14 +283,15 @@ where
 
 impl<T, const ADDR: u32, const OFF: usize, const W: usize> Field<T, ADDR, OFF, { W }, ReadWrite>
 where
+    T: FromU32,
     u32: From<T>,
 {
-    fn read(t: T) -> T {
+    pub fn read() -> T {
         let raw = unsafe { Self::ADDRESS.read_volatile() };
-        T::from((raw & Self::MASK) >> Self::OFFSET)
+        T::from_u32((raw & Self::MASK) >> Self::OFFSET)
     }
 
-    fn write(t: T) {
+    pub fn write(t: T) {
         // TODO: Enforce a critical section around this
         let v = u32::from(t) << Self::OFFSET;
         let curr = unsafe { Self::ADDRESS.read_volatile() };
