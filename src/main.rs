@@ -214,10 +214,24 @@ fn parse_xml_with_xml_rs(
                         if name == "TIM1" {
                             name = "TIM_ADV".to_string();
                         }
+                        if name == "TIM8" {
+                            name = "TIM_ADV".to_string();
+                        }
 
                         if name == "TIM2" {
                             name = "TIM_GEN".to_string();
                         }
+                        if name == "TIM3" {
+                            name = "TIM_GEN".to_string();
+                        }
+                        if name == "TIM4" {
+                            name = "TIM_GEN".to_string();
+                        }
+                        if name == "TIM5" {
+                            name = "TIM_GEN".to_string();
+                        }
+                      
+
                         if name == "GPIOA" {
                             name = "GPIO".to_string();
                         }
@@ -226,6 +240,21 @@ fn parse_xml_with_xml_rs(
                         }
                         if name == "GPIOC" {
                             name = "GPIO".to_string();
+                        }
+                        if name == "GPIOD" {
+                            name = "GPIO".to_string();
+                        }
+
+
+
+                        if name == "I2C3" {
+                            name = "I2C".to_string();
+                        }
+                        if name == "I2C3" {
+                            name = "I2C".to_string();
+                        }
+                        if name == "I2C3" {
+                            name = "I2C".to_string();
                         }
 
                         //reg_name = name.to_ascii_uppercase().clone() + "Reg";
