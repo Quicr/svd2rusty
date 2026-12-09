@@ -262,6 +262,17 @@ fn parse_xml_with_xml_rs(
                             name = "I2C".to_string();
                         }
 
+                        if name == "SPI1" {
+                            name = "SPI".to_string();
+                        }
+                        
+                        if name == "I2S2EXT" {
+                            name = "SPI".to_string();
+                        }
+                        if name == "I2S3EXT" {
+                            name = "SPI".to_string();
+                        }
+
                         //reg_name = name.to_ascii_uppercase().clone() + "Reg";
                         reg_name = name.to_case(Case::Pascal).clone() + "Reg";
 
