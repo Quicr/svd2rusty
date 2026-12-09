@@ -10,7 +10,7 @@ all:
 	      RCC FLASH WWDG DBG \
 	      -USART6 +USART1 +USART2 \
 	      TIM1 TIM2 +TIM3 +TIM4 \
-	      SPI1 \
+	      SPI1 +I2S3 \
 	      DMA2 +DMA1 \
 	      GPIOA +GPIOB +GPIOC +GPIOD \
 	      I2C3 +I2C1  \
