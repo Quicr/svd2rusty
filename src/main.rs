@@ -208,9 +208,14 @@ fn parse_xml_with_xml_rs(
                         if name == "USART6" {
                             name = "USART".to_string();
                         }
+
+                        if name == "DMA1" {
+                            name = "DMA".to_string();
+                        }
                         if name == "DMA2" {
                             name = "DMA".to_string();
                         }
+
                         if name == "TIM1" {
                             name = "TIM_ADV".to_string();
                         }
@@ -230,7 +235,7 @@ fn parse_xml_with_xml_rs(
                         if name == "TIM5" {
                             name = "TIM_GEN".to_string();
                         }
-                      
+
 
                         if name == "GPIOA" {
                             name = "GPIO".to_string();
@@ -247,10 +252,10 @@ fn parse_xml_with_xml_rs(
 
 
 
-                        if name == "I2C3" {
+                        if name == "I2C1" {
                             name = "I2C".to_string();
                         }
-                        if name == "I2C3" {
+                        if name == "I2C2" {
                             name = "I2C".to_string();
                         }
                         if name == "I2C3" {
