@@ -6,7 +6,7 @@ all:
 	- mkdir -p gen
 	cargo build 
 	cargo run STM32F0x2.svd  RCC FLASH WWDG DBGMCU USART1 +USART2 GPIOA +GPIOB  | rustfmt  > gen/svd_stm32f0x2.rs
-	cargo run STM32F405.svd  \
+	cargo run -- --isr STM32F405.svd  \
 	      RCC FLASH WWDG DBG \
 	      -USART6 +USART1# +USART2# \
 	      TIM1# TIM2# +TIM3 +TIM4 \
