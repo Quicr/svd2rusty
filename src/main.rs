@@ -1,4 +1,4 @@
-use std::collections::HashSet;
+use std::collections::{BTreeMap, HashSet};
 use std::env;
 use std::fs::File;
 use std::io::BufReader;
@@ -400,11 +400,142 @@ fn parse_xml_with_xml_rs(
     Ok(())
 }
 
+/// Finds every interrupt in the SVD file, for all peripherals, keyed by interrupt number.
+fn collect_interrupts(
+    file_path: &str,
+) -> Result<BTreeMap<usize, String>, Box<dyn std::error::Error>> {
+    let parser = EventReader::new(BufReader::new(File::open(file_path)?));
+
+    let mut interrupts = BTreeMap::new();
+    let mut inside_interrupt = false;
+    let mut element = String::new();
+    let mut name = String::new();
+
+    for event in parser {
+        match event? {
+            XmlEvent::StartElement { name: tag, .. } => {
+                if tag.local_name == "interrupt" {
+                    inside_interrupt = true;
+                }
+                element = tag.local_name;
+            }
+            XmlEvent::EndElement { name: tag } => {
+                if tag.local_name == "interrupt" {
+                    inside_interrupt = false;
+                }
+                element.clear();
+            }
+            XmlEvent::Characters(content) if inside_interrupt => match element.as_str() {
+                "name" => name = content,
+                "value" => {
+                    let number: usize = content.trim().parse()?;
+                    // Shared interrupts are listed under several peripherals
+                    if let Some(other) = interrupts.insert(number, name.clone()) {
+                        if other != name {
+                            return Err(format!(
+                                "interrupt {} is named both {} and {}",
+                                number, other, name
+                            )
+                            .into());
+                        }
+                    }
+                }
+                _ => (),
+            },
+            _ => (),
+        }
+    }
+
+    Ok(interrupts)
+}
+
+/// Converts an SVD interrupt name to its handler name, so DMA2_Stream0 is ISRDma2Stream0.
+fn isr_name(interrupt: &str) -> String {
+    let mut result = "ISR".to_string();
+    for part in interrupt.split('_') {
+        // Keep the _ between two numbers, so EXTI9_5 does not turn into ISRExti95
+        if result.ends_with(|c: char| c.is_ascii_digit())
+            && part.starts_with(|c: char| c.is_ascii_digit())
+        {
+            result.push('_');
+        }
+        result += &part.to_case(Case::Pascal);
+    }
+    result
+}
+
+/// Generates the vector table, with a weak default for each handler.
+fn print_isr_table(file_path: &str) -> Result<(), Box<dyn std::error::Error>> {
+    let interrupts = collect_interrupts(file_path)?;
+    let Some(last) = interrupts.keys().next_back() else {
+        return Err("no interrupts found in the SVD file".into());
+    };
+
+    println!("");
+    println!("/// Interrupt vector table, starting at interrupt 0.");
+    println!("///");
+    println!("/// Each handler is a weak symbol that goes to ISRDefault. To handle an interrupt,");
+    println!("/// define a function with the same name in a different crate from this file:");
+    println!("///");
+    println!("/// ```ignore");
+    println!("/// #[unsafe(no_mangle)]");
+    println!("/// pub extern \"C\" fn {}() {{}}", isr_name(&interrupts[last]));
+    println!("/// ```");
+    println!("pub mod ISR {{");
+    println!("    core::arch::global_asm!(");
+    // The aliases only work if ISRDefault is in the same object file, so define it here
+    for line in [
+        ".pushsection .text.ISRDefault,\\\"ax\\\",%progbits",
+        ".global ISRDefault",
+        ".type ISRDefault,%function",
+        ".thumb_func",
+        "ISRDefault: b .",
+        ".size ISRDefault, . - ISRDefault",
+        ".popsection",
+    ] {
+        println!("        \"{}\",", line);
+    }
+    for name in interrupts.values() {
+        let isr = isr_name(name);
+        println!("        \".weak {}\",", isr);
+        println!("        \".thumb_set {}, ISRDefault\",", isr);
+    }
+    println!("    );");
+    println!("");
+    println!("    unsafe extern \"C\" {{");
+    println!("        fn ISRDefault();");
+    for name in interrupts.values() {
+        println!("        fn {}();", isr_name(name));
+    }
+    println!("    }}");
+    println!("");
+    println!("    #[unsafe(link_section = \".vector_table.interrupts\")]");
+    println!("    #[unsafe(no_mangle)]");
+    println!(
+        "    pub static __INTERRUPTS: [unsafe extern \"C\" fn(); {}] = [",
+        last + 1
+    );
+    for number in 0..=*last {
+        match interrupts.get(&number) {
+            Some(name) => println!("        {}, // {}", isr_name(name), number),
+            None => println!("        ISRDefault, // {} is not in the SVD file", number),
+        }
+    }
+    println!("    ];");
+    println!("}}");
+
+    Ok(())
+}
+
 fn main() {
-    let args: Vec<String> = env::args().collect();
+    let mut args: Vec<String> = env::args().collect();
+
+    // --isr asks for the interrupt vector table
+    let wants_isr_table = args.iter().any(|a| a == "--isr");
+    args.retain(|a| a != "--isr");
 
     if args.len() < 2 {
-        eprintln!("Usage: {} <file_path> [+|-]<peripheral>[#] ...", args[0]);
+        eprintln!("Usage: {} [--isr] <file_path> [+|-]<peripheral>[#] ...", args[0]);
         std::process::exit(1);
     }
 
@@ -451,5 +582,12 @@ fn main() {
             eprintln!("Error: {}", err);
         }
         println!("}}");
+    }
+
+    if wants_isr_table {
+        if let Err(err) = print_isr_table(file_path) {
+            eprintln!("Error: {}", err);
+            std::process::exit(1);
+        }
     }
 }
