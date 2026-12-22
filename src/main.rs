@@ -464,12 +464,41 @@ fn isr_name(interrupt: &str) -> String {
     result
 }
 
+/// Reads the device name, such as STM32F405, from the SVD file.
+fn device_name(file_path: &str) -> Result<String, Box<dyn std::error::Error>> {
+    let parser = EventReader::new(BufReader::new(File::open(file_path)?));
+
+    // The cpu, peripherals and so on have a <name> too, so only take <device><name>
+    let mut path = Vec::new();
+
+    for event in parser {
+        match event? {
+            XmlEvent::StartElement { name: tag, .. } => path.push(tag.local_name),
+            XmlEvent::EndElement { .. } => {
+                path.pop();
+            }
+            XmlEvent::Characters(content) if path == ["device", "name"] => {
+                return Ok(content.trim().to_string());
+            }
+            _ => (),
+        }
+    }
+
+    Err("no device name found in the SVD file".into())
+}
+
 /// Generates the vector table, with a weak default for each handler.
 fn print_isr_table(file_path: &str) -> Result<(), Box<dyn std::error::Error>> {
     let interrupts = collect_interrupts(file_path)?;
     let Some(last) = interrupts.keys().next_back() else {
         return Err("no interrupts found in the SVD file".into());
     };
+
+    let mut feature = device_name(file_path)?.to_lowercase();
+    // The F0x2 SVD covers a family, but the feature names the part we use
+    if feature == "stm32f0x2" {
+        feature = "stm32f072".to_string();
+    }
 
     println!("");
     println!("/// Interrupt vector table, starting at interrupt 0.");
@@ -481,6 +510,10 @@ fn print_isr_table(file_path: &str) -> Result<(), Box<dyn std::error::Error>> {
     println!("/// #[unsafe(no_mangle)]");
     println!("/// pub extern \"C\" fn {}() {{}}", isr_name(&interrupts[last]));
     println!("/// ```");
+    println!(
+        "#[cfg(all(target_arch = \"arm\", target_os = \"none\", feature = \"{}\"))]",
+        feature
+    );
     println!("pub mod ISR {{");
     println!("    core::arch::global_asm!(");
     // The aliases only work if ISRDefault is in the same object file, so define it here
@@ -489,7 +522,10 @@ fn print_isr_table(file_path: &str) -> Result<(), Box<dyn std::error::Error>> {
         ".global ISRDefault",
         ".type ISRDefault,%function",
         ".thumb_func",
-        "ISRDefault: b .",
+        "ISRDefault:",
+        "ldr r0, =Default_Handler",
+        "bx r0",
+        ".ltorg",
         ".size ISRDefault, . - ISRDefault",
         ".popsection",
     ] {
@@ -511,6 +547,7 @@ fn print_isr_table(file_path: &str) -> Result<(), Box<dyn std::error::Error>> {
     println!("");
     println!("    #[unsafe(link_section = \".vector_table.interrupts\")]");
     println!("    #[unsafe(no_mangle)]");
+    println!("    #[used]");
     println!(
         "    pub static __INTERRUPTS: [unsafe extern \"C\" fn(); {}] = [",
         last + 1
