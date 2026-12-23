@@ -37,6 +37,166 @@ xs:noNamespaceSchemaLocation="CMSIS-SVD_Schema_1_1.xsd">
   <resetValue>0x0</resetValue>
   <resetMask>0xFFFFFFFF</resetMask>
   <peripherals>
+      <peripheral>
+        <name>FPU</name>
+        <description>Floating point unit</description>
+        <groupName>FPU</groupName>
+        <baseAddress>0xE000EF34</baseAddress>
+        <addressBlock>
+          <offset>0x0</offset>
+          <size>0xC</size>
+          <usage>registers</usage>
+        </addressBlock>
+        <registers>
+          <register>
+            <name>FPCCR</name>
+            <displayName>FPCCR</displayName>
+            <description>Floating-point context control register</description>
+            <addressOffset>0x0</addressOffset>
+            <size>0x20</size>
+            <access>read-write</access>
+            <resetValue>0xC0000000</resetValue>
+            <fields>
+              <field>
+                <name>LSPACT</name>
+                <description>Lazy state preservation is active</description>
+                <bitOffset>0</bitOffset>
+                <bitWidth>1</bitWidth>
+              </field>
+              <field>
+                <name>USER</name>
+                <description>Privilege level was user when the stack frame was allocated</description>
+                <bitOffset>1</bitOffset>
+                <bitWidth>1</bitWidth>
+              </field>
+              <field>
+                <name>THREAD</name>
+                <description>Mode was Thread mode when the stack frame was allocated</description>
+                <bitOffset>3</bitOffset>
+                <bitWidth>1</bitWidth>
+              </field>
+              <field>
+                <name>HFRDY</name>
+                <description>HardFault could be set pending when the stack frame was allocated</description>
+                <bitOffset>4</bitOffset>
+                <bitWidth>1</bitWidth>
+              </field>
+              <field>
+                <name>MMRDY</name>
+                <description>MemManage could be set pending when the stack frame was allocated</description>
+                <bitOffset>5</bitOffset>
+                <bitWidth>1</bitWidth>
+              </field>
+              <field>
+                <name>BFRDY</name>
+                <description>BusFault could be set pending when the stack frame was allocated</description>
+                <bitOffset>6</bitOffset>
+                <bitWidth>1</bitWidth>
+              </field>
+              <field>
+                <name>MONRDY</name>
+                <description>DebugMonitor could be set pending when the stack frame was allocated</description>
+                <bitOffset>8</bitOffset>
+                <bitWidth>1</bitWidth>
+              </field>
+              <field>
+                <name>LSPEN</name>
+                <description>Enable automatic lazy state preservation</description>
+                <bitOffset>30</bitOffset>
+                <bitWidth>1</bitWidth>
+              </field>
+              <field>
+                <name>ASPEN</name>
+                <description>Enable automatic state preservation</description>
+                <bitOffset>31</bitOffset>
+                <bitWidth>1</bitWidth>
+              </field>
+            </fields>
+          </register>
+          <register>
+            <name>FPCAR</name>
+            <displayName>FPCAR</displayName>
+            <description>Floating-point context address register</description>
+            <addressOffset>0x4</addressOffset>
+            <size>0x20</size>
+            <access>read-write</access>
+            <resetValue>0x00000000</resetValue>
+            <fields>
+              <field>
+                <name>ADDRESS</name>
+                <description>Bits 31:3 of the address of the unpopulated floating-point register space</description>
+                <bitOffset>3</bitOffset>
+                <bitWidth>29</bitWidth>
+              </field>
+            </fields>
+          </register>
+          <register>
+            <name>FPDSCR</name>
+            <displayName>FPDSCR</displayName>
+            <description>Floating-point default status control register</description>
+            <addressOffset>0x8</addressOffset>
+            <size>0x20</size>
+            <access>read-write</access>
+            <resetValue>0x00000000</resetValue>
+            <fields>
+              <field>
+                <name>RMode</name>
+                <description>Default value for FPSCR.RMode</description>
+                <bitOffset>22</bitOffset>
+                <bitWidth>2</bitWidth>
+              </field>
+              <field>
+                <name>FZ</name>
+                <description>Default value for FPSCR.FZ</description>
+                <bitOffset>24</bitOffset>
+                <bitWidth>1</bitWidth>
+              </field>
+              <field>
+                <name>DN</name>
+                <description>Default value for FPSCR.DN</description>
+                <bitOffset>25</bitOffset>
+                <bitWidth>1</bitWidth>
+              </field>
+              <field>
+                <name>AHP</name>
+                <description>Default value for FPSCR.AHP</description>
+                <bitOffset>26</bitOffset>
+                <bitWidth>1</bitWidth>
+              </field>
+            </fields>
+          </register>
+        </registers>
+      </peripheral>
+      <peripheral>
+        <name>FPU_CPACR</name>
+        <description>Floating point unit CPACR</description>
+        <groupName>FPU</groupName>
+        <baseAddress>0xE000ED88</baseAddress>
+        <addressBlock>
+          <offset>0x0</offset>
+          <size>0x4</size>
+          <usage>registers</usage>
+        </addressBlock>
+        <registers>
+          <register>
+            <name>CPACR</name>
+            <displayName>CPACR</displayName>
+            <description>Coprocessor access control register</description>
+            <addressOffset>0x0</addressOffset>
+            <size>0x20</size>
+            <access>read-write</access>
+            <resetValue>0x00000000</resetValue>
+            <fields>
+              <field>
+                <name>CP</name>
+                <description>Access privileges for coprocessors 10 and 11</description>
+                <bitOffset>20</bitOffset>
+                <bitWidth>4</bitWidth>
+              </field>
+            </fields>
+          </register>
+        </registers>
+      </peripheral>
     <peripheral>
       <name>RNG</name>
       <description>Random number generator</description>
