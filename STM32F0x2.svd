@@ -1,16 +1,15 @@
 <?xml version="1.0" encoding="utf-8" standalone="no"?>
-<device schemaVersion="1.1"
-xmlns:xs="http://www.w3.org/2001/XMLSchema-instance"
-xs:noNamespaceSchemaLocation="CMSIS-SVD_Schema_1_1.xsd">
-  <cpu>                                                           <!-- details about the cpu embedded in the device -->
+<device xmlns:xs="http://www.w3.org/2001/XMLSchema-instance" schemaVersion="1.1" xs:noNamespaceSchemaLocation="CMSIS-SVD_Schema_1_1.xsd">
+  <cpu>
+    <!-- details about the cpu embedded in the device -->
     <name>CM0</name>
     <revision>r1p1</revision>
     <endian>little</endian>
     <fpuPresent>false</fpuPresent>
     <mpuPresent>false</mpuPresent>
-	<vtorPresent>true</vtorPresent>
+    <vtorPresent>true</vtorPresent>
     <nvicPrioBits>2</nvicPrioBits>
-	<vendorSystickConfig>false</vendorSystickConfig>
+    <vendorSystickConfig>false</vendorSystickConfig>
   </cpu>
   <name>STM32F0x2</name>
   <version>1.0</version>
@@ -51,7 +50,7 @@ xs:noNamespaceSchemaLocation="CMSIS-SVD_Schema_1_1.xsd">
               <description>Data register bits</description>
               <bitOffset>0</bitOffset>
               <bitWidth>32</bitWidth>
-			  <writeConstraint>
+              <writeConstraint>
                 <range>
                   <minimum>0</minimum>
                   <maximum>4294967295</maximum>
@@ -75,7 +74,7 @@ xs:noNamespaceSchemaLocation="CMSIS-SVD_Schema_1_1.xsd">
               bits</description>
               <bitOffset>0</bitOffset>
               <bitWidth>8</bitWidth>
-			  <writeConstraint>
+              <writeConstraint>
                 <range>
                   <minimum>0</minimum>
                   <maximum>255</maximum>
@@ -98,7 +97,7 @@ xs:noNamespaceSchemaLocation="CMSIS-SVD_Schema_1_1.xsd">
               <description>reset bit</description>
               <bitOffset>0</bitOffset>
               <bitWidth>1</bitWidth>
-			  <enumeratedValues>
+              <enumeratedValues>
                 <name>RESET</name>
                 <usage>write</usage>
                 <enumeratedValue>
@@ -113,9 +112,9 @@ xs:noNamespaceSchemaLocation="CMSIS-SVD_Schema_1_1.xsd">
               <description>Polynomial size</description>
               <bitOffset>3</bitOffset>
               <bitWidth>2</bitWidth>
-			  <enumeratedValues>
+              <enumeratedValues>
                 <name>SIZE</name>
-				<usage>read-write</usage>
+                <usage>read-write</usage>
                 <enumeratedValue>
                   <name>32bits</name>
                   <description>32 bit polynomial.</description>
@@ -143,9 +142,9 @@ xs:noNamespaceSchemaLocation="CMSIS-SVD_Schema_1_1.xsd">
               <description>Reverse input data</description>
               <bitOffset>5</bitOffset>
               <bitWidth>2</bitWidth>
-			  <enumeratedValues>
+              <enumeratedValues>
                 <name>INPUTREVERSE</name>
-				<usage>read-write</usage>
+                <usage>read-write</usage>
                 <enumeratedValue>
                   <name>NoReverse</name>
                   <description>Bit order not affected.</description>
@@ -173,7 +172,7 @@ xs:noNamespaceSchemaLocation="CMSIS-SVD_Schema_1_1.xsd">
               <description>Reverse output data</description>
               <bitOffset>7</bitOffset>
               <bitWidth>1</bitWidth>
-			  <enumeratedValues>
+              <enumeratedValues>
                 <name>OUTPUTREVERSE</name>
                 <enumeratedValue>
                   <name>NoReverse</name>
@@ -204,7 +203,7 @@ xs:noNamespaceSchemaLocation="CMSIS-SVD_Schema_1_1.xsd">
               value</description>
               <bitOffset>0</bitOffset>
               <bitWidth>32</bitWidth>
-			  <writeConstraint>
+              <writeConstraint>
                 <range>
                   <minimum>0</minimum>
                   <maximum>4294967295</maximum>
@@ -586,7 +585,7 @@ xs:noNamespaceSchemaLocation="CMSIS-SVD_Schema_1_1.xsd">
                   <description>Medium Speed</description>
                   <value>1</value>
                 </enumeratedValue>
-				<enumeratedValue>
+                <enumeratedValue>
                   <name>HighSpeed</name>
                   <description>High Speed</description>
                   <value>3</value>
@@ -758,12 +757,12 @@ xs:noNamespaceSchemaLocation="CMSIS-SVD_Schema_1_1.xsd">
                   <description>Pull-up</description>
                   <value>1</value>
                 </enumeratedValue>
-				<enumeratedValue>
+                <enumeratedValue>
                   <name>PullDown</name>
                   <description>Pull-down</description>
                   <value>2</value>
                 </enumeratedValue>
-				<enumeratedValue>
+                <enumeratedValue>
                   <name>Reserved</name>
                   <description>Reserved</description>
                   <value>3</value>
@@ -1724,72 +1723,72 @@ xs:noNamespaceSchemaLocation="CMSIS-SVD_Schema_1_1.xsd">
                   <description>Alternate Function 1</description>
                   <value>1</value>
                 </enumeratedValue>
-				<enumeratedValue>
+                <enumeratedValue>
                   <name>AF2</name>
                   <description>Alternate Function 2</description>
                   <value>2</value>
                 </enumeratedValue>
-				<enumeratedValue>
+                <enumeratedValue>
                   <name>AF3</name>
                   <description>Alternate Function 3</description>
                   <value>3</value>
                 </enumeratedValue>
-				<enumeratedValue>
+                <enumeratedValue>
                   <name>AF4</name>
                   <description>Alternate Function 4</description>
                   <value>4</value>
                 </enumeratedValue>
-				<enumeratedValue>
+                <enumeratedValue>
                   <name>AF5</name>
                   <description>Alternate Function 5</description>
                   <value>5</value>
                 </enumeratedValue>
-				<enumeratedValue>
+                <enumeratedValue>
                   <name>AF6</name>
                   <description>Alternate Function 6</description>
                   <value>6</value>
                 </enumeratedValue>
-				<enumeratedValue>
+                <enumeratedValue>
                   <name>AF7</name>
                   <description>Alternate Function 7</description>
                   <value>7</value>
                 </enumeratedValue>
-				<enumeratedValue>
+                <enumeratedValue>
                   <name>RESERVED</name>
                   <description>RESERVED</description>
                   <value>8</value>
                 </enumeratedValue>
-				<enumeratedValue>
+                <enumeratedValue>
                   <name>RESERVED</name>
                   <description>RESERVED</description>
                   <value>9</value>
                 </enumeratedValue>
-				<enumeratedValue>
+                <enumeratedValue>
                   <name>RESERVED</name>
                   <description>RESERVED</description>
                   <value>10</value>
                 </enumeratedValue>
-				<enumeratedValue>
+                <enumeratedValue>
                   <name>RESERVED</name>
                   <description>RESERVED</description>
                   <value>11</value>
                 </enumeratedValue>
-				<enumeratedValue>
+                <enumeratedValue>
                   <name>RESERVED</name>
                   <description>RESERVED</description>
                   <value>12</value>
                 </enumeratedValue>
-				<enumeratedValue>
+                <enumeratedValue>
                   <name>RESERVED</name>
                   <description>RESERVED</description>
                   <value>13</value>
                 </enumeratedValue>
-				<enumeratedValue>
+                <enumeratedValue>
                   <name>RESERVED</name>
                   <description>RESERVED</description>
                   <value>14</value>
                 </enumeratedValue>
-				<enumeratedValue>
+                <enumeratedValue>
                   <name>RESERVED</name>
                   <description>RESERVED</description>
                   <value>15</value>
@@ -1877,7 +1876,6 @@ xs:noNamespaceSchemaLocation="CMSIS-SVD_Schema_1_1.xsd">
               bit y (y = 8..15)</description>
               <bitOffset>28</bitOffset>
               <bitWidth>4</bitWidth>
-              
               <enumeratedValues>
                 <name>ALTFUNCTION</name>
                 <enumeratedValue>
@@ -1890,72 +1888,72 @@ xs:noNamespaceSchemaLocation="CMSIS-SVD_Schema_1_1.xsd">
                   <description>Alternate Function 1</description>
                   <value>1</value>
                 </enumeratedValue>
-				<enumeratedValue>
+                <enumeratedValue>
                   <name>AF2</name>
                   <description>Alternate Function 2</description>
                   <value>2</value>
                 </enumeratedValue>
-				<enumeratedValue>
+                <enumeratedValue>
                   <name>AF3</name>
                   <description>Alternate Function 3</description>
                   <value>3</value>
                 </enumeratedValue>
-				<enumeratedValue>
+                <enumeratedValue>
                   <name>AF4</name>
                   <description>Alternate Function 4</description>
                   <value>4</value>
                 </enumeratedValue>
-				<enumeratedValue>
+                <enumeratedValue>
                   <name>AF5</name>
                   <description>Alternate Function 5</description>
                   <value>5</value>
                 </enumeratedValue>
-				<enumeratedValue>
+                <enumeratedValue>
                   <name>AF6</name>
                   <description>Alternate Function 6</description>
                   <value>6</value>
                 </enumeratedValue>
-				<enumeratedValue>
+                <enumeratedValue>
                   <name>AF7</name>
                   <description>Alternate Function 7</description>
                   <value>7</value>
                 </enumeratedValue>
-				<enumeratedValue>
+                <enumeratedValue>
                   <name>RESERVED</name>
                   <description>RESERVED</description>
                   <value>8</value>
                 </enumeratedValue>
-				<enumeratedValue>
+                <enumeratedValue>
                   <name>RESERVED</name>
                   <description>RESERVED</description>
                   <value>9</value>
                 </enumeratedValue>
-				<enumeratedValue>
+                <enumeratedValue>
                   <name>RESERVED</name>
                   <description>RESERVED</description>
                   <value>10</value>
                 </enumeratedValue>
-				<enumeratedValue>
+                <enumeratedValue>
                   <name>RESERVED</name>
                   <description>RESERVED</description>
                   <value>11</value>
                 </enumeratedValue>
-				<enumeratedValue>
+                <enumeratedValue>
                   <name>RESERVED</name>
                   <description>RESERVED</description>
                   <value>12</value>
                 </enumeratedValue>
-				<enumeratedValue>
+                <enumeratedValue>
                   <name>RESERVED</name>
                   <description>RESERVED</description>
                   <value>13</value>
                 </enumeratedValue>
-				<enumeratedValue>
+                <enumeratedValue>
                   <name>RESERVED</name>
                   <description>RESERVED</description>
                   <value>14</value>
                 </enumeratedValue>
-				<enumeratedValue>
+                <enumeratedValue>
                   <name>RESERVED</name>
                   <description>RESERVED</description>
                   <value>15</value>
@@ -2572,7 +2570,7 @@ xs:noNamespaceSchemaLocation="CMSIS-SVD_Schema_1_1.xsd">
                   <description>Medium Speed</description>
                   <value>1</value>
                 </enumeratedValue>
-				<enumeratedValue>
+                <enumeratedValue>
                   <name>HighSpeed</name>
                   <description>High Speed</description>
                   <value>3</value>
@@ -2744,12 +2742,12 @@ xs:noNamespaceSchemaLocation="CMSIS-SVD_Schema_1_1.xsd">
                   <description>Pull-up</description>
                   <value>1</value>
                 </enumeratedValue>
-				<enumeratedValue>
+                <enumeratedValue>
                   <name>PullDown</name>
                   <description>Pull-down</description>
                   <value>2</value>
                 </enumeratedValue>
-				<enumeratedValue>
+                <enumeratedValue>
                   <name>Reserved</name>
                   <description>Reserved</description>
                   <value>3</value>
@@ -3711,72 +3709,72 @@ xs:noNamespaceSchemaLocation="CMSIS-SVD_Schema_1_1.xsd">
                   <description>Alternate Function 1</description>
                   <value>1</value>
                 </enumeratedValue>
-				<enumeratedValue>
+                <enumeratedValue>
                   <name>AF2</name>
                   <description>Alternate Function 2</description>
                   <value>2</value>
                 </enumeratedValue>
-				<enumeratedValue>
+                <enumeratedValue>
                   <name>AF3</name>
                   <description>Alternate Function 3</description>
                   <value>3</value>
                 </enumeratedValue>
-				<enumeratedValue>
+                <enumeratedValue>
                   <name>AF4</name>
                   <description>Alternate Function 4</description>
                   <value>4</value>
                 </enumeratedValue>
-				<enumeratedValue>
+                <enumeratedValue>
                   <name>AF5</name>
                   <description>Alternate Function 5</description>
                   <value>5</value>
                 </enumeratedValue>
-				<enumeratedValue>
+                <enumeratedValue>
                   <name>AF6</name>
                   <description>Alternate Function 6</description>
                   <value>6</value>
                 </enumeratedValue>
-				<enumeratedValue>
+                <enumeratedValue>
                   <name>AF7</name>
                   <description>Alternate Function 7</description>
                   <value>7</value>
                 </enumeratedValue>
-				<enumeratedValue>
+                <enumeratedValue>
                   <name>RESERVED</name>
                   <description>RESERVED</description>
                   <value>8</value>
                 </enumeratedValue>
-				<enumeratedValue>
+                <enumeratedValue>
                   <name>RESERVED</name>
                   <description>RESERVED</description>
                   <value>9</value>
                 </enumeratedValue>
-				<enumeratedValue>
+                <enumeratedValue>
                   <name>RESERVED</name>
                   <description>RESERVED</description>
                   <value>10</value>
                 </enumeratedValue>
-				<enumeratedValue>
+                <enumeratedValue>
                   <name>RESERVED</name>
                   <description>RESERVED</description>
                   <value>11</value>
                 </enumeratedValue>
-				<enumeratedValue>
+                <enumeratedValue>
                   <name>RESERVED</name>
                   <description>RESERVED</description>
                   <value>12</value>
                 </enumeratedValue>
-				<enumeratedValue>
+                <enumeratedValue>
                   <name>RESERVED</name>
                   <description>RESERVED</description>
                   <value>13</value>
                 </enumeratedValue>
-				<enumeratedValue>
+                <enumeratedValue>
                   <name>RESERVED</name>
                   <description>RESERVED</description>
                   <value>14</value>
                 </enumeratedValue>
-				<enumeratedValue>
+                <enumeratedValue>
                   <name>RESERVED</name>
                   <description>RESERVED</description>
                   <value>15</value>
@@ -3876,72 +3874,72 @@ xs:noNamespaceSchemaLocation="CMSIS-SVD_Schema_1_1.xsd">
                   <description>Alternate Function 1</description>
                   <value>1</value>
                 </enumeratedValue>
-				<enumeratedValue>
+                <enumeratedValue>
                   <name>AF2</name>
                   <description>Alternate Function 2</description>
                   <value>2</value>
                 </enumeratedValue>
-				<enumeratedValue>
+                <enumeratedValue>
                   <name>AF3</name>
                   <description>Alternate Function 3</description>
                   <value>3</value>
                 </enumeratedValue>
-				<enumeratedValue>
+                <enumeratedValue>
                   <name>AF4</name>
                   <description>Alternate Function 4</description>
                   <value>4</value>
                 </enumeratedValue>
-				<enumeratedValue>
+                <enumeratedValue>
                   <name>AF5</name>
                   <description>Alternate Function 5</description>
                   <value>5</value>
                 </enumeratedValue>
-				<enumeratedValue>
+                <enumeratedValue>
                   <name>AF6</name>
                   <description>Alternate Function 6</description>
                   <value>6</value>
                 </enumeratedValue>
-				<enumeratedValue>
+                <enumeratedValue>
                   <name>AF7</name>
                   <description>Alternate Function 7</description>
                   <value>7</value>
                 </enumeratedValue>
-				<enumeratedValue>
+                <enumeratedValue>
                   <name>RESERVED</name>
                   <description>RESERVED</description>
                   <value>8</value>
                 </enumeratedValue>
-				<enumeratedValue>
+                <enumeratedValue>
                   <name>RESERVED</name>
                   <description>RESERVED</description>
                   <value>9</value>
                 </enumeratedValue>
-				<enumeratedValue>
+                <enumeratedValue>
                   <name>RESERVED</name>
                   <description>RESERVED</description>
                   <value>10</value>
                 </enumeratedValue>
-				<enumeratedValue>
+                <enumeratedValue>
                   <name>RESERVED</name>
                   <description>RESERVED</description>
                   <value>11</value>
                 </enumeratedValue>
-				<enumeratedValue>
+                <enumeratedValue>
                   <name>RESERVED</name>
                   <description>RESERVED</description>
                   <value>12</value>
                 </enumeratedValue>
-				<enumeratedValue>
+                <enumeratedValue>
                   <name>RESERVED</name>
                   <description>RESERVED</description>
                   <value>13</value>
                 </enumeratedValue>
-				<enumeratedValue>
+                <enumeratedValue>
                   <name>RESERVED</name>
                   <description>RESERVED</description>
                   <value>14</value>
                 </enumeratedValue>
-				<enumeratedValue>
+                <enumeratedValue>
                   <name>RESERVED</name>
                   <description>RESERVED</description>
                   <value>15</value>
@@ -4198,7 +4196,7 @@ xs:noNamespaceSchemaLocation="CMSIS-SVD_Schema_1_1.xsd">
                   <description>2-line unidirectional data mode selected</description>
                   <value>0</value>
                 </enumeratedValue>
-				<enumeratedValue>
+                <enumeratedValue>
                   <name>1line</name>
                   <description>1-line bidirectional data mode selected</description>
                   <value>1</value>
@@ -4217,7 +4215,7 @@ xs:noNamespaceSchemaLocation="CMSIS-SVD_Schema_1_1.xsd">
                   <description>Output disabled (receive-only mode)</description>
                   <value>0</value>
                 </enumeratedValue>
-				<enumeratedValue>
+                <enumeratedValue>
                   <name>enable</name>
                   <description>Output enabled (transmit-only mode)</description>
                   <value>1</value>
@@ -4236,7 +4234,7 @@ xs:noNamespaceSchemaLocation="CMSIS-SVD_Schema_1_1.xsd">
                   <description>CRC calculation disabled</description>
                   <value>0</value>
                 </enumeratedValue>
-				<enumeratedValue>
+                <enumeratedValue>
                   <name>enable</name>
                   <description>CRC calculation Enabled</description>
                   <value>1</value>
@@ -4254,7 +4252,7 @@ xs:noNamespaceSchemaLocation="CMSIS-SVD_Schema_1_1.xsd">
                   <description>Next transmit value is from Tx buffer</description>
                   <value>0</value>
                 </enumeratedValue>
-				<enumeratedValue>
+                <enumeratedValue>
                   <name>TxCRC</name>
                   <description>Next transmit value is from Tx CRC register</description>
                   <value>1</value>
@@ -4272,7 +4270,7 @@ xs:noNamespaceSchemaLocation="CMSIS-SVD_Schema_1_1.xsd">
                   <description>8-bit CRC length</description>
                   <value>0</value>
                 </enumeratedValue>
-				<enumeratedValue>
+                <enumeratedValue>
                   <name>16bits</name>
                   <description>16-bit CRC length</description>
                   <value>1</value>
@@ -4290,7 +4288,7 @@ xs:noNamespaceSchemaLocation="CMSIS-SVD_Schema_1_1.xsd">
                   <description>Full-duplex (Transmit and receive)</description>
                   <value>0</value>
                 </enumeratedValue>
-				<enumeratedValue>
+                <enumeratedValue>
                   <name>ReceiveOnly</name>
                   <description>Output disabled (Receive-only mode)</description>
                   <value>1</value>
@@ -4308,7 +4306,7 @@ xs:noNamespaceSchemaLocation="CMSIS-SVD_Schema_1_1.xsd">
                   <description>Software slave management disabled</description>
                   <value>0</value>
                 </enumeratedValue>
-				<enumeratedValue>
+                <enumeratedValue>
                   <name>Enabled</name>
                   <description>Software slave management enabled</description>
                   <value>1</value>
@@ -4326,7 +4324,7 @@ xs:noNamespaceSchemaLocation="CMSIS-SVD_Schema_1_1.xsd">
                   <description>NSS = 1</description>
                   <value>0</value>
                 </enumeratedValue>
-				<enumeratedValue>
+                <enumeratedValue>
                   <name>NSSEnable</name>
                   <description>NSS = 0</description>
                   <value>1</value>
@@ -4344,7 +4342,7 @@ xs:noNamespaceSchemaLocation="CMSIS-SVD_Schema_1_1.xsd">
                   <description>data is transmitted / received with the MSB first</description>
                   <value>0</value>
                 </enumeratedValue>
-				<enumeratedValue>
+                <enumeratedValue>
                   <name>LSBFirst</name>
                   <description>data is transmitted / received with the LSB first</description>
                   <value>1</value>
@@ -4362,7 +4360,7 @@ xs:noNamespaceSchemaLocation="CMSIS-SVD_Schema_1_1.xsd">
                   <description>Peripheral disabled</description>
                   <value>0</value>
                 </enumeratedValue>
-				<enumeratedValue>
+                <enumeratedValue>
                   <name>Enabled</name>
                   <description>Peripheral enabled</description>
                   <value>1</value>
@@ -4380,37 +4378,37 @@ xs:noNamespaceSchemaLocation="CMSIS-SVD_Schema_1_1.xsd">
                   <description>fPCLK/2</description>
                   <value>0</value>
                 </enumeratedValue>
-				<enumeratedValue>
+                <enumeratedValue>
                   <name>div4</name>
                   <description>fPCLK/4</description>
                   <value>1</value>
                 </enumeratedValue>
-				<enumeratedValue>
+                <enumeratedValue>
                   <name>div8</name>
                   <description>fPCLK/8</description>
                   <value>2</value>
                 </enumeratedValue>
-				<enumeratedValue>
+                <enumeratedValue>
                   <name>div16</name>
                   <description>fPCLK/16</description>
                   <value>3</value>
                 </enumeratedValue>
-				<enumeratedValue>
+                <enumeratedValue>
                   <name>div32</name>
                   <description>fPCLK/32</description>
                   <value>4</value>
                 </enumeratedValue>
-				<enumeratedValue>
+                <enumeratedValue>
                   <name>div64</name>
                   <description>fPCLK/64</description>
                   <value>5</value>
                 </enumeratedValue>
-				<enumeratedValue>
+                <enumeratedValue>
                   <name>div128</name>
                   <description>fPCLK/128</description>
                   <value>6</value>
                 </enumeratedValue>
-				<enumeratedValue>
+                <enumeratedValue>
                   <name>div256</name>
                   <description>fPCLK/256</description>
                   <value>7</value>
@@ -4422,13 +4420,13 @@ xs:noNamespaceSchemaLocation="CMSIS-SVD_Schema_1_1.xsd">
               <description>Master selection</description>
               <bitOffset>2</bitOffset>
               <bitWidth>1</bitWidth>
-			  <enumeratedValues>
-				<enumeratedValue>
+              <enumeratedValues>
+                <enumeratedValue>
                   <name>Slave</name>
                   <description>Slave Configuration</description>
                   <value>0</value>
                 </enumeratedValue>
-				<enumeratedValue>
+                <enumeratedValue>
                   <name>Master</name>
                   <description>Master Configuration</description>
                   <value>1</value>
@@ -4440,13 +4438,13 @@ xs:noNamespaceSchemaLocation="CMSIS-SVD_Schema_1_1.xsd">
               <description>Clock polarity</description>
               <bitOffset>1</bitOffset>
               <bitWidth>1</bitWidth>
-			  <enumeratedValues>
-				<enumeratedValue>
+              <enumeratedValues>
+                <enumeratedValue>
                   <name>IdleLow</name>
                   <description>CK to 0 when idle</description>
                   <value>0</value>
                 </enumeratedValue>
-				<enumeratedValue>
+                <enumeratedValue>
                   <name>IdleHigh</name>
                   <description>CK to 1 when idle</description>
                   <value>1</value>
@@ -4458,13 +4456,13 @@ xs:noNamespaceSchemaLocation="CMSIS-SVD_Schema_1_1.xsd">
               <description>Clock phase</description>
               <bitOffset>0</bitOffset>
               <bitWidth>1</bitWidth>
-			  <enumeratedValues>
-				<enumeratedValue>
+              <enumeratedValues>
+                <enumeratedValue>
                   <name>FirstEdge</name>
                   <description>The first clock transition is the first data capture edge</description>
                   <value>0</value>
                 </enumeratedValue>
-				<enumeratedValue>
+                <enumeratedValue>
                   <name>SecondEdge</name>
                   <description>The second clock transition is the first data capture edge</description>
                   <value>1</value>
@@ -4487,13 +4485,13 @@ xs:noNamespaceSchemaLocation="CMSIS-SVD_Schema_1_1.xsd">
               <description>Rx buffer DMA enable</description>
               <bitOffset>0</bitOffset>
               <bitWidth>1</bitWidth>
-			  <enumeratedValues>
-				<enumeratedValue>
+              <enumeratedValues>
+                <enumeratedValue>
                   <name>Disabled</name>
                   <description>Rx buffer DMA disabled</description>
                   <value>0</value>
                 </enumeratedValue>
-				<enumeratedValue>
+                <enumeratedValue>
                   <name>Enabled</name>
                   <description>Rx buffer DMA enabled</description>
                   <value>1</value>
@@ -4505,13 +4503,13 @@ xs:noNamespaceSchemaLocation="CMSIS-SVD_Schema_1_1.xsd">
               <description>Tx buffer DMA enable</description>
               <bitOffset>1</bitOffset>
               <bitWidth>1</bitWidth>
-			  <enumeratedValues>
-				<enumeratedValue>
+              <enumeratedValues>
+                <enumeratedValue>
                   <name>Disabled</name>
                   <description>Tx buffer DMA disabled</description>
                   <value>0</value>
                 </enumeratedValue>
-				<enumeratedValue>
+                <enumeratedValue>
                   <name>Enabled</name>
                   <description>Rx buffer DMA enabled</description>
                   <value>1</value>
@@ -4523,14 +4521,14 @@ xs:noNamespaceSchemaLocation="CMSIS-SVD_Schema_1_1.xsd">
               <description>SS output enable</description>
               <bitOffset>2</bitOffset>
               <bitWidth>1</bitWidth>
-			  <enumeratedValues>
-				<enumeratedValue>
+              <enumeratedValues>
+                <enumeratedValue>
                   <name>Disabled</name>
                   <description>SS output is disabled in master mode and the SPI interface can work in multimaster
 configuration</description>
                   <value>0</value>
                 </enumeratedValue>
-				<enumeratedValue>
+                <enumeratedValue>
                   <name>Enabled</name>
                   <description>SS output is enabled in master mode and when the SPI interface is enabled. The SPI
 interface cannot work in a multimaster environment</description>
@@ -4543,13 +4541,13 @@ interface cannot work in a multimaster environment</description>
               <description>NSS pulse management</description>
               <bitOffset>3</bitOffset>
               <bitWidth>1</bitWidth>
-			  <enumeratedValues>
-				<enumeratedValue>
+              <enumeratedValues>
+                <enumeratedValue>
                   <name>NoPulse</name>
                   <description>No NSS pulse</description>
                   <value>0</value>
                 </enumeratedValue>
-				<enumeratedValue>
+                <enumeratedValue>
                   <name>Pulse</name>
                   <description>NSS pulse generated</description>
                   <value>1</value>
@@ -4561,13 +4559,13 @@ interface cannot work in a multimaster environment</description>
               <description>Frame format</description>
               <bitOffset>4</bitOffset>
               <bitWidth>1</bitWidth>
-			  <enumeratedValues>
-				<enumeratedValue>
+              <enumeratedValues>
+                <enumeratedValue>
                   <name>SPI_Moto</name>
                   <description>SPI Motorola mode</description>
                   <value>0</value>
                 </enumeratedValue>
-				<enumeratedValue>
+                <enumeratedValue>
                   <name>SPI_TI</name>
                   <description>SPI TI mode</description>
                   <value>1</value>
@@ -4579,13 +4577,13 @@ interface cannot work in a multimaster environment</description>
               <description>Error interrupt enable</description>
               <bitOffset>5</bitOffset>
               <bitWidth>1</bitWidth>
-			  <enumeratedValues>
-				<enumeratedValue>
+              <enumeratedValues>
+                <enumeratedValue>
                   <name>Disabled</name>
                   <description>Error interrupt is masked</description>
                   <value>0</value>
                 </enumeratedValue>
-				<enumeratedValue>
+                <enumeratedValue>
                   <name>Enabled</name>
                   <description>Error interrupt is enabled</description>
                   <value>1</value>
@@ -4598,13 +4596,13 @@ interface cannot work in a multimaster environment</description>
               enable</description>
               <bitOffset>6</bitOffset>
               <bitWidth>1</bitWidth>
-			  <enumeratedValues>
-				<enumeratedValue>
+              <enumeratedValues>
+                <enumeratedValue>
                   <name>Disabled</name>
                   <description>RXNE interrupt masked</description>
                   <value>0</value>
                 </enumeratedValue>
-				<enumeratedValue>
+                <enumeratedValue>
                   <name>Enabled</name>
                   <description>RXNE interrupt not masked. Used to generate an interrupt request when the RXNE flag is set.</description>
                   <value>1</value>
@@ -4617,13 +4615,13 @@ interface cannot work in a multimaster environment</description>
               enable</description>
               <bitOffset>7</bitOffset>
               <bitWidth>1</bitWidth>
-			  <enumeratedValues>
-				<enumeratedValue>
+              <enumeratedValues>
+                <enumeratedValue>
                   <name>Disabled</name>
                   <description>TXE interrupt masked</description>
                   <value>0</value>
                 </enumeratedValue>
-				<enumeratedValue>
+                <enumeratedValue>
                   <name>Enabled</name>
                   <description>TXE interrupt not masked. Used to generate an interrupt request when the TXE flag is set.</description>
                   <value>1</value>
@@ -4635,68 +4633,68 @@ interface cannot work in a multimaster environment</description>
               <description>Data size</description>
               <bitOffset>8</bitOffset>
               <bitWidth>4</bitWidth>
-			  <enumeratedValues>
-				<enumeratedValue>
+              <enumeratedValues>
+                <enumeratedValue>
                   <name>4bits</name>
                   <description>4-bits</description>
                   <value>3</value>
                 </enumeratedValue>
-				<enumeratedValue>
+                <enumeratedValue>
                   <name>5bits</name>
                   <description>5-bits</description>
                   <value>4</value>
                 </enumeratedValue>
-				<enumeratedValue>
+                <enumeratedValue>
                   <name>6bits</name>
                   <description>6-bits</description>
                   <value>5</value>
                 </enumeratedValue>
-				<enumeratedValue>
+                <enumeratedValue>
                   <name>7bits</name>
                   <description>7-bits</description>
                   <value>6</value>
                 </enumeratedValue>
-				<enumeratedValue>
+                <enumeratedValue>
                   <name>8bits</name>
                   <description>8-bits</description>
                   <value>7</value>
                 </enumeratedValue>
-				<enumeratedValue>
+                <enumeratedValue>
                   <name>9bits</name>
                   <description>9-bits</description>
                   <value>8</value>
                 </enumeratedValue>
-				<enumeratedValue>
+                <enumeratedValue>
                   <name>10bits</name>
                   <description>10-bits</description>
                   <value>9</value>
                 </enumeratedValue>
-				<enumeratedValue>
+                <enumeratedValue>
                   <name>11bits</name>
                   <description>11-bits</description>
                   <value>10</value>
                 </enumeratedValue>
-				<enumeratedValue>
+                <enumeratedValue>
                   <name>12bits</name>
                   <description>12-bits</description>
                   <value>11</value>
                 </enumeratedValue>
-				<enumeratedValue>
+                <enumeratedValue>
                   <name>13bits</name>
                   <description>13-bits</description>
                   <value>12</value>
                 </enumeratedValue>
-				<enumeratedValue>
+                <enumeratedValue>
                   <name>14bits</name>
                   <description>14-bits</description>
                   <value>13</value>
                 </enumeratedValue>
-				<enumeratedValue>
+                <enumeratedValue>
                   <name>15bits</name>
                   <description>15-bits</description>
                   <value>14</value>
                 </enumeratedValue>
-				<enumeratedValue>
+                <enumeratedValue>
                   <name>16bits</name>
                   <description>16-bits</description>
                   <value>15</value>
@@ -4708,13 +4706,13 @@ interface cannot work in a multimaster environment</description>
               <description>FIFO reception threshold</description>
               <bitOffset>12</bitOffset>
               <bitWidth>1</bitWidth>
-			  <enumeratedValues>
-				<enumeratedValue>
+              <enumeratedValues>
+                <enumeratedValue>
                   <name>16bits</name>
                   <description>RXNE event is generated if the FIFO level is greater than or equal to 1/2 (16-bit)</description>
                   <value>0</value>
                 </enumeratedValue>
-				<enumeratedValue>
+                <enumeratedValue>
                   <name>8bits</name>
                   <description>RXNE event is generated if the FIFO level is greater than or equal to 1/4 (8-bit)</description>
                   <value>1</value>
@@ -4727,13 +4725,13 @@ interface cannot work in a multimaster environment</description>
               reception</description>
               <bitOffset>13</bitOffset>
               <bitWidth>1</bitWidth>
-			  <enumeratedValues>
-				<enumeratedValue>
+              <enumeratedValues>
+                <enumeratedValue>
                   <name>Even</name>
                   <description>Number of data to receive is even</description>
                   <value>0</value>
                 </enumeratedValue>
-				<enumeratedValue>
+                <enumeratedValue>
                   <name>Odd</name>
                   <description>Number of data to receive is odd</description>
                   <value>1</value>
@@ -4746,13 +4744,13 @@ interface cannot work in a multimaster environment</description>
               transmission</description>
               <bitOffset>14</bitOffset>
               <bitWidth>1</bitWidth>
-			  <enumeratedValues>
-				<enumeratedValue>
+              <enumeratedValues>
+                <enumeratedValue>
                   <name>Even</name>
                   <description>Number of data to transfer is even</description>
                   <value>0</value>
                 </enumeratedValue>
-				<enumeratedValue>
+                <enumeratedValue>
                   <name>Odd</name>
                   <description>Number of data to transfer is odd</description>
                   <value>1</value>
@@ -4869,7 +4867,7 @@ interface cannot work in a multimaster environment</description>
               <description>Data register</description>
               <bitOffset>0</bitOffset>
               <bitWidth>16</bitWidth>
-			  <writeConstraint>
+              <writeConstraint>
                 <range>
                   <minimum>0</minimum>
                   <maximum>65535</maximum>
@@ -4892,7 +4890,7 @@ interface cannot work in a multimaster environment</description>
               <description>CRC polynomial register</description>
               <bitOffset>0</bitOffset>
               <bitWidth>16</bitWidth>
-			  <writeConstraint>
+              <writeConstraint>
                 <range>
                   <minimum>0</minimum>
                   <maximum>65535</maximum>
@@ -4915,7 +4913,7 @@ interface cannot work in a multimaster environment</description>
               <description>Rx CRC register</description>
               <bitOffset>0</bitOffset>
               <bitWidth>16</bitWidth>
-			  <writeConstraint>
+              <writeConstraint>
                 <range>
                   <minimum>0</minimum>
                   <maximum>65535</maximum>
@@ -4938,7 +4936,7 @@ interface cannot work in a multimaster environment</description>
               <description>Tx CRC register</description>
               <bitOffset>0</bitOffset>
               <bitWidth>16</bitWidth>
-			  <writeConstraint>
+              <writeConstraint>
                 <range>
                   <minimum>0</minimum>
                   <maximum>65535</maximum>
@@ -5072,13 +5070,13 @@ interface cannot work in a multimaster environment</description>
               polarity</description>
               <bitOffset>3</bitOffset>
               <bitWidth>1</bitWidth>
-			  <enumeratedValues>
-				<enumeratedValue>
+              <enumeratedValues>
+                <enumeratedValue>
                   <name>IdleLow</name>
                   <description>I2S clock inactive state is low level</description>
                   <value>0</value>
                 </enumeratedValue>
-				<enumeratedValue>
+                <enumeratedValue>
                   <name>IdleHigh</name>
                   <description>I2S clock inactive state is high level</description>
                   <value>1</value>
@@ -5091,18 +5089,18 @@ interface cannot work in a multimaster environment</description>
               transferred</description>
               <bitOffset>1</bitOffset>
               <bitWidth>2</bitWidth>
-			  <enumeratedValues>
-				<enumeratedValue>
+              <enumeratedValues>
+                <enumeratedValue>
                   <name>16bits</name>
                   <description>16-bit data length</description>
                   <value>0</value>
                 </enumeratedValue>
-				<enumeratedValue>
+                <enumeratedValue>
                   <name>24bits</name>
                   <description>24-bit data length</description>
                   <value>1</value>
                 </enumeratedValue>
-				<enumeratedValue>
+                <enumeratedValue>
                   <name>32bits</name>
                   <description>32-bit data length</description>
                   <value>2</value>
@@ -5115,13 +5113,13 @@ interface cannot work in a multimaster environment</description>
               channel)</description>
               <bitOffset>0</bitOffset>
               <bitWidth>1</bitWidth>
-			  <enumeratedValues>
-				<enumeratedValue>
+              <enumeratedValues>
+                <enumeratedValue>
                   <name>16bits</name>
                   <description>16-bit wide</description>
                   <value>0</value>
                 </enumeratedValue>
-				<enumeratedValue>
+                <enumeratedValue>
                   <name>32bits</name>
                   <description>32-bit wide</description>
                   <value>1</value>
@@ -5144,13 +5142,13 @@ interface cannot work in a multimaster environment</description>
               <description>Master clock output enable</description>
               <bitOffset>9</bitOffset>
               <bitWidth>1</bitWidth>
-			  <enumeratedValues>
-				<enumeratedValue>
+              <enumeratedValues>
+                <enumeratedValue>
                   <name>Disabled</name>
                   <description>Master clock output is disabled</description>
                   <value>0</value>
                 </enumeratedValue>
-				<enumeratedValue>
+                <enumeratedValue>
                   <name>Enabled</name>
                   <description>Master clock output is enabled</description>
                   <value>1</value>
@@ -5163,13 +5161,13 @@ interface cannot work in a multimaster environment</description>
               prescaler</description>
               <bitOffset>8</bitOffset>
               <bitWidth>1</bitWidth>
-			  <enumeratedValues>
-				<enumeratedValue>
+              <enumeratedValues>
+                <enumeratedValue>
                   <name>Even</name>
                   <description>Real divider value is = I2SDIV *2</description>
                   <value>0</value>
                 </enumeratedValue>
-				<enumeratedValue>
+                <enumeratedValue>
                   <name>Odd</name>
                   <description>Real divider value is = (I2SDIV * 2)+1</description>
                   <value>1</value>
@@ -5181,7 +5179,7 @@ interface cannot work in a multimaster environment</description>
               <description>I2S Linear prescaler</description>
               <bitOffset>0</bitOffset>
               <bitWidth>8</bitWidth>
-			  <writeConstraint>
+              <writeConstraint>
                 <range>
                   <minimum>1</minimum>
                   <maximum>254</maximum>
@@ -5232,13 +5230,13 @@ interface cannot work in a multimaster environment</description>
               <description>DAC channel1 enable</description>
               <bitOffset>0</bitOffset>
               <bitWidth>1</bitWidth>
-			  <enumeratedValues>
-				<enumeratedValue>
+              <enumeratedValues>
+                <enumeratedValue>
                   <name>Disabled</name>
                   <description>DAC channel1 disabled</description>
                   <value>0</value>
                 </enumeratedValue>
-				<enumeratedValue>
+                <enumeratedValue>
                   <name>Enabled</name>
                   <description>DAC channel1 enabled</description>
                   <value>1</value>
@@ -5251,13 +5249,13 @@ interface cannot work in a multimaster environment</description>
               disable</description>
               <bitOffset>1</bitOffset>
               <bitWidth>1</bitWidth>
-			  <enumeratedValues>
-				<enumeratedValue>
+              <enumeratedValues>
+                <enumeratedValue>
                   <name>Disabled</name>
                   <description>DAC channel1 output buffer enabled</description>
                   <value>0</value>
                 </enumeratedValue>
-				<enumeratedValue>
+                <enumeratedValue>
                   <name>Enabled</name>
                   <description>DAC channel1 output buffer disabled</description>
                   <value>1</value>
@@ -5270,14 +5268,14 @@ interface cannot work in a multimaster environment</description>
               enable</description>
               <bitOffset>2</bitOffset>
               <bitWidth>1</bitWidth>
-			  <enumeratedValues>
-				<enumeratedValue>
+              <enumeratedValues>
+                <enumeratedValue>
                   <name>Disabled</name>
                   <description>DAC channel1 trigger disabled and data written into the DAC_DHRx register are
 transferred one APB clock cycle later to the DAC_DOR1 register</description>
                   <value>0</value>
                 </enumeratedValue>
-				<enumeratedValue>
+                <enumeratedValue>
                   <name>Enabled</name>
                   <description>DAC channel1 trigger enabled and data from the DAC_DHRx register are transferred three APB clock cycles later to the DAC_DOR1 register</description>
                   <value>1</value>
@@ -5290,44 +5288,44 @@ transferred one APB clock cycle later to the DAC_DOR1 register</description>
               selection</description>
               <bitOffset>3</bitOffset>
               <bitWidth>3</bitWidth>
-			  <enumeratedValues>
-				<name>EVENTTRIG</name>
-				<enumeratedValue>
+              <enumeratedValues>
+                <name>EVENTTRIG</name>
+                <enumeratedValue>
                   <name>Timer6Trig</name>
                   <description>Timer 6 TRGO event</description>
                   <value>0</value>
                 </enumeratedValue>
-				<enumeratedValue>
+                <enumeratedValue>
                   <name>Timer3Trig</name>
                   <description>Timer 3 TRGO event</description>
                   <value>1</value>
                 </enumeratedValue>
-				<enumeratedValue>
+                <enumeratedValue>
                   <name>Timer7Trig</name>
                   <description>Timer 7 TRGO event</description>
                   <value>2</value>
                 </enumeratedValue>
-				<enumeratedValue>
+                <enumeratedValue>
                   <name>Timer15Trig</name>
                   <description>Timer 15 TRGO event</description>
                   <value>3</value>
                 </enumeratedValue>
-				<enumeratedValue>
+                <enumeratedValue>
                   <name>Timer2Trig</name>
                   <description>Timer 2 TRGO event</description>
                   <value>4</value>
                 </enumeratedValue>
-				<enumeratedValue>
+                <enumeratedValue>
                   <name>Reserved</name>
                   <description>Reserved</description>
                   <value>5</value>
                 </enumeratedValue>
-				<enumeratedValue>
+                <enumeratedValue>
                   <name>EXTI9_Trig</name>
                   <description>EXTI line9</description>
                   <value>6</value>
                 </enumeratedValue>
-				<enumeratedValue>
+                <enumeratedValue>
                   <name>Soft</name>
                   <description>Software trigger</description>
                   <value>7</value>
@@ -5496,7 +5494,7 @@ transferred one APB clock cycle later to the DAC_DOR1 register</description>
               data</description>
               <bitOffset>0</bitOffset>
               <bitWidth>8</bitWidth>
-			  <writeConstraint>
+              <writeConstraint>
                 <range>
                   <minimum>0</minimum>
                   <maximum>255</maximum>
@@ -5601,7 +5599,7 @@ transferred one APB clock cycle later to the DAC_DOR1 register</description>
               data</description>
               <bitOffset>0</bitOffset>
               <bitWidth>8</bitWidth>
-			  <writeConstraint>
+              <writeConstraint>
                 <range>
                   <minimum>0</minimum>
                   <maximum>255</maximum>
@@ -5677,7 +5675,7 @@ transferred one APB clock cycle later to the DAC_DOR1 register</description>
               data</description>
               <bitOffset>8</bitOffset>
               <bitWidth>8</bitWidth>
-			  <writeConstraint>
+              <writeConstraint>
                 <range>
                   <minimum>0</minimum>
                   <maximum>255</maximum>
@@ -5690,7 +5688,7 @@ transferred one APB clock cycle later to the DAC_DOR1 register</description>
               data</description>
               <bitOffset>0</bitOffset>
               <bitWidth>8</bitWidth>
-			  <writeConstraint>
+              <writeConstraint>
                 <range>
                   <minimum>0</minimum>
                   <maximum>255</maximum>
@@ -6001,14 +5999,14 @@ transferred one APB clock cycle later to the DAC_DOR1 register</description>
               enable</description>
               <bitOffset>15</bitOffset>
               <bitWidth>1</bitWidth>
-			  <enumeratedValues>
-				<name>RXDMAEN</name>
-				<enumeratedValue>
+              <enumeratedValues>
+                <name>RXDMAEN</name>
+                <enumeratedValue>
                   <name>Disabled</name>
                   <description>Rx buffer DMA disabled</description>
                   <value>0</value>
                 </enumeratedValue>
-				<enumeratedValue>
+                <enumeratedValue>
                   <name>Enabled</name>
                   <description>Rx buffer DMA enabled</description>
                   <value>1</value>
@@ -6108,7 +6106,7 @@ transferred one APB clock cycle later to the DAC_DOR1 register</description>
               <description>Number of bytes</description>
               <bitOffset>16</bitOffset>
               <bitWidth>8</bitWidth>
-			  <writeConstraint>
+              <writeConstraint>
                 <range>
                   <minimum>0</minimum>
                   <maximum>255</maximum>
@@ -6264,7 +6262,7 @@ transferred one APB clock cycle later to the DAC_DOR1 register</description>
               mode)</description>
               <bitOffset>0</bitOffset>
               <bitWidth>8</bitWidth>
-			  <writeConstraint>
+              <writeConstraint>
                 <range>
                   <minimum>0</minimum>
                   <maximum>255</maximum>
@@ -6277,7 +6275,7 @@ transferred one APB clock cycle later to the DAC_DOR1 register</description>
               mode)</description>
               <bitOffset>8</bitOffset>
               <bitWidth>8</bitWidth>
-			  <writeConstraint>
+              <writeConstraint>
                 <range>
                   <minimum>0</minimum>
                   <maximum>255</maximum>
@@ -6569,7 +6567,7 @@ transferred one APB clock cycle later to the DAC_DOR1 register</description>
               register</description>
               <bitOffset>0</bitOffset>
               <bitWidth>8</bitWidth>
-			  <writeConstraint>
+              <writeConstraint>
                 <range>
                   <minimum>0</minimum>
                   <maximum>255</maximum>
@@ -6592,7 +6590,7 @@ transferred one APB clock cycle later to the DAC_DOR1 register</description>
               <description>8-bit receive data</description>
               <bitOffset>0</bitOffset>
               <bitWidth>8</bitWidth>
-			  <writeConstraint>
+              <writeConstraint>
                 <range>
                   <minimum>0</minimum>
                   <maximum>255</maximum>
@@ -6615,7 +6613,7 @@ transferred one APB clock cycle later to the DAC_DOR1 register</description>
               <description>8-bit transmit data</description>
               <bitOffset>0</bitOffset>
               <bitWidth>8</bitWidth>
-			  <writeConstraint>
+              <writeConstraint>
                 <range>
                   <minimum>0</minimum>
                   <maximum>255</maximum>
@@ -6660,7 +6658,7 @@ transferred one APB clock cycle later to the DAC_DOR1 register</description>
               <description>Key value</description>
               <bitOffset>0</bitOffset>
               <bitWidth>16</bitWidth>
-			  <writeConstraint>
+              <writeConstraint>
                 <range>
                   <minimum>0</minimum>
                   <maximum>65535</maximum>
@@ -7483,7 +7481,7 @@ transferred one APB clock cycle later to the DAC_DOR1 register</description>
               <description>Trigger selection</description>
               <bitOffset>4</bitOffset>
               <bitWidth>3</bitWidth>
-			  <enumeratedValues>
+              <enumeratedValues>
                 <name>TS</name>
                 <enumeratedValue>
                   <name>ITR0</name>
@@ -7560,7 +7558,7 @@ transferred one APB clock cycle later to the DAC_DOR1 register</description>
                   <value>4</value>
                 </enumeratedValue>
                 <enumeratedValue>
-                 <name>Gated</name>
+                  <name>Gated</name>
                   <description> The counter clock is enabled when the trigger input (TRGI) is high</description>
                   <value>5</value>
                 </enumeratedValue>
@@ -8240,7 +8238,7 @@ transferred one APB clock cycle later to the DAC_DOR1 register</description>
                   <name>ForcedLow</name>
                   <description>Force inactive level - OC2REF is forced low.</description>
                   <value>4</value>
-				</enumeratedValue>
+                </enumeratedValue>
                 <enumeratedValue>
                   <name>ForcedHigh</name>
                   <description>Force active level - OC2REF is forced high.</description>
@@ -8250,7 +8248,7 @@ transferred one APB clock cycle later to the DAC_DOR1 register</description>
                   <name>PWMMode1</name>
                   <description>PWM Mode 1</description>
                   <value>6</value>
-                </enumeratedValue>                
+                </enumeratedValue>
                 <enumeratedValue>
                   <name>PWMMode2</name>
                   <description>PWM Mode 2</description>
@@ -8378,7 +8376,7 @@ transferred one APB clock cycle later to the DAC_DOR1 register</description>
                 </enumeratedValue>
                 <enumeratedValue>
                   <name>ForceActive</name>
-                 <description>OCyREF is forced high.</description>
+                  <description>OCyREF is forced high.</description>
                   <value>5</value>
                 </enumeratedValue>
                 <enumeratedValue>
@@ -9560,7 +9558,7 @@ transferred one APB clock cycle later to the DAC_DOR1 register</description>
               <description>counter value</description>
               <bitOffset>0</bitOffset>
               <bitWidth>16</bitWidth>
-			  <writeConstraint>
+              <writeConstraint>
                 <range>
                   <minimum>0</minimum>
                   <maximum>65535</maximum>
@@ -9583,7 +9581,7 @@ transferred one APB clock cycle later to the DAC_DOR1 register</description>
               <description>Prescaler value</description>
               <bitOffset>0</bitOffset>
               <bitWidth>16</bitWidth>
-			  <writeConstraint>
+              <writeConstraint>
                 <range>
                   <minimum>0</minimum>
                   <maximum>65535</maximum>
@@ -9606,7 +9604,7 @@ transferred one APB clock cycle later to the DAC_DOR1 register</description>
               <description>Auto-reload value</description>
               <bitOffset>0</bitOffset>
               <bitWidth>16</bitWidth>
-			  <writeConstraint>
+              <writeConstraint>
                 <range>
                   <minimum>0</minimum>
                   <maximum>65535</maximum>
@@ -9629,7 +9627,7 @@ transferred one APB clock cycle later to the DAC_DOR1 register</description>
               <description>Repetition counter value</description>
               <bitOffset>0</bitOffset>
               <bitWidth>8</bitWidth>
-			  <writeConstraint>
+              <writeConstraint>
                 <range>
                   <minimum>0</minimum>
                   <maximum>255</maximum>
@@ -9652,7 +9650,7 @@ transferred one APB clock cycle later to the DAC_DOR1 register</description>
               <description>Capture/Compare 1 value</description>
               <bitOffset>0</bitOffset>
               <bitWidth>16</bitWidth>
-			  <writeConstraint>
+              <writeConstraint>
                 <range>
                   <minimum>0</minimum>
                   <maximum>65535</maximum>
@@ -9675,7 +9673,7 @@ transferred one APB clock cycle later to the DAC_DOR1 register</description>
               <description>Capture/Compare 2 value</description>
               <bitOffset>0</bitOffset>
               <bitWidth>16</bitWidth>
-			  <writeConstraint>
+              <writeConstraint>
                 <range>
                   <minimum>0</minimum>
                   <maximum>65535</maximum>
@@ -9698,7 +9696,7 @@ transferred one APB clock cycle later to the DAC_DOR1 register</description>
               <description>Capture/Compare 3 value</description>
               <bitOffset>0</bitOffset>
               <bitWidth>16</bitWidth>
-			  <writeConstraint>
+              <writeConstraint>
                 <range>
                   <minimum>0</minimum>
                   <maximum>65535</maximum>
@@ -9721,7 +9719,7 @@ transferred one APB clock cycle later to the DAC_DOR1 register</description>
               <description>Capture/Compare 3 value</description>
               <bitOffset>0</bitOffset>
               <bitWidth>16</bitWidth>
-			  <writeConstraint>
+              <writeConstraint>
                 <range>
                   <minimum>0</minimum>
                   <maximum>65535</maximum>
@@ -9882,7 +9880,7 @@ transferred one APB clock cycle later to the DAC_DOR1 register</description>
               <description>Dead-time generator setup</description>
               <bitOffset>0</bitOffset>
               <bitWidth>8</bitWidth>
-			  <writeConstraint>
+              <writeConstraint>
                 <range>
                   <minimum>0</minimum>
                   <maximum>255</maximum>
@@ -10003,7 +10001,7 @@ transferred one APB clock cycle later to the DAC_DOR1 register</description>
               <description>DMA base address</description>
               <bitOffset>0</bitOffset>
               <bitWidth>5</bitWidth>
-			  <writeConstraint>
+              <writeConstraint>
                 <range>
                   <minimum>0</minimum>
                   <maximum>31</maximum>
@@ -10027,7 +10025,7 @@ transferred one APB clock cycle later to the DAC_DOR1 register</description>
               accesses</description>
               <bitOffset>0</bitOffset>
               <bitWidth>16</bitWidth>
-			  <writeConstraint>
+              <writeConstraint>
                 <range>
                   <minimum>0</minimum>
                   <maximum>65535</maximum>
@@ -10507,7 +10505,7 @@ transferred one APB clock cycle later to the DAC_DOR1 register</description>
               <description>Trigger selection</description>
               <bitOffset>4</bitOffset>
               <bitWidth>3</bitWidth>
-			  <enumeratedValues>
+              <enumeratedValues>
                 <name>TS</name>
                 <enumeratedValue>
                   <name>ITR0</name>
@@ -10584,7 +10582,7 @@ transferred one APB clock cycle later to the DAC_DOR1 register</description>
                   <value>4</value>
                 </enumeratedValue>
                 <enumeratedValue>
-                 <name>Gated</name>
+                  <name>Gated</name>
                   <description> The counter clock is enabled when the trigger input (TRGI) is high</description>
                   <value>5</value>
                 </enumeratedValue>
@@ -11170,7 +11168,7 @@ transferred one APB clock cycle later to the DAC_DOR1 register</description>
                   <name>ForcedLow</name>
                   <description>Force inactive level - OC2REF is forced low.</description>
                   <value>4</value>
-				</enumeratedValue>
+                </enumeratedValue>
                 <enumeratedValue>
                   <name>ForcedHigh</name>
                   <description>Force active level - OC2REF is forced high.</description>
@@ -11180,7 +11178,7 @@ transferred one APB clock cycle later to the DAC_DOR1 register</description>
                   <name>PWMMode1</name>
                   <description>PWM Mode 1</description>
                   <value>6</value>
-                </enumeratedValue>                
+                </enumeratedValue>
                 <enumeratedValue>
                   <name>PWMMode2</name>
                   <description>PWM Mode 2</description>
@@ -11308,7 +11306,7 @@ transferred one APB clock cycle later to the DAC_DOR1 register</description>
                 </enumeratedValue>
                 <enumeratedValue>
                   <name>ForceActive</name>
-                 <description>OCyREF is forced high.</description>
+                  <description>OCyREF is forced high.</description>
                   <value>5</value>
                 </enumeratedValue>
                 <enumeratedValue>
@@ -12453,7 +12451,7 @@ transferred one APB clock cycle later to the DAC_DOR1 register</description>
               only)</description>
               <bitOffset>16</bitOffset>
               <bitWidth>16</bitWidth>
-			  <writeConstraint>
+              <writeConstraint>
                 <range>
                   <minimum>0</minimum>
                   <maximum>65535</maximum>
@@ -12465,7 +12463,7 @@ transferred one APB clock cycle later to the DAC_DOR1 register</description>
               <description>Low counter value</description>
               <bitOffset>0</bitOffset>
               <bitWidth>16</bitWidth>
-			  <writeConstraint>
+              <writeConstraint>
                 <range>
                   <minimum>0</minimum>
                   <maximum>65535</maximum>
@@ -12488,7 +12486,7 @@ transferred one APB clock cycle later to the DAC_DOR1 register</description>
               <description>Prescaler value</description>
               <bitOffset>0</bitOffset>
               <bitWidth>16</bitWidth>
-			  <writeConstraint>
+              <writeConstraint>
                 <range>
                   <minimum>0</minimum>
                   <maximum>65535</maximum>
@@ -12512,7 +12510,7 @@ transferred one APB clock cycle later to the DAC_DOR1 register</description>
               only)</description>
               <bitOffset>16</bitOffset>
               <bitWidth>16</bitWidth>
-			  <writeConstraint>
+              <writeConstraint>
                 <range>
                   <minimum>0</minimum>
                   <maximum>65535</maximum>
@@ -12524,7 +12522,7 @@ transferred one APB clock cycle later to the DAC_DOR1 register</description>
               <description>Low Auto-reload value</description>
               <bitOffset>0</bitOffset>
               <bitWidth>16</bitWidth>
-			  <writeConstraint>
+              <writeConstraint>
                 <range>
                   <minimum>0</minimum>
                   <maximum>65535</maximum>
@@ -12548,7 +12546,7 @@ transferred one APB clock cycle later to the DAC_DOR1 register</description>
               only)</description>
               <bitOffset>16</bitOffset>
               <bitWidth>16</bitWidth>
-			  <writeConstraint>
+              <writeConstraint>
                 <range>
                   <minimum>0</minimum>
                   <maximum>65535</maximum>
@@ -12561,7 +12559,7 @@ transferred one APB clock cycle later to the DAC_DOR1 register</description>
               value</description>
               <bitOffset>0</bitOffset>
               <bitWidth>16</bitWidth>
-			  <writeConstraint>
+              <writeConstraint>
                 <range>
                   <minimum>0</minimum>
                   <maximum>65535</maximum>
@@ -12585,7 +12583,7 @@ transferred one APB clock cycle later to the DAC_DOR1 register</description>
               only)</description>
               <bitOffset>16</bitOffset>
               <bitWidth>16</bitWidth>
-			  <writeConstraint>
+              <writeConstraint>
                 <range>
                   <minimum>0</minimum>
                   <maximum>65535</maximum>
@@ -12598,7 +12596,7 @@ transferred one APB clock cycle later to the DAC_DOR1 register</description>
               value</description>
               <bitOffset>0</bitOffset>
               <bitWidth>16</bitWidth>
-			  <writeConstraint>
+              <writeConstraint>
                 <range>
                   <minimum>0</minimum>
                   <maximum>65535</maximum>
@@ -12622,7 +12620,7 @@ transferred one APB clock cycle later to the DAC_DOR1 register</description>
               only)</description>
               <bitOffset>16</bitOffset>
               <bitWidth>16</bitWidth>
-			  <writeConstraint>
+              <writeConstraint>
                 <range>
                   <minimum>0</minimum>
                   <maximum>65535</maximum>
@@ -12634,7 +12632,7 @@ transferred one APB clock cycle later to the DAC_DOR1 register</description>
               <description>Low Capture/Compare value</description>
               <bitOffset>0</bitOffset>
               <bitWidth>16</bitWidth>
-			  <writeConstraint>
+              <writeConstraint>
                 <range>
                   <minimum>0</minimum>
                   <maximum>65535</maximum>
@@ -12658,7 +12656,7 @@ transferred one APB clock cycle later to the DAC_DOR1 register</description>
               only)</description>
               <bitOffset>16</bitOffset>
               <bitWidth>16</bitWidth>
-			  <writeConstraint>
+              <writeConstraint>
                 <range>
                   <minimum>0</minimum>
                   <maximum>65535</maximum>
@@ -12670,7 +12668,7 @@ transferred one APB clock cycle later to the DAC_DOR1 register</description>
               <description>Low Capture/Compare value</description>
               <bitOffset>0</bitOffset>
               <bitWidth>16</bitWidth>
-			  <writeConstraint>
+              <writeConstraint>
                 <range>
                   <minimum>0</minimum>
                   <maximum>65535</maximum>
@@ -12791,7 +12789,7 @@ transferred one APB clock cycle later to the DAC_DOR1 register</description>
               <description>DMA base address</description>
               <bitOffset>0</bitOffset>
               <bitWidth>5</bitWidth>
-			  <writeConstraint>
+              <writeConstraint>
                 <range>
                   <minimum>0</minimum>
                   <maximum>31</maximum>
@@ -12815,7 +12813,7 @@ transferred one APB clock cycle later to the DAC_DOR1 register</description>
               accesses</description>
               <bitOffset>0</bitOffset>
               <bitWidth>16</bitWidth>
-			  <writeConstraint>
+              <writeConstraint>
                 <range>
                   <minimum>0</minimum>
                   <maximum>65535</maximum>
@@ -13067,7 +13065,7 @@ transferred one APB clock cycle later to the DAC_DOR1 register</description>
                   <name>Clear</name>
                   <description>Clears the update interrupt flag</description>
                   <value>0</value>
-               </enumeratedValue>
+                </enumeratedValue>
               </enumeratedValues>
             </field>
           </fields>
@@ -13221,7 +13219,7 @@ transferred one APB clock cycle later to the DAC_DOR1 register</description>
                 </enumeratedValue>
                 <enumeratedValue>
                   <name>ForceActive</name>
-                 <description>OCyREF is forced high.</description>
+                  <description>OCyREF is forced high.</description>
                   <value>5</value>
                 </enumeratedValue>
                 <enumeratedValue>
@@ -13479,7 +13477,7 @@ transferred one APB clock cycle later to the DAC_DOR1 register</description>
               <description>counter value</description>
               <bitOffset>0</bitOffset>
               <bitWidth>16</bitWidth>
-			  <writeConstraint>
+              <writeConstraint>
                 <range>
                   <minimum>0</minimum>
                   <maximum>65535</maximum>
@@ -13502,7 +13500,7 @@ transferred one APB clock cycle later to the DAC_DOR1 register</description>
               <description>Prescaler value</description>
               <bitOffset>0</bitOffset>
               <bitWidth>16</bitWidth>
-			  <writeConstraint>
+              <writeConstraint>
                 <range>
                   <minimum>0</minimum>
                   <maximum>65535</maximum>
@@ -13525,7 +13523,7 @@ transferred one APB clock cycle later to the DAC_DOR1 register</description>
               <description>Auto-reload value</description>
               <bitOffset>0</bitOffset>
               <bitWidth>16</bitWidth>
-			  <writeConstraint>
+              <writeConstraint>
                 <range>
                   <minimum>0</minimum>
                   <maximum>65535</maximum>
@@ -13548,7 +13546,7 @@ transferred one APB clock cycle later to the DAC_DOR1 register</description>
               <description>Capture/Compare 1 value</description>
               <bitOffset>0</bitOffset>
               <bitWidth>16</bitWidth>
-			  <writeConstraint>
+              <writeConstraint>
                 <range>
                   <minimum>0</minimum>
                   <maximum>65535</maximum>
@@ -13870,7 +13868,7 @@ transferred one APB clock cycle later to the DAC_DOR1 register</description>
               <description>Low counter value</description>
               <bitOffset>0</bitOffset>
               <bitWidth>16</bitWidth>
-			  <writeConstraint>
+              <writeConstraint>
                 <range>
                   <minimum>0</minimum>
                   <maximum>65535</maximum>
@@ -13893,7 +13891,7 @@ transferred one APB clock cycle later to the DAC_DOR1 register</description>
               <description>Prescaler value</description>
               <bitOffset>0</bitOffset>
               <bitWidth>16</bitWidth>
-			  <writeConstraint>
+              <writeConstraint>
                 <range>
                   <minimum>0</minimum>
                   <maximum>65535</maximum>
@@ -13916,7 +13914,7 @@ transferred one APB clock cycle later to the DAC_DOR1 register</description>
               <description>Low Auto-reload value</description>
               <bitOffset>0</bitOffset>
               <bitWidth>16</bitWidth>
-			  <writeConstraint>
+              <writeConstraint>
                 <range>
                   <minimum>0</minimum>
                   <maximum>65535</maximum>
@@ -14963,7 +14961,7 @@ transferred one APB clock cycle later to the DAC_DOR1 register</description>
               <description>SETENA</description>
               <bitOffset>0</bitOffset>
               <bitWidth>32</bitWidth>
-			  <writeConstraint>
+              <writeConstraint>
                 <range>
                   <minimum>0</minimum>
                   <maximum>4294967295</maximum>
@@ -14987,7 +14985,7 @@ transferred one APB clock cycle later to the DAC_DOR1 register</description>
               <description>CLRENA</description>
               <bitOffset>0</bitOffset>
               <bitWidth>32</bitWidth>
-			  <writeConstraint>
+              <writeConstraint>
                 <range>
                   <minimum>0</minimum>
                   <maximum>4294967295</maximum>
@@ -15010,7 +15008,7 @@ transferred one APB clock cycle later to the DAC_DOR1 register</description>
               <description>SETPEND</description>
               <bitOffset>0</bitOffset>
               <bitWidth>32</bitWidth>
-			  <writeConstraint>
+              <writeConstraint>
                 <range>
                   <minimum>0</minimum>
                   <maximum>4294967295</maximum>
@@ -15034,7 +15032,7 @@ transferred one APB clock cycle later to the DAC_DOR1 register</description>
               <description>CLRPEND</description>
               <bitOffset>0</bitOffset>
               <bitWidth>32</bitWidth>
-			  <writeConstraint>
+              <writeConstraint>
                 <range>
                   <minimum>0</minimum>
                   <maximum>4294967295</maximum>
@@ -15859,7 +15857,7 @@ transferred one APB clock cycle later to the DAC_DOR1 register</description>
               <description>Number of data to transfer</description>
               <bitOffset>0</bitOffset>
               <bitWidth>16</bitWidth>
-			  <writeConstraint>
+              <writeConstraint>
                 <range>
                   <minimum>0</minimum>
                   <maximum>65535</maximum>
@@ -15883,7 +15881,7 @@ transferred one APB clock cycle later to the DAC_DOR1 register</description>
               <description>Peripheral address</description>
               <bitOffset>0</bitOffset>
               <bitWidth>32</bitWidth>
-			  <writeConstraint>
+              <writeConstraint>
                 <range>
                   <minimum>0</minimum>
                   <maximum>4294967295</maximum>
@@ -15907,7 +15905,7 @@ transferred one APB clock cycle later to the DAC_DOR1 register</description>
               <description>Memory address</description>
               <bitOffset>0</bitOffset>
               <bitWidth>32</bitWidth>
-			  <writeConstraint>
+              <writeConstraint>
                 <range>
                   <minimum>0</minimum>
                   <maximum>4294967295</maximum>
@@ -16018,7 +16016,7 @@ transferred one APB clock cycle later to the DAC_DOR1 register</description>
               <description>Number of data to transfer</description>
               <bitOffset>0</bitOffset>
               <bitWidth>16</bitWidth>
-			  <writeConstraint>
+              <writeConstraint>
                 <range>
                   <minimum>0</minimum>
                   <maximum>65535</maximum>
@@ -16042,7 +16040,7 @@ transferred one APB clock cycle later to the DAC_DOR1 register</description>
               <description>Peripheral address</description>
               <bitOffset>0</bitOffset>
               <bitWidth>32</bitWidth>
-			  <writeConstraint>
+              <writeConstraint>
                 <range>
                   <minimum>0</minimum>
                   <maximum>4294967295</maximum>
@@ -16066,7 +16064,7 @@ transferred one APB clock cycle later to the DAC_DOR1 register</description>
               <description>Memory address</description>
               <bitOffset>0</bitOffset>
               <bitWidth>32</bitWidth>
-			  <writeConstraint>
+              <writeConstraint>
                 <range>
                   <minimum>0</minimum>
                   <maximum>4294967295</maximum>
@@ -16177,7 +16175,7 @@ transferred one APB clock cycle later to the DAC_DOR1 register</description>
               <description>Number of data to transfer</description>
               <bitOffset>0</bitOffset>
               <bitWidth>16</bitWidth>
-			  <writeConstraint>
+              <writeConstraint>
                 <range>
                   <minimum>0</minimum>
                   <maximum>65535</maximum>
@@ -16201,7 +16199,7 @@ transferred one APB clock cycle later to the DAC_DOR1 register</description>
               <description>Peripheral address</description>
               <bitOffset>0</bitOffset>
               <bitWidth>32</bitWidth>
-			  <writeConstraint>
+              <writeConstraint>
                 <range>
                   <minimum>0</minimum>
                   <maximum>4294967295</maximum>
@@ -16225,7 +16223,7 @@ transferred one APB clock cycle later to the DAC_DOR1 register</description>
               <description>Memory address</description>
               <bitOffset>0</bitOffset>
               <bitWidth>32</bitWidth>
-			  <writeConstraint>
+              <writeConstraint>
                 <range>
                   <minimum>0</minimum>
                   <maximum>4294967295</maximum>
@@ -16336,7 +16334,7 @@ transferred one APB clock cycle later to the DAC_DOR1 register</description>
               <description>Number of data to transfer</description>
               <bitOffset>0</bitOffset>
               <bitWidth>16</bitWidth>
-			  <writeConstraint>
+              <writeConstraint>
                 <range>
                   <minimum>0</minimum>
                   <maximum>65535</maximum>
@@ -16360,7 +16358,7 @@ transferred one APB clock cycle later to the DAC_DOR1 register</description>
               <description>Peripheral address</description>
               <bitOffset>0</bitOffset>
               <bitWidth>32</bitWidth>
-			  <writeConstraint>
+              <writeConstraint>
                 <range>
                   <minimum>0</minimum>
                   <maximum>4294967295</maximum>
@@ -16384,7 +16382,7 @@ transferred one APB clock cycle later to the DAC_DOR1 register</description>
               <description>Memory address</description>
               <bitOffset>0</bitOffset>
               <bitWidth>32</bitWidth>
-			  <writeConstraint>
+              <writeConstraint>
                 <range>
                   <minimum>0</minimum>
                   <maximum>4294967295</maximum>
@@ -16495,7 +16493,7 @@ transferred one APB clock cycle later to the DAC_DOR1 register</description>
               <description>Number of data to transfer</description>
               <bitOffset>0</bitOffset>
               <bitWidth>16</bitWidth>
-			  <writeConstraint>
+              <writeConstraint>
                 <range>
                   <minimum>0</minimum>
                   <maximum>65535</maximum>
@@ -16519,7 +16517,7 @@ transferred one APB clock cycle later to the DAC_DOR1 register</description>
               <description>Peripheral address</description>
               <bitOffset>0</bitOffset>
               <bitWidth>32</bitWidth>
-			  <writeConstraint>
+              <writeConstraint>
                 <range>
                   <minimum>0</minimum>
                   <maximum>4294967295</maximum>
@@ -16543,7 +16541,7 @@ transferred one APB clock cycle later to the DAC_DOR1 register</description>
               <description>Memory address</description>
               <bitOffset>0</bitOffset>
               <bitWidth>32</bitWidth>
-			  <writeConstraint>
+              <writeConstraint>
                 <range>
                   <minimum>0</minimum>
                   <maximum>4294967295</maximum>
@@ -16654,7 +16652,7 @@ transferred one APB clock cycle later to the DAC_DOR1 register</description>
               <description>Number of data to transfer</description>
               <bitOffset>0</bitOffset>
               <bitWidth>16</bitWidth>
-			  <writeConstraint>
+              <writeConstraint>
                 <range>
                   <minimum>0</minimum>
                   <maximum>65535</maximum>
@@ -16678,7 +16676,7 @@ transferred one APB clock cycle later to the DAC_DOR1 register</description>
               <description>Peripheral address</description>
               <bitOffset>0</bitOffset>
               <bitWidth>32</bitWidth>
-			  <writeConstraint>
+              <writeConstraint>
                 <range>
                   <minimum>0</minimum>
                   <maximum>4294967295</maximum>
@@ -16702,7 +16700,7 @@ transferred one APB clock cycle later to the DAC_DOR1 register</description>
               <description>Memory address</description>
               <bitOffset>0</bitOffset>
               <bitWidth>32</bitWidth>
-			  <writeConstraint>
+              <writeConstraint>
                 <range>
                   <minimum>0</minimum>
                   <maximum>4294967295</maximum>
@@ -16813,7 +16811,7 @@ transferred one APB clock cycle later to the DAC_DOR1 register</description>
               <description>Number of data to transfer</description>
               <bitOffset>0</bitOffset>
               <bitWidth>16</bitWidth>
-			  <writeConstraint>
+              <writeConstraint>
                 <range>
                   <minimum>0</minimum>
                   <maximum>65535</maximum>
@@ -16837,7 +16835,7 @@ transferred one APB clock cycle later to the DAC_DOR1 register</description>
               <description>Peripheral address</description>
               <bitOffset>0</bitOffset>
               <bitWidth>32</bitWidth>
-			  <writeConstraint>
+              <writeConstraint>
                 <range>
                   <minimum>0</minimum>
                   <maximum>4294967295</maximum>
@@ -16861,7 +16859,7 @@ transferred one APB clock cycle later to the DAC_DOR1 register</description>
               <description>Memory address</description>
               <bitOffset>0</bitOffset>
               <bitWidth>32</bitWidth>
-			  <writeConstraint>
+              <writeConstraint>
                 <range>
                   <minimum>0</minimum>
                   <maximum>4294967295</maximum>
@@ -16914,7 +16912,7 @@ transferred one APB clock cycle later to the DAC_DOR1 register</description>
                   <description>HSI oscillator ON</description>
                   <value>1</value>
                 </enumeratedValue>
-            </enumeratedValues>
+              </enumeratedValues>
             </field>
             <field>
               <name>HSIRDY</name>
@@ -16964,7 +16962,7 @@ transferred one APB clock cycle later to the DAC_DOR1 register</description>
                   <description>HSE oscillator ON</description>
                   <value>1</value>
                 </enumeratedValue>
-            </enumeratedValues>
+              </enumeratedValues>
             </field>
             <field>
               <name>HSERDY</name>
@@ -16992,7 +16990,7 @@ transferred one APB clock cycle later to the DAC_DOR1 register</description>
                   <description>HSE crystal oscillator bypassed with external clock</description>
                   <value>1</value>
                 </enumeratedValue>
-            </enumeratedValues>
+              </enumeratedValues>
             </field>
             <field>
               <name>CSSON</name>
@@ -17012,7 +17010,7 @@ transferred one APB clock cycle later to the DAC_DOR1 register</description>
                   <description>Clock security system enabled (clock detector ON if the HSE is ready, OFF if not).</description>
                   <value>1</value>
                 </enumeratedValue>
-            </enumeratedValues>
+              </enumeratedValues>
             </field>
             <field>
               <name>PLLON</name>
@@ -17031,7 +17029,7 @@ transferred one APB clock cycle later to the DAC_DOR1 register</description>
                   <description>PLL On.</description>
                   <value>1</value>
                 </enumeratedValue>
-            </enumeratedValues>
+              </enumeratedValues>
             </field>
             <field>
               <name>PLLRDY</name>
@@ -17428,7 +17426,7 @@ transferred one APB clock cycle later to the DAC_DOR1 register</description>
               <bitWidth>1</bitWidth>
               <access>read-write</access>
               <enumeratedValues>
-				<enumeratedValue>
+                <enumeratedValue>
                   <name>div2</name>
                   <description>PLL is divided by 2 for MCO</description>
                   <value>0</value>
@@ -17525,7 +17523,7 @@ transferred one APB clock cycle later to the DAC_DOR1 register</description>
                   <description>LSI ready interrupt enabled.</description>
                   <value>1</value>
                 </enumeratedValue>
-            </enumeratedValues>
+              </enumeratedValues>
             </field>
             <field>
               <name>LSERDYIE</name>
@@ -17544,7 +17542,7 @@ transferred one APB clock cycle later to the DAC_DOR1 register</description>
                   <description>LSE ready interrupt enabled.</description>
                   <value>1</value>
                 </enumeratedValue>
-            </enumeratedValues>
+              </enumeratedValues>
             </field>
             <field>
               <name>HSIRDYIE</name>
@@ -17563,7 +17561,7 @@ transferred one APB clock cycle later to the DAC_DOR1 register</description>
                   <description>HSI ready interrupt enabled.</description>
                   <value>1</value>
                 </enumeratedValue>
-            </enumeratedValues>
+              </enumeratedValues>
             </field>
             <field>
               <name>HSERDYIE</name>
@@ -17582,7 +17580,7 @@ transferred one APB clock cycle later to the DAC_DOR1 register</description>
                   <description>HSE ready interrupt enabled.</description>
                   <value>1</value>
                 </enumeratedValue>
-            </enumeratedValues>
+              </enumeratedValues>
             </field>
             <field>
               <name>PLLRDYIE</name>
@@ -17601,7 +17599,7 @@ transferred one APB clock cycle later to the DAC_DOR1 register</description>
                   <description>PLL lock interrupt enabled.</description>
                   <value>1</value>
                 </enumeratedValue>
-            </enumeratedValues>
+              </enumeratedValues>
             </field>
             <field>
               <name>HSI14RDYE</name>
@@ -17621,7 +17619,7 @@ transferred one APB clock cycle later to the DAC_DOR1 register</description>
                   <description>HSI14 ready interrupt enabled.</description>
                   <value>1</value>
                 </enumeratedValue>
-            </enumeratedValues>
+              </enumeratedValues>
             </field>
             <field>
               <name>HSI48RDYIE</name>
@@ -17641,7 +17639,7 @@ transferred one APB clock cycle later to the DAC_DOR1 register</description>
                   <description>HSI48 ready interrupt enabled.</description>
                   <value>1</value>
                 </enumeratedValue>
-            </enumeratedValues>
+              </enumeratedValues>
             </field>
             <field>
               <name>LSIRDYC</name>
@@ -17655,7 +17653,7 @@ transferred one APB clock cycle later to the DAC_DOR1 register</description>
                   <description>LSIRDYF Cleared.</description>
                   <value>1</value>
                 </enumeratedValue>
-            </enumeratedValues>
+              </enumeratedValues>
             </field>
             <field>
               <name>LSERDYC</name>
@@ -17669,7 +17667,7 @@ transferred one APB clock cycle later to the DAC_DOR1 register</description>
                   <description>LSERDYF Cleared.</description>
                   <value>1</value>
                 </enumeratedValue>
-            </enumeratedValues>
+              </enumeratedValues>
             </field>
             <field>
               <name>HSIRDYC</name>
@@ -17683,7 +17681,7 @@ transferred one APB clock cycle later to the DAC_DOR1 register</description>
                   <description>HSIRDYF Cleared.</description>
                   <value>1</value>
                 </enumeratedValue>
-            </enumeratedValues>
+              </enumeratedValues>
             </field>
             <field>
               <name>HSERDYC</name>
@@ -17697,7 +17695,7 @@ transferred one APB clock cycle later to the DAC_DOR1 register</description>
                   <description>HSERDYF Cleared.</description>
                   <value>1</value>
                 </enumeratedValue>
-            </enumeratedValues>
+              </enumeratedValues>
             </field>
             <field>
               <name>PLLRDYC</name>
@@ -17711,7 +17709,7 @@ transferred one APB clock cycle later to the DAC_DOR1 register</description>
                   <description>PLLRDYF Cleared.</description>
                   <value>1</value>
                 </enumeratedValue>
-            </enumeratedValues>
+              </enumeratedValues>
             </field>
             <field>
               <name>HSI14RDYC</name>
@@ -17726,7 +17724,7 @@ transferred one APB clock cycle later to the DAC_DOR1 register</description>
                   <description>HSI14RDYF Cleared.</description>
                   <value>1</value>
                 </enumeratedValue>
-            </enumeratedValues>
+              </enumeratedValues>
             </field>
             <field>
               <name>HSI48RDYC</name>
@@ -17741,7 +17739,7 @@ transferred one APB clock cycle later to the DAC_DOR1 register</description>
                   <description>HSI48RDYF Cleared.</description>
                   <value>1</value>
                 </enumeratedValue>
-            </enumeratedValues>
+              </enumeratedValues>
             </field>
             <field>
               <name>CSSC</name>
@@ -17756,7 +17754,7 @@ transferred one APB clock cycle later to the DAC_DOR1 register</description>
                   <description>CSSF Cleared.</description>
                   <value>1</value>
                 </enumeratedValue>
-            </enumeratedValues>
+              </enumeratedValues>
             </field>
           </fields>
         </register>
@@ -17781,7 +17779,7 @@ transferred one APB clock cycle later to the DAC_DOR1 register</description>
                   <description>Reset SYSCFG.</description>
                   <value>1</value>
                 </enumeratedValue>
-            </enumeratedValues>
+              </enumeratedValues>
             </field>
             <field>
               <name>ADCRST</name>
@@ -17794,7 +17792,7 @@ transferred one APB clock cycle later to the DAC_DOR1 register</description>
                   <description>Reset ADC.</description>
                   <value>1</value>
                 </enumeratedValue>
-            </enumeratedValues>
+              </enumeratedValues>
             </field>
             <field>
               <name>TIM1RST</name>
@@ -17807,7 +17805,7 @@ transferred one APB clock cycle later to the DAC_DOR1 register</description>
                   <description>Reset TIM1 timer.</description>
                   <value>1</value>
                 </enumeratedValue>
-            </enumeratedValues>
+              </enumeratedValues>
             </field>
             <field>
               <name>SPI1RST</name>
@@ -17820,7 +17818,7 @@ transferred one APB clock cycle later to the DAC_DOR1 register</description>
                   <description>Reset SPI1.</description>
                   <value>1</value>
                 </enumeratedValue>
-            </enumeratedValues>
+              </enumeratedValues>
             </field>
             <field>
               <name>USART1RST</name>
@@ -17833,7 +17831,7 @@ transferred one APB clock cycle later to the DAC_DOR1 register</description>
                   <description>Reset USART1.</description>
                   <value>1</value>
                 </enumeratedValue>
-            </enumeratedValues>
+              </enumeratedValues>
             </field>
             <field>
               <name>TIM15RST</name>
@@ -17846,7 +17844,7 @@ transferred one APB clock cycle later to the DAC_DOR1 register</description>
                   <description>Reset TIM15 timer.</description>
                   <value>1</value>
                 </enumeratedValue>
-            </enumeratedValues>
+              </enumeratedValues>
             </field>
             <field>
               <name>TIM16RST</name>
@@ -17859,7 +17857,7 @@ transferred one APB clock cycle later to the DAC_DOR1 register</description>
                   <description>Reset TIM16 timer.</description>
                   <value>1</value>
                 </enumeratedValue>
-            </enumeratedValues>
+              </enumeratedValues>
             </field>
             <field>
               <name>TIM17RST</name>
@@ -17872,7 +17870,7 @@ transferred one APB clock cycle later to the DAC_DOR1 register</description>
                   <description>Reset TIM17 timer.</description>
                   <value>1</value>
                 </enumeratedValue>
-            </enumeratedValues>
+              </enumeratedValues>
             </field>
             <field>
               <name>DBGMCURST</name>
@@ -17885,7 +17883,7 @@ transferred one APB clock cycle later to the DAC_DOR1 register</description>
                   <description>Reset Debug MCU.</description>
                   <value>1</value>
                 </enumeratedValue>
-            </enumeratedValues>
+              </enumeratedValues>
             </field>
           </fields>
         </register>
@@ -17910,7 +17908,7 @@ transferred one APB clock cycle later to the DAC_DOR1 register</description>
                   <description>Reset TIM2 timer.</description>
                   <value>1</value>
                 </enumeratedValue>
-            </enumeratedValues>
+              </enumeratedValues>
             </field>
             <field>
               <name>TIM3RST</name>
@@ -17923,7 +17921,7 @@ transferred one APB clock cycle later to the DAC_DOR1 register</description>
                   <description>Reset TIM3 timer.</description>
                   <value>1</value>
                 </enumeratedValue>
-            </enumeratedValues>
+              </enumeratedValues>
             </field>
             <field>
               <name>TIM6RST</name>
@@ -17936,7 +17934,7 @@ transferred one APB clock cycle later to the DAC_DOR1 register</description>
                   <description>Reset TIM6 timer.</description>
                   <value>1</value>
                 </enumeratedValue>
-            </enumeratedValues>
+              </enumeratedValues>
             </field>
             <field>
               <name>TIM7RST</name>
@@ -17949,7 +17947,7 @@ transferred one APB clock cycle later to the DAC_DOR1 register</description>
                   <description>Reset TIM7 timer.</description>
                   <value>1</value>
                 </enumeratedValue>
-            </enumeratedValues>
+              </enumeratedValues>
             </field>
             <field>
               <name>TIM14RST</name>
@@ -17962,7 +17960,7 @@ transferred one APB clock cycle later to the DAC_DOR1 register</description>
                   <description>Reset TIM14 timer.</description>
                   <value>1</value>
                 </enumeratedValue>
-            </enumeratedValues>
+              </enumeratedValues>
             </field>
             <field>
               <name>WWDGRST</name>
@@ -17975,7 +17973,7 @@ transferred one APB clock cycle later to the DAC_DOR1 register</description>
                   <description>Reset window watchdog.</description>
                   <value>1</value>
                 </enumeratedValue>
-            </enumeratedValues>
+              </enumeratedValues>
             </field>
             <field>
               <name>SPI2RST</name>
@@ -17988,7 +17986,7 @@ transferred one APB clock cycle later to the DAC_DOR1 register</description>
                   <description>Reset SPI2.</description>
                   <value>1</value>
                 </enumeratedValue>
-            </enumeratedValues>
+              </enumeratedValues>
             </field>
             <field>
               <name>USART2RST</name>
@@ -18001,7 +17999,7 @@ transferred one APB clock cycle later to the DAC_DOR1 register</description>
                   <description>Reset USART2.</description>
                   <value>1</value>
                 </enumeratedValue>
-            </enumeratedValues>
+              </enumeratedValues>
             </field>
             <field>
               <name>USART3RST</name>
@@ -18014,7 +18012,7 @@ transferred one APB clock cycle later to the DAC_DOR1 register</description>
                   <description>Reset USART3.</description>
                   <value>1</value>
                 </enumeratedValue>
-            </enumeratedValues>
+              </enumeratedValues>
             </field>
             <field>
               <name>USART4RST</name>
@@ -18027,7 +18025,7 @@ transferred one APB clock cycle later to the DAC_DOR1 register</description>
                   <description>Reset USART4.</description>
                   <value>1</value>
                 </enumeratedValue>
-            </enumeratedValues>
+              </enumeratedValues>
             </field>
             <field>
               <name>I2C1RST</name>
@@ -18040,7 +18038,7 @@ transferred one APB clock cycle later to the DAC_DOR1 register</description>
                   <description>Reset I2C1.</description>
                   <value>1</value>
                 </enumeratedValue>
-            </enumeratedValues>
+              </enumeratedValues>
             </field>
             <field>
               <name>I2C2RST</name>
@@ -18053,7 +18051,7 @@ transferred one APB clock cycle later to the DAC_DOR1 register</description>
                   <description>Reset I2C2.</description>
                   <value>1</value>
                 </enumeratedValue>
-            </enumeratedValues>
+              </enumeratedValues>
             </field>
             <field>
               <name>USBRST</name>
@@ -18066,7 +18064,7 @@ transferred one APB clock cycle later to the DAC_DOR1 register</description>
                   <description>Reset USB interface.</description>
                   <value>1</value>
                 </enumeratedValue>
-            </enumeratedValues>
+              </enumeratedValues>
             </field>
             <field>
               <name>CANRST</name>
@@ -18079,7 +18077,7 @@ transferred one APB clock cycle later to the DAC_DOR1 register</description>
                   <description>Reset CAN interface.</description>
                   <value>1</value>
                 </enumeratedValue>
-            </enumeratedValues>
+              </enumeratedValues>
             </field>
             <field>
               <name>CRSRST</name>
@@ -18093,7 +18091,7 @@ transferred one APB clock cycle later to the DAC_DOR1 register</description>
                   <description>Reset CRS interface.</description>
                   <value>1</value>
                 </enumeratedValue>
-            </enumeratedValues>
+              </enumeratedValues>
             </field>
             <field>
               <name>PWRRST</name>
@@ -18106,7 +18104,7 @@ transferred one APB clock cycle later to the DAC_DOR1 register</description>
                   <description>Reset power interface.</description>
                   <value>1</value>
                 </enumeratedValue>
-            </enumeratedValues>
+              </enumeratedValues>
             </field>
             <field>
               <name>DACRST</name>
@@ -18119,7 +18117,7 @@ transferred one APB clock cycle later to the DAC_DOR1 register</description>
                   <description>Reset DAC.</description>
                   <value>1</value>
                 </enumeratedValue>
-            </enumeratedValues>
+              </enumeratedValues>
             </field>
             <field>
               <name>CECRST</name>
@@ -18132,7 +18130,7 @@ transferred one APB clock cycle later to the DAC_DOR1 register</description>
                   <description>Reset HDMI CEC.</description>
                   <value>1</value>
                 </enumeratedValue>
-            </enumeratedValues>
+              </enumeratedValues>
             </field>
           </fields>
         </register>
@@ -18770,7 +18768,7 @@ transferred one APB clock cycle later to the DAC_DOR1 register</description>
                   <description>Reset I/O port A.</description>
                   <value>1</value>
                 </enumeratedValue>
-            </enumeratedValues>
+              </enumeratedValues>
             </field>
             <field>
               <name>IOPBRST</name>
@@ -18783,7 +18781,7 @@ transferred one APB clock cycle later to the DAC_DOR1 register</description>
                   <description>Reset I/O port B.</description>
                   <value>1</value>
                 </enumeratedValue>
-            </enumeratedValues>
+              </enumeratedValues>
             </field>
             <field>
               <name>IOPCRST</name>
@@ -18796,7 +18794,7 @@ transferred one APB clock cycle later to the DAC_DOR1 register</description>
                   <description>Reset I/O port C.</description>
                   <value>1</value>
                 </enumeratedValue>
-            </enumeratedValues>
+              </enumeratedValues>
             </field>
             <field>
               <name>IOPDRST</name>
@@ -18809,7 +18807,7 @@ transferred one APB clock cycle later to the DAC_DOR1 register</description>
                   <description>Reset I/O port D.</description>
                   <value>1</value>
                 </enumeratedValue>
-            </enumeratedValues>
+              </enumeratedValues>
             </field>
             <field>
               <name>IOPFRST</name>
@@ -18822,7 +18820,7 @@ transferred one APB clock cycle later to the DAC_DOR1 register</description>
                   <description>Reset I/O port F.</description>
                   <value>1</value>
                 </enumeratedValue>
-            </enumeratedValues>
+              </enumeratedValues>
             </field>
             <field>
               <name>TSCRST</name>
@@ -18836,7 +18834,7 @@ transferred one APB clock cycle later to the DAC_DOR1 register</description>
                   <description>Reset TSC.</description>
                   <value>1</value>
                 </enumeratedValue>
-            </enumeratedValues>
+              </enumeratedValues>
             </field>
           </fields>
         </register>
@@ -18849,93 +18847,8 @@ transferred one APB clock cycle later to the DAC_DOR1 register</description>
           <access>read-write</access>
           <resetValue>0x00000000</resetValue>
           <fields>
-            <field>
-              <name>PREDIV</name>
-              <description>PREDIV division factor</description>
-              <bitOffset>0</bitOffset>
-              <bitWidth>4</bitWidth>
-*              <enumeratedValues>
-                <enumeratedValue>
-                  <name>Div1</name>
-                  <description>PREDIV input clock not divided.</description>
-                  <value>0</value>
-                </enumeratedValue>
-                <enumeratedValue>
-                  <name>Div2</name>
-                  <description>PREDIV input clock divided by 2.</description>
-                  <value>1</value>
-                </enumeratedValue>
-                <enumeratedValue>
-                  <name>Div3</name>
-                  <description>PREDIV input clock divided by 3.</description>
-                  <value>2</value>
-                </enumeratedValue>
-                <enumeratedValue>
-                  <name>Div4</name>
-                  <description>PREDIV input clock divided by 4.</description>
-                  <value>3</value>
-                </enumeratedValue>
-                <enumeratedValue>
-                  <name>Div5</name>
-                  <description>PREDIV input clock divided by 5.</description>
-                  <value>4</value>
-                </enumeratedValue>
-                <enumeratedValue>
-                  <name>Div6</name>
-                  <description>PREDIV input clock divided by 6.</description>
-                  <value>5</value>
-                </enumeratedValue>
-                <enumeratedValue>
-                  <name>Div7</name>
-                  <description>PREDIV input clock divided by 7.</description>
-                  <value>6</value>
-                </enumeratedValue>
-                <enumeratedValue>
-                  <name>Div8</name>
-                  <description>PREDIV input clock divided by 8.</description>
-                  <value>7</value>
-                </enumeratedValue>
-                <enumeratedValue>
-                  <name>Div9</name>
-                  <description>PREDIV input clock divided by 9.</description>
-                  <value>8</value>
-                </enumeratedValue>
-                <enumeratedValue>
-                  <name>Div10</name>
-                  <description>PREDIV input clock divided by 10.</description>
-                  <value>9</value>
-                </enumeratedValue>
-                <enumeratedValue>
-                  <name>Div11</name>
-                  <description>PREDIV input clock divided by 11.</description>
-                  <value>10</value>
-                </enumeratedValue>
-                <enumeratedValue>
-                  <name>Div12</name>
-                  <description>PREDIV input clock divided by 12.</description>
-                  <value>11</value>
-                </enumeratedValue>
-                <enumeratedValue>
-                  <name>Div13</name>
-                  <description>PREDIV input clock divided by 13.</description>
-                  <value>12</value>
-                </enumeratedValue>
-                <enumeratedValue>
-                  <name>Div14</name>
-                  <description>PREDIV input clock divided by 14.</description>
-                  <value>13</value>
-                </enumeratedValue>
-                <enumeratedValue>
-                  <name>Div15</name>
-                  <description>PREDIV input clock divided by 15.</description>
-                  <value>14</value>
-                </enumeratedValue>
-                <enumeratedValue>
-                  <name>Div16</name>
-                  <description>PREDIV input clock divided by 16.</description>
-                  <value>15</value>
-                </enumeratedValue>
-            </enumeratedValues>
+            <field><name>PREDIV</name><description>PREDIV division factor</description><bitOffset>0</bitOffset><bitWidth>4</bitWidth>
+*              <enumeratedValues><enumeratedValue><name>Div1</name><description>PREDIV input clock not divided.</description><value>0</value></enumeratedValue><enumeratedValue><name>Div2</name><description>PREDIV input clock divided by 2.</description><value>1</value></enumeratedValue><enumeratedValue><name>Div3</name><description>PREDIV input clock divided by 3.</description><value>2</value></enumeratedValue><enumeratedValue><name>Div4</name><description>PREDIV input clock divided by 4.</description><value>3</value></enumeratedValue><enumeratedValue><name>Div5</name><description>PREDIV input clock divided by 5.</description><value>4</value></enumeratedValue><enumeratedValue><name>Div6</name><description>PREDIV input clock divided by 6.</description><value>5</value></enumeratedValue><enumeratedValue><name>Div7</name><description>PREDIV input clock divided by 7.</description><value>6</value></enumeratedValue><enumeratedValue><name>Div8</name><description>PREDIV input clock divided by 8.</description><value>7</value></enumeratedValue><enumeratedValue><name>Div9</name><description>PREDIV input clock divided by 9.</description><value>8</value></enumeratedValue><enumeratedValue><name>Div10</name><description>PREDIV input clock divided by 10.</description><value>9</value></enumeratedValue><enumeratedValue><name>Div11</name><description>PREDIV input clock divided by 11.</description><value>10</value></enumeratedValue><enumeratedValue><name>Div12</name><description>PREDIV input clock divided by 12.</description><value>11</value></enumeratedValue><enumeratedValue><name>Div13</name><description>PREDIV input clock divided by 13.</description><value>12</value></enumeratedValue><enumeratedValue><name>Div14</name><description>PREDIV input clock divided by 14.</description><value>13</value></enumeratedValue><enumeratedValue><name>Div15</name><description>PREDIV input clock divided by 15.</description><value>14</value></enumeratedValue><enumeratedValue><name>Div16</name><description>PREDIV input clock divided by 16.</description><value>15</value></enumeratedValue></enumeratedValues>
             </field>
           </fields>
         </register>
@@ -18954,7 +18867,7 @@ transferred one APB clock cycle later to the DAC_DOR1 register</description>
               selection</description>
               <bitOffset>0</bitOffset>
               <bitWidth>2</bitWidth>
-            <enumeratedValues>
+              <enumeratedValues>
                 <enumeratedValue>
                   <name>PCLK</name>
                   <description>PCLK selected as USART3 clock source (default).</description>
@@ -18975,7 +18888,7 @@ transferred one APB clock cycle later to the DAC_DOR1 register</description>
                   <description>HSI clock selected as USART3 clock.</description>
                   <value>3</value>
                 </enumeratedValue>
-            </enumeratedValues>
+              </enumeratedValues>
             </field>
             <field>
               <name>I2C1SW</name>
@@ -18983,7 +18896,7 @@ transferred one APB clock cycle later to the DAC_DOR1 register</description>
               selection</description>
               <bitOffset>4</bitOffset>
               <bitWidth>1</bitWidth>
-            <enumeratedValues>
+              <enumeratedValues>
                 <enumeratedValue>
                   <name>HSI</name>
                   <description>HSI clock selected as I2C1 clock source (default).</description>
@@ -18994,7 +18907,7 @@ transferred one APB clock cycle later to the DAC_DOR1 register</description>
                   <description>System clock (SYSCLK) selected as I2C1 clock.</description>
                   <value>1</value>
                 </enumeratedValue>
-            </enumeratedValues>
+              </enumeratedValues>
             </field>
             <field>
               <name>CECSW</name>
@@ -19002,7 +18915,7 @@ transferred one APB clock cycle later to the DAC_DOR1 register</description>
               selection</description>
               <bitOffset>6</bitOffset>
               <bitWidth>1</bitWidth>
-            <enumeratedValues>
+              <enumeratedValues>
                 <enumeratedValue>
                   <name>HSI</name>
                   <description>HSI clock, divided by 244, selected as CEC clock (default).</description>
@@ -19013,14 +18926,14 @@ transferred one APB clock cycle later to the DAC_DOR1 register</description>
                   <description>LSE clock selected as CEC clock.</description>
                   <value>1</value>
                 </enumeratedValue>
-            </enumeratedValues>
+              </enumeratedValues>
             </field>
             <field>
               <name>USBSW</name>
               <description>USB clock source selection</description>
               <bitOffset>7</bitOffset>
               <bitWidth>1</bitWidth>
-            <enumeratedValues>
+              <enumeratedValues>
                 <enumeratedValue>
                   <name>HSI48</name>
                   <description>HSI48 clock selected as USB clock source (default).</description>
@@ -19031,7 +18944,7 @@ transferred one APB clock cycle later to the DAC_DOR1 register</description>
                   <description>PLL clock (PLLCLK) selected as USB clock.</description>
                   <value>1</value>
                 </enumeratedValue>
-            </enumeratedValues>
+              </enumeratedValues>
             </field>
             <field>
               <name>ADCSW</name>
@@ -19045,7 +18958,7 @@ transferred one APB clock cycle later to the DAC_DOR1 register</description>
               selection</description>
               <bitOffset>16</bitOffset>
               <bitWidth>2</bitWidth>
-            <enumeratedValues>
+              <enumeratedValues>
                 <enumeratedValue>
                   <name>PCLK</name>
                   <description>PCLK selected as USART3 clock source (default).</description>
@@ -19066,7 +18979,7 @@ transferred one APB clock cycle later to the DAC_DOR1 register</description>
                   <description>HSI clock selected as USART3 clock.</description>
                   <value>3</value>
                 </enumeratedValue>
-            </enumeratedValues>
+              </enumeratedValues>
             </field>
           </fields>
         </register>
@@ -19084,7 +18997,7 @@ transferred one APB clock cycle later to the DAC_DOR1 register</description>
               <bitOffset>0</bitOffset>
               <bitWidth>1</bitWidth>
               <access>read-write</access>
-            <enumeratedValues>
+              <enumeratedValues>
                 <enumeratedValue>
                   <name>Disabled</name>
                   <description>HSI14 oscillator OFF.</description>
@@ -19095,7 +19008,7 @@ transferred one APB clock cycle later to the DAC_DOR1 register</description>
                   <description>HSI14 oscillator ON.</description>
                   <value>1</value>
                 </enumeratedValue>
-            </enumeratedValues>
+              </enumeratedValues>
             </field>
             <field>
               <name>HSI14RDY</name>
@@ -19111,7 +19024,7 @@ transferred one APB clock cycle later to the DAC_DOR1 register</description>
               <bitOffset>2</bitOffset>
               <bitWidth>1</bitWidth>
               <access>read-write</access>
-            <enumeratedValues>
+              <enumeratedValues>
                 <enumeratedValue>
                   <name>Enabled</name>
                   <description>ADC interface can turn on the HSI14 oscillator.</description>
@@ -19122,7 +19035,7 @@ transferred one APB clock cycle later to the DAC_DOR1 register</description>
                   <description>ADC interface can not turn on the HSI14 oscillator.</description>
                   <value>1</value>
                 </enumeratedValue>
-            </enumeratedValues>
+              </enumeratedValues>
             </field>
             <field>
               <name>HSI14TRIM</name>
@@ -19150,7 +19063,7 @@ transferred one APB clock cycle later to the DAC_DOR1 register</description>
               <bitOffset>16</bitOffset>
               <bitWidth>1</bitWidth>
               <access>read-write</access>
-            <enumeratedValues>
+              <enumeratedValues>
                 <enumeratedValue>
                   <name>Disabled</name>
                   <description>HSI48 oscillator OFF.</description>
@@ -19161,7 +19074,7 @@ transferred one APB clock cycle later to the DAC_DOR1 register</description>
                   <description>HSI48 oscillator ON.</description>
                   <value>1</value>
                 </enumeratedValue>
-            </enumeratedValues>
+              </enumeratedValues>
             </field>
             <field>
               <name>HSI48RDY</name>
@@ -20195,7 +20108,7 @@ transferred one APB clock cycle later to the DAC_DOR1 register</description>
               <description>USART enable</description>
               <bitOffset>0</bitOffset>
               <bitWidth>1</bitWidth>
-			  <enumeratedValues>
+              <enumeratedValues>
                 <name>ENABLED</name>
                 <enumeratedValue>
                   <name>Disabled</name>
@@ -20214,7 +20127,7 @@ transferred one APB clock cycle later to the DAC_DOR1 register</description>
               <description>USART enable in Stop mode</description>
               <bitOffset>1</bitOffset>
               <bitWidth>1</bitWidth>
-			  <enumeratedValues>
+              <enumeratedValues>
                 <enumeratedValue>
                   <name>NotAble</name>
                   <description>USART not able to wake up the MCU from Stop mode.</description>
@@ -20232,7 +20145,7 @@ transferred one APB clock cycle later to the DAC_DOR1 register</description>
               <description>Receiver enable</description>
               <bitOffset>2</bitOffset>
               <bitWidth>1</bitWidth>
-			  <enumeratedValues>
+              <enumeratedValues>
                 <name>ENABLED</name>
                 <enumeratedValue>
                   <name>Disabled</name>
@@ -20251,7 +20164,7 @@ transferred one APB clock cycle later to the DAC_DOR1 register</description>
               <description>Transmitter enable</description>
               <bitOffset>3</bitOffset>
               <bitWidth>1</bitWidth>
-			  <enumeratedValues>
+              <enumeratedValues>
                 <name>ENABLED</name>
                 <enumeratedValue>
                   <name>Disabled</name>
@@ -20270,7 +20183,7 @@ transferred one APB clock cycle later to the DAC_DOR1 register</description>
               <description>IDLE interrupt enable</description>
               <bitOffset>4</bitOffset>
               <bitWidth>1</bitWidth>
-			  <enumeratedValues>
+              <enumeratedValues>
                 <name>ENABLED</name>
                 <enumeratedValue>
                   <name>Disabled</name>
@@ -20289,7 +20202,7 @@ transferred one APB clock cycle later to the DAC_DOR1 register</description>
               <description>RXNE interrupt enable</description>
               <bitOffset>5</bitOffset>
               <bitWidth>1</bitWidth>
-			  <enumeratedValues>
+              <enumeratedValues>
                 <name>ENABLED</name>
                 <enumeratedValue>
                   <name>Disabled</name>
@@ -20309,7 +20222,7 @@ transferred one APB clock cycle later to the DAC_DOR1 register</description>
               enable</description>
               <bitOffset>6</bitOffset>
               <bitWidth>1</bitWidth>
-			  <enumeratedValues>
+              <enumeratedValues>
                 <name>ENABLED</name>
                 <enumeratedValue>
                   <name>Disabled</name>
@@ -20328,7 +20241,7 @@ transferred one APB clock cycle later to the DAC_DOR1 register</description>
               <description>interrupt enable</description>
               <bitOffset>7</bitOffset>
               <bitWidth>1</bitWidth>
-			  <enumeratedValues>
+              <enumeratedValues>
                 <name>ENABLED</name>
                 <enumeratedValue>
                   <name>Disabled</name>
@@ -20347,7 +20260,7 @@ transferred one APB clock cycle later to the DAC_DOR1 register</description>
               <description>PE interrupt enable</description>
               <bitOffset>8</bitOffset>
               <bitWidth>1</bitWidth>
-			  <enumeratedValues>
+              <enumeratedValues>
                 <name>ENABLED</name>
                 <enumeratedValue>
                   <name>Disabled</name>
@@ -20366,7 +20279,7 @@ transferred one APB clock cycle later to the DAC_DOR1 register</description>
               <description>Parity selection</description>
               <bitOffset>9</bitOffset>
               <bitWidth>1</bitWidth>
-			  <enumeratedValues>
+              <enumeratedValues>
                 <enumeratedValue>
                   <name>Even</name>
                   <description>Even parity.</description>
@@ -20384,7 +20297,7 @@ transferred one APB clock cycle later to the DAC_DOR1 register</description>
               <description>Parity control enable</description>
               <bitOffset>10</bitOffset>
               <bitWidth>1</bitWidth>
-			  <enumeratedValues>
+              <enumeratedValues>
                 <name>ENABLED</name>
                 <enumeratedValue>
                   <name>Disabled</name>
@@ -20403,7 +20316,7 @@ transferred one APB clock cycle later to the DAC_DOR1 register</description>
               <description>Receiver wakeup method</description>
               <bitOffset>11</bitOffset>
               <bitWidth>1</bitWidth>
-			  <enumeratedValues>
+              <enumeratedValues>
                 <enumeratedValue>
                   <name>Idle</name>
                   <description>Idle line.</description>
@@ -20421,7 +20334,7 @@ transferred one APB clock cycle later to the DAC_DOR1 register</description>
               <description>Word length</description>
               <bitOffset>12</bitOffset>
               <bitWidth>1</bitWidth>
-			  <enumeratedValues>
+              <enumeratedValues>
                 <enumeratedValue>
                   <name>8bits</name>
                   <description>1 Start bit, 8 data bits, n stop bits (Do not miss M1 bit = 0).</description>
@@ -20439,7 +20352,7 @@ transferred one APB clock cycle later to the DAC_DOR1 register</description>
               <description>Mute mode enable</description>
               <bitOffset>13</bitOffset>
               <bitWidth>1</bitWidth>
-			  <enumeratedValues>
+              <enumeratedValues>
                 <enumeratedValue>
                   <name>Disabled</name>
                   <description>Receiver in active mode permanently.</description>
@@ -20458,7 +20371,7 @@ transferred one APB clock cycle later to the DAC_DOR1 register</description>
               enable</description>
               <bitOffset>14</bitOffset>
               <bitWidth>1</bitWidth>
-			  <enumeratedValues>
+              <enumeratedValues>
                 <enumeratedValue>
                   <name>Disabled</name>
                   <description>Interrupt is inhibited.</description>
@@ -20476,7 +20389,7 @@ transferred one APB clock cycle later to the DAC_DOR1 register</description>
               <description>Oversampling mode</description>
               <bitOffset>15</bitOffset>
               <bitWidth>1</bitWidth>
-			  <enumeratedValues>
+              <enumeratedValues>
                 <enumeratedValue>
                   <name>Over16</name>
                   <description>Oversampling by 16.</description>
@@ -20495,7 +20408,7 @@ transferred one APB clock cycle later to the DAC_DOR1 register</description>
               time</description>
               <bitOffset>16</bitOffset>
               <bitWidth>5</bitWidth>
-			        <WriteConstraint>
+              <WriteConstraint>
                 <range>
                   <minimum>0</minimum>
                   <maximum>31</maximum>
@@ -20508,7 +20421,7 @@ transferred one APB clock cycle later to the DAC_DOR1 register</description>
               time</description>
               <bitOffset>21</bitOffset>
               <bitWidth>5</bitWidth>
-			       <WriteConstraint>
+              <WriteConstraint>
                 <range>
                   <minimum>0</minimum>
                   <maximum>31</maximum>
@@ -20521,7 +20434,7 @@ transferred one APB clock cycle later to the DAC_DOR1 register</description>
               enable</description>
               <bitOffset>26</bitOffset>
               <bitWidth>1</bitWidth>
-			  <enumeratedValues>
+              <enumeratedValues>
                 <enumeratedValue>
                   <name>Disabled</name>
                   <description>Interrupt is inhibited.</description>
@@ -20540,7 +20453,7 @@ transferred one APB clock cycle later to the DAC_DOR1 register</description>
               enable</description>
               <bitOffset>27</bitOffset>
               <bitWidth>1</bitWidth>
-			  <enumeratedValues>
+              <enumeratedValues>
                 <enumeratedValue>
                   <name>Disabled</name>
                   <description>Interrupt is inhibited.</description>
@@ -20558,7 +20471,7 @@ transferred one APB clock cycle later to the DAC_DOR1 register</description>
               <description>Word length</description>
               <bitOffset>28</bitOffset>
               <bitWidth>1</bitWidth>
-			  <enumeratedValues>
+              <enumeratedValues>
                 <enumeratedValue>
                   <name>9bits</name>
                   <description>1 Start bit, 9 data bits, n stop bits (Do not miss M0 bit = 1).</description>
@@ -20587,7 +20500,7 @@ transferred one APB clock cycle later to the DAC_DOR1 register</description>
               <description>Address of the USART node</description>
               <bitOffset>28</bitOffset>
               <bitWidth>4</bitWidth>
-			  <WriteConstraint>
+              <WriteConstraint>
                 <range>
                   <minimum>0</minimum>
                   <maximum>15</maximum>
@@ -20599,7 +20512,7 @@ transferred one APB clock cycle later to the DAC_DOR1 register</description>
               <description>Address of the USART node</description>
               <bitOffset>24</bitOffset>
               <bitWidth>4</bitWidth>
-			  <WriteConstraint>
+              <WriteConstraint>
                 <range>
                   <minimum>0</minimum>
                   <maximum>15</maximum>
@@ -20611,7 +20524,7 @@ transferred one APB clock cycle later to the DAC_DOR1 register</description>
               <description>Receiver timeout enable</description>
               <bitOffset>23</bitOffset>
               <bitWidth>1</bitWidth>
-			  <enumeratedValues>
+              <enumeratedValues>
                 <enumeratedValue>
                   <name>Disabled</name>
                   <description>Receiver timeout feature disabled.</description>
@@ -20629,7 +20542,7 @@ transferred one APB clock cycle later to the DAC_DOR1 register</description>
               <description>Auto baud rate mode</description>
               <bitOffset>21</bitOffset>
               <bitWidth>2</bitWidth>
-			  <enumeratedValues>
+              <enumeratedValues>
                 <enumeratedValue>
                   <name>StartBit</name>
                   <description>Measurement of the start bit is used to detect the baud rate.</description>
@@ -20657,7 +20570,7 @@ transferred one APB clock cycle later to the DAC_DOR1 register</description>
               <description>Auto baud rate enable</description>
               <bitOffset>20</bitOffset>
               <bitWidth>1</bitWidth>
-			  <enumeratedValues>
+              <enumeratedValues>
                 <enumeratedValue>
                   <name>Disabled</name>
                   <description>Auto baud rate detection disabled.</description>
@@ -20675,7 +20588,7 @@ transferred one APB clock cycle later to the DAC_DOR1 register</description>
               <description>Most significant bit first</description>
               <bitOffset>19</bitOffset>
               <bitWidth>1</bitWidth>
-			  <enumeratedValues>
+              <enumeratedValues>
                 <enumeratedValue>
                   <name>LSB</name>
                   <description>Data is transmitted/received with data bit 0 first, following the start bit.</description>
@@ -20693,7 +20606,7 @@ transferred one APB clock cycle later to the DAC_DOR1 register</description>
               <description>Binary data inversion</description>
               <bitOffset>18</bitOffset>
               <bitWidth>1</bitWidth>
-			  <enumeratedValues>
+              <enumeratedValues>
                 <enumeratedValue>
                   <name>POSITIVE</name>
                   <description>Logical data from the data register are send/received in positive/direct logic.</description>
@@ -20712,7 +20625,7 @@ transferred one APB clock cycle later to the DAC_DOR1 register</description>
               inversion</description>
               <bitOffset>17</bitOffset>
               <bitWidth>1</bitWidth>
-			  <enumeratedValues>
+              <enumeratedValues>
                 <enumeratedValue>
                   <name>NORMAL</name>
                   <description>TX pin signal works using the standard logic levels</description>
@@ -20731,7 +20644,7 @@ transferred one APB clock cycle later to the DAC_DOR1 register</description>
               inversion</description>
               <bitOffset>16</bitOffset>
               <bitWidth>1</bitWidth>
-			  <enumeratedValues>
+              <enumeratedValues>
                 <enumeratedValue>
                   <name>NORMAL</name>
                   <description>RX pin signal works using the standard logic levels</description>
@@ -20749,7 +20662,7 @@ transferred one APB clock cycle later to the DAC_DOR1 register</description>
               <description>Swap TX/RX pins</description>
               <bitOffset>15</bitOffset>
               <bitWidth>1</bitWidth>
-			  <enumeratedValues>
+              <enumeratedValues>
                 <enumeratedValue>
                   <name>STANDARD</name>
                   <description>TX/RX pins are used as defined in standard pinout.</description>
@@ -20767,7 +20680,7 @@ transferred one APB clock cycle later to the DAC_DOR1 register</description>
               <description>LIN mode enable</description>
               <bitOffset>14</bitOffset>
               <bitWidth>1</bitWidth>
-			  <enumeratedValues>
+              <enumeratedValues>
                 <enumeratedValue>
                   <name>DISABLED</name>
                   <description>LIN mode disabled.</description>
@@ -20785,7 +20698,7 @@ transferred one APB clock cycle later to the DAC_DOR1 register</description>
               <description>STOP bits</description>
               <bitOffset>12</bitOffset>
               <bitWidth>2</bitWidth>
-			  <enumeratedValues>
+              <enumeratedValues>
                 <enumeratedValue>
                   <name>1STOP</name>
                   <description>1 stop bit.</description>
@@ -20813,7 +20726,7 @@ transferred one APB clock cycle later to the DAC_DOR1 register</description>
               <description>Clock enable</description>
               <bitOffset>11</bitOffset>
               <bitWidth>1</bitWidth>
-			  <enumeratedValues>
+              <enumeratedValues>
                 <enumeratedValue>
                   <name>DISABLED</name>
                   <description>CK pin disabled.</description>
@@ -20831,7 +20744,7 @@ transferred one APB clock cycle later to the DAC_DOR1 register</description>
               <description>Clock polarity</description>
               <bitOffset>10</bitOffset>
               <bitWidth>1</bitWidth>
-			  <enumeratedValues>
+              <enumeratedValues>
                 <enumeratedValue>
                   <name>LOW</name>
                   <description>Steady low value on CK pin outside transmission window.</description>
@@ -20849,7 +20762,7 @@ transferred one APB clock cycle later to the DAC_DOR1 register</description>
               <description>Clock phase</description>
               <bitOffset>9</bitOffset>
               <bitWidth>1</bitWidth>
-			  <enumeratedValues>
+              <enumeratedValues>
                 <enumeratedValue>
                   <name>FIRST</name>
                   <description>The first clock transition is the first data capture edge.</description>
@@ -20867,7 +20780,7 @@ transferred one APB clock cycle later to the DAC_DOR1 register</description>
               <description>Last bit clock pulse</description>
               <bitOffset>8</bitOffset>
               <bitWidth>1</bitWidth>
-			  <enumeratedValues>
+              <enumeratedValues>
                 <enumeratedValue>
                   <name>NOOUTPUT</name>
                   <description>The clock pulse of the last data bit is not output to the CK pin.</description>
@@ -20886,7 +20799,7 @@ transferred one APB clock cycle later to the DAC_DOR1 register</description>
               enable</description>
               <bitOffset>6</bitOffset>
               <bitWidth>1</bitWidth>
-			  <enumeratedValues>
+              <enumeratedValues>
                 <enumeratedValue>
                   <name>DISABLED</name>
                   <description>Interrupt is inhibited.</description>
@@ -20904,7 +20817,7 @@ transferred one APB clock cycle later to the DAC_DOR1 register</description>
               <description>LIN break detection length</description>
               <bitOffset>5</bitOffset>
               <bitWidth>1</bitWidth>
-			  <enumeratedValues>
+              <enumeratedValues>
                 <enumeratedValue>
                   <name>10bits</name>
                   <description>10-bit break detection.</description>
@@ -20923,7 +20836,7 @@ transferred one APB clock cycle later to the DAC_DOR1 register</description>
               Detection</description>
               <bitOffset>4</bitOffset>
               <bitWidth>1</bitWidth>
-			  <enumeratedValues>
+              <enumeratedValues>
                 <enumeratedValue>
                   <name>4bits</name>
                   <description>4-bit address detection.</description>
@@ -20953,7 +20866,7 @@ transferred one APB clock cycle later to the DAC_DOR1 register</description>
               enable</description>
               <bitOffset>22</bitOffset>
               <bitWidth>1</bitWidth>
-			  <enumeratedValues>
+              <enumeratedValues>
                 <enumeratedValue>
                   <name>DISABLED</name>
                   <description>Interrupt is inhibited.</description>
@@ -20972,7 +20885,7 @@ transferred one APB clock cycle later to the DAC_DOR1 register</description>
               selection</description>
               <bitOffset>20</bitOffset>
               <bitWidth>2</bitWidth>
-			  <enumeratedValues>
+              <enumeratedValues>
                 <enumeratedValue>
                   <name>ADDRESS</name>
                   <description>WUF active on address match.</description>
@@ -21013,7 +20926,7 @@ transferred one APB clock cycle later to the DAC_DOR1 register</description>
               selection</description>
               <bitOffset>15</bitOffset>
               <bitWidth>1</bitWidth>
-			  <enumeratedValues>
+              <enumeratedValues>
                 <enumeratedValue>
                   <name>HIGH</name>
                   <description>DE signal is active high.</description>
@@ -21031,7 +20944,7 @@ transferred one APB clock cycle later to the DAC_DOR1 register</description>
               <description>Driver enable mode</description>
               <bitOffset>14</bitOffset>
               <bitWidth>1</bitWidth>
-			  <enumeratedValues>
+              <enumeratedValues>
                 <enumeratedValue>
                   <name>DISABLED</name>
                   <description>DE function is disabled.</description>
@@ -21050,7 +20963,7 @@ transferred one APB clock cycle later to the DAC_DOR1 register</description>
               Error</description>
               <bitOffset>13</bitOffset>
               <bitWidth>1</bitWidth>
-			  <enumeratedValues>
+              <enumeratedValues>
                 <enumeratedValue>
                   <name>NOTDISABLED</name>
                   <description>DMA is not disabled in case of reception error.</description>
@@ -21068,7 +20981,7 @@ transferred one APB clock cycle later to the DAC_DOR1 register</description>
               <description>Overrun Disable</description>
               <bitOffset>12</bitOffset>
               <bitWidth>1</bitWidth>
-			  <enumeratedValues>
+              <enumeratedValues>
                 <enumeratedValue>
                   <name>NOTDISABLED</name>
                   <description>Overrun Error Flag, ORE, is set when received data is not read before receiving new data.</description>
@@ -21087,7 +21000,7 @@ transferred one APB clock cycle later to the DAC_DOR1 register</description>
               enable</description>
               <bitOffset>11</bitOffset>
               <bitWidth>1</bitWidth>
-			  <enumeratedValues>
+              <enumeratedValues>
                 <enumeratedValue>
                   <name>ThreeSamples</name>
                   <description>Three sample bit method.</description>
@@ -21105,7 +21018,7 @@ transferred one APB clock cycle later to the DAC_DOR1 register</description>
               <description>CTS interrupt enable</description>
               <bitOffset>10</bitOffset>
               <bitWidth>1</bitWidth>
-			  <enumeratedValues>
+              <enumeratedValues>
                 <enumeratedValue>
                   <name>DISABLED</name>
                   <description>Interrupt is inhibited.</description>
@@ -21123,7 +21036,7 @@ transferred one APB clock cycle later to the DAC_DOR1 register</description>
               <description>CTS enable</description>
               <bitOffset>9</bitOffset>
               <bitWidth>1</bitWidth>
-			  <enumeratedValues>
+              <enumeratedValues>
                 <enumeratedValue>
                   <name>DISABLED</name>
                   <description>CTS hardware flow control disabled.</description>
@@ -21141,7 +21054,7 @@ transferred one APB clock cycle later to the DAC_DOR1 register</description>
               <description>RTS enable</description>
               <bitOffset>8</bitOffset>
               <bitWidth>1</bitWidth>
-			  <enumeratedValues>
+              <enumeratedValues>
                 <enumeratedValue>
                   <name>DISABLED</name>
                   <description>RTS hardware flow control disabled.</description>
@@ -21159,7 +21072,7 @@ transferred one APB clock cycle later to the DAC_DOR1 register</description>
               <description>DMA enable transmitter</description>
               <bitOffset>7</bitOffset>
               <bitWidth>1</bitWidth>
-			  <enumeratedValues>
+              <enumeratedValues>
                 <enumeratedValue>
                   <name>DISABLED</name>
                   <description>DMA mode is disabled for transmission.</description>
@@ -21177,7 +21090,7 @@ transferred one APB clock cycle later to the DAC_DOR1 register</description>
               <description>DMA enable receiver</description>
               <bitOffset>6</bitOffset>
               <bitWidth>1</bitWidth>
-			  <enumeratedValues>
+              <enumeratedValues>
                 <enumeratedValue>
                   <name>DISABLED</name>
                   <description>DMA mode is disabled for reception.</description>
@@ -21195,7 +21108,7 @@ transferred one APB clock cycle later to the DAC_DOR1 register</description>
               <description>Smartcard mode enable</description>
               <bitOffset>5</bitOffset>
               <bitWidth>1</bitWidth>
-			  <enumeratedValues>
+              <enumeratedValues>
                 <enumeratedValue>
                   <name>DISABLED</name>
                   <description>Smartcard Mode disabled.</description>
@@ -21213,7 +21126,7 @@ transferred one APB clock cycle later to the DAC_DOR1 register</description>
               <description>Smartcard NACK enable</description>
               <bitOffset>4</bitOffset>
               <bitWidth>1</bitWidth>
-			  <enumeratedValues>
+              <enumeratedValues>
                 <enumeratedValue>
                   <name>DISABLED</name>
                   <description>NACK transmission in case of parity error is disabled.</description>
@@ -21231,7 +21144,7 @@ transferred one APB clock cycle later to the DAC_DOR1 register</description>
               <description>Half-duplex selection</description>
               <bitOffset>3</bitOffset>
               <bitWidth>1</bitWidth>
-			  <enumeratedValues>
+              <enumeratedValues>
                 <enumeratedValue>
                   <name>DISABLED</name>
                   <description>Half duplex mode is not selected.</description>
@@ -21249,7 +21162,7 @@ transferred one APB clock cycle later to the DAC_DOR1 register</description>
               <description>IrDA low-power</description>
               <bitOffset>2</bitOffset>
               <bitWidth>1</bitWidth>
-			  <enumeratedValues>
+              <enumeratedValues>
                 <enumeratedValue>
                   <name>NORMAL</name>
                   <description>Normal mode.</description>
@@ -21267,7 +21180,7 @@ transferred one APB clock cycle later to the DAC_DOR1 register</description>
               <description>IrDA mode enable</description>
               <bitOffset>1</bitOffset>
               <bitWidth>1</bitWidth>
-			  <enumeratedValues>
+              <enumeratedValues>
                 <enumeratedValue>
                   <name>DISABLED</name>
                   <description>IrDA disabled.</description>
@@ -21285,7 +21198,7 @@ transferred one APB clock cycle later to the DAC_DOR1 register</description>
               <description>Error interrupt enable</description>
               <bitOffset>0</bitOffset>
               <bitWidth>1</bitWidth>
-			  <enumeratedValues>
+              <enumeratedValues>
                 <enumeratedValue>
                   <name>DISABLED</name>
                   <description>Interrupt is inhibited.</description>
@@ -21350,7 +21263,7 @@ transferred one APB clock cycle later to the DAC_DOR1 register</description>
               <description>Guard time value</description>
               <bitOffset>8</bitOffset>
               <bitWidth>8</bitWidth>
-			  <writeConstraint>
+              <writeConstraint>
                 <range>
                   <minimum>0</minimum>
                   <maximum>255</maximum>
@@ -21362,7 +21275,7 @@ transferred one APB clock cycle later to the DAC_DOR1 register</description>
               <description>Prescaler value</description>
               <bitOffset>0</bitOffset>
               <bitWidth>8</bitWidth>
-			  <writeConstraint>
+              <writeConstraint>
                 <range>
                   <minimum>0</minimum>
                   <maximum>255</maximum>
@@ -21385,7 +21298,7 @@ transferred one APB clock cycle later to the DAC_DOR1 register</description>
               <description>Block Length</description>
               <bitOffset>24</bitOffset>
               <bitWidth>8</bitWidth>
-			  <writeConstraint>
+              <writeConstraint>
                 <range>
                   <minimum>0</minimum>
                   <maximum>255</maximum>
@@ -21397,7 +21310,7 @@ transferred one APB clock cycle later to the DAC_DOR1 register</description>
               <description>Receiver timeout value</description>
               <bitOffset>0</bitOffset>
               <bitWidth>24</bitWidth>
-			  <writeConstraint>
+              <writeConstraint>
                 <range>
                   <minimum>0</minimum>
                   <maximum>16777215</maximum>
@@ -22381,7 +22294,7 @@ rate measurement on the next received data frame.</description>
               <description>Write protection key</description>
               <bitOffset>0</bitOffset>
               <bitWidth>8</bitWidth>
-			  <writeConstraint>
+              <writeConstraint>
                 <range>
                   <minimum>0</minimum>
                   <maximum>255</maximum>
@@ -22732,7 +22645,7 @@ rate measurement on the next received data frame.</description>
               <description>BKP</description>
               <bitOffset>0</bitOffset>
               <bitWidth>32</bitWidth>
-			  <writeConstraint>
+              <writeConstraint>
                 <range>
                   <minimum>0</minimum>
                   <maximum>4294967295</maximum>
@@ -22755,7 +22668,7 @@ rate measurement on the next received data frame.</description>
               <description>BKP</description>
               <bitOffset>0</bitOffset>
               <bitWidth>32</bitWidth>
-			  <writeConstraint>
+              <writeConstraint>
                 <range>
                   <minimum>0</minimum>
                   <maximum>4294967295</maximum>
@@ -22778,7 +22691,7 @@ rate measurement on the next received data frame.</description>
               <description>BKP</description>
               <bitOffset>0</bitOffset>
               <bitWidth>32</bitWidth>
-			  <writeConstraint>
+              <writeConstraint>
                 <range>
                   <minimum>0</minimum>
                   <maximum>4294967295</maximum>
@@ -22801,7 +22714,7 @@ rate measurement on the next received data frame.</description>
               <description>BKP</description>
               <bitOffset>0</bitOffset>
               <bitWidth>32</bitWidth>
-			  <writeConstraint>
+              <writeConstraint>
                 <range>
                   <minimum>0</minimum>
                   <maximum>4294967295</maximum>
@@ -22824,7 +22737,7 @@ rate measurement on the next received data frame.</description>
               <description>BKP</description>
               <bitOffset>0</bitOffset>
               <bitWidth>32</bitWidth>
-			  <writeConstraint>
+              <writeConstraint>
                 <range>
                   <minimum>0</minimum>
                   <maximum>4294967295</maximum>
@@ -23178,7 +23091,7 @@ rate measurement on the next received data frame.</description>
               <description>Trigger selection</description>
               <bitOffset>4</bitOffset>
               <bitWidth>3</bitWidth>
-			  <enumeratedValues>
+              <enumeratedValues>
                 <name>TS</name>
                 <enumeratedValue>
                   <name>ITR0</name>
@@ -23255,7 +23168,7 @@ rate measurement on the next received data frame.</description>
                   <value>4</value>
                 </enumeratedValue>
                 <enumeratedValue>
-                 <name>Gated</name>
+                  <name>Gated</name>
                   <description> The counter clock is enabled when the trigger input (TRGI) is high</description>
                   <value>5</value>
                 </enumeratedValue>
@@ -23738,7 +23651,7 @@ rate measurement on the next received data frame.</description>
                   <name>ForcedLow</name>
                   <description>Force inactive level - OC2REF is forced low.</description>
                   <value>4</value>
-				</enumeratedValue>
+                </enumeratedValue>
                 <enumeratedValue>
                   <name>ForcedHigh</name>
                   <description>Force active level - OC2REF is forced high.</description>
@@ -23748,7 +23661,7 @@ rate measurement on the next received data frame.</description>
                   <name>PWMMode1</name>
                   <description>PWM Mode 1</description>
                   <value>6</value>
-                </enumeratedValue>                
+                </enumeratedValue>
                 <enumeratedValue>
                   <name>PWMMode2</name>
                   <description>PWM Mode 2</description>
@@ -23857,7 +23770,7 @@ rate measurement on the next received data frame.</description>
                 </enumeratedValue>
                 <enumeratedValue>
                   <name>ForceActive</name>
-                 <description>OCyREF is forced high.</description>
+                  <description>OCyREF is forced high.</description>
                   <value>5</value>
                 </enumeratedValue>
                 <enumeratedValue>
@@ -24460,7 +24373,7 @@ rate measurement on the next received data frame.</description>
               <description>Repetition counter value</description>
               <bitOffset>0</bitOffset>
               <bitWidth>8</bitWidth>
-			  <writeConstraint>
+              <writeConstraint>
                 <range>
                   <minimum>0</minimum>
                   <maximum>255</maximum>
@@ -24667,7 +24580,7 @@ rate measurement on the next received data frame.</description>
               <description>Dead-time generator setup</description>
               <bitOffset>0</bitOffset>
               <bitWidth>8</bitWidth>
-			  <writeConstraint>
+              <writeConstraint>
                 <range>
                   <minimum>0</minimum>
                   <maximum>255</maximum>
@@ -24788,7 +24701,7 @@ rate measurement on the next received data frame.</description>
               <description>DMA base address</description>
               <bitOffset>0</bitOffset>
               <bitWidth>5</bitWidth>
-			  <writeConstraint>
+              <writeConstraint>
                 <range>
                   <minimum>0</minimum>
                   <maximum>31</maximum>
@@ -24861,7 +24774,7 @@ rate measurement on the next received data frame.</description>
                 </enumeratedValue>
                 <enumeratedValue>
                   <name>Div4</name>
-                 <description>Clock is divided by 4</description>
+                  <description>Clock is divided by 4</description>
                   <value>2</value>
                 </enumeratedValue>
               </enumeratedValues>
@@ -25451,7 +25364,7 @@ rate measurement on the next received data frame.</description>
                 </enumeratedValue>
                 <enumeratedValue>
                   <name>ForceActive</name>
-                 <description>OCyREF is forced high.</description>
+                  <description>OCyREF is forced high.</description>
                   <value>5</value>
                 </enumeratedValue>
                 <enumeratedValue>
@@ -25864,7 +25777,7 @@ rate measurement on the next received data frame.</description>
               <description>Repetition counter value</description>
               <bitOffset>0</bitOffset>
               <bitWidth>8</bitWidth>
-			  <writeConstraint>
+              <writeConstraint>
                 <range>
                   <minimum>0</minimum>
                   <maximum>255</maximum>
@@ -26048,7 +25961,7 @@ rate measurement on the next received data frame.</description>
               <description>Dead-time generator setup</description>
               <bitOffset>0</bitOffset>
               <bitWidth>8</bitWidth>
-			  <writeConstraint>
+              <writeConstraint>
                 <range>
                   <minimum>0</minimum>
                   <maximum>255</maximum>
@@ -26169,7 +26082,7 @@ rate measurement on the next received data frame.</description>
               <description>DMA base address</description>
               <bitOffset>0</bitOffset>
               <bitWidth>5</bitWidth>
-			  <writeConstraint>
+              <writeConstraint>
                 <range>
                   <minimum>0</minimum>
                   <maximum>31</maximum>
@@ -27399,7 +27312,7 @@ rate measurement on the next received data frame.</description>
               <description>Tx Data register</description>
               <bitOffset>0</bitOffset>
               <bitWidth>8</bitWidth>
-			  <writeConstraint>
+              <writeConstraint>
                 <range>
                   <minimum>0</minimum>
                   <maximum>255</maximum>
@@ -27422,7 +27335,7 @@ rate measurement on the next received data frame.</description>
               <description>CEC Rx Data Register</description>
               <bitOffset>0</bitOffset>
               <bitWidth>8</bitWidth>
-			  <writeConstraint>
+              <writeConstraint>
                 <range>
                   <minimum>0</minimum>
                   <maximum>255</maximum>
@@ -27654,7 +27567,7 @@ rate measurement on the next received data frame.</description>
               <bitOffset>0</bitOffset>
               <bitWidth>3</bitWidth>
               <access>read-write</access>
-			  <enumeratedValues>
+              <enumeratedValues>
                 <enumeratedValue>
                   <name>0WaitState</name>
                   <description>Zero wait state, if SYSCLK is below or equal to 24 MHz.</description>
@@ -27673,7 +27586,7 @@ rate measurement on the next received data frame.</description>
               <bitOffset>4</bitOffset>
               <bitWidth>1</bitWidth>
               <access>read-write</access>
-			  <enumeratedValues>
+              <enumeratedValues>
                 <enumeratedValue>
                   <name>Disabled</name>
                   <description>Prefetch is disabled.</description>
@@ -27684,7 +27597,7 @@ rate measurement on the next received data frame.</description>
                   <description>Prefetch is enabled.</description>
                   <value>1</value>
                 </enumeratedValue>
-              </enumeratedValues>			  
+              </enumeratedValues>
             </field>
             <field>
               <name>PRFTBS</name>
@@ -27709,7 +27622,7 @@ rate measurement on the next received data frame.</description>
               <description>Flash Key</description>
               <bitOffset>0</bitOffset>
               <bitWidth>32</bitWidth>
-			  <writeConstraint>
+              <writeConstraint>
                 <range>
                   <minimum>0</minimum>
                   <maximum>4294967295</maximum>
@@ -27732,7 +27645,7 @@ rate measurement on the next received data frame.</description>
               <description>Option byte key</description>
               <bitOffset>0</bitOffset>
               <bitWidth>32</bitWidth>
-			  <writeConstraint>
+              <writeConstraint>
                 <range>
                   <minimum>0</minimum>
                   <maximum>4294967295</maximum>
@@ -27871,7 +27784,7 @@ rate measurement on the next received data frame.</description>
               <description>Flash address</description>
               <bitOffset>0</bitOffset>
               <bitWidth>32</bitWidth>
-			  <writeConstraint>
+              <writeConstraint>
                 <range>
                   <minimum>0</minimum>
                   <maximum>4294967295</maximum>
@@ -27955,7 +27868,7 @@ rate measurement on the next received data frame.</description>
               <description>Data0</description>
               <bitOffset>16</bitOffset>
               <bitWidth>8</bitWidth>
-			  <writeConstraint>
+              <writeConstraint>
                 <range>
                   <minimum>0</minimum>
                   <maximum>255</maximum>
@@ -27967,7 +27880,7 @@ rate measurement on the next received data frame.</description>
               <description>Data1</description>
               <bitOffset>24</bitOffset>
               <bitWidth>8</bitWidth>
-			  <writeConstraint>
+              <writeConstraint>
                 <range>
                   <minimum>0</minimum>
                   <maximum>255</maximum>
@@ -27990,7 +27903,7 @@ rate measurement on the next received data frame.</description>
               <description>Write protect</description>
               <bitOffset>0</bitOffset>
               <bitWidth>32</bitWidth>
-			  <writeConstraint>
+              <writeConstraint>
                 <range>
                   <minimum>0</minimum>
                   <maximum>4294967295</maximum>
@@ -28038,7 +27951,7 @@ rate measurement on the next received data frame.</description>
               <description>Revision Identifier</description>
               <bitOffset>16</bitOffset>
               <bitWidth>16</bitWidth>
-			  <usage>read</usage>
+              <usage>read</usage>
             </field>
           </fields>
         </register>
@@ -29350,7 +29263,7 @@ rate measurement on the next received data frame.</description>
               <description>Frequency error limit</description>
               <bitOffset>16</bitOffset>
               <bitWidth>8</bitWidth>
-			  <writeConstraint>
+              <writeConstraint>
                 <range>
                   <minimum>0</minimum>
                   <maximum>255</maximum>
@@ -29362,7 +29275,7 @@ rate measurement on the next received data frame.</description>
               <description>Counter reload value</description>
               <bitOffset>0</bitOffset>
               <bitWidth>16</bitWidth>
-			  <writeConstraint>
+              <writeConstraint>
                 <range>
                   <minimum>0</minimum>
                   <maximum>65535</maximum>
@@ -29385,7 +29298,7 @@ rate measurement on the next received data frame.</description>
               <description>Frequency error capture</description>
               <bitOffset>16</bitOffset>
               <bitWidth>16</bitWidth>
-			  <writeConstraint>
+              <writeConstraint>
                 <range>
                   <minimum>0</minimum>
                   <maximum>65535</maximum>
@@ -30130,7 +30043,7 @@ rate measurement on the next received data frame.</description>
               <description>TIME</description>
               <bitOffset>16</bitOffset>
               <bitWidth>16</bitWidth>
-			  <writeConstraint>
+              <writeConstraint>
                 <range>
                   <minimum>0</minimum>
                   <maximum>65535</maximum>
@@ -30165,7 +30078,7 @@ rate measurement on the next received data frame.</description>
               <description>DATA3</description>
               <bitOffset>24</bitOffset>
               <bitWidth>8</bitWidth>
-			  <writeConstraint>
+              <writeConstraint>
                 <range>
                   <minimum>0</minimum>
                   <maximum>255</maximum>
@@ -30177,7 +30090,7 @@ rate measurement on the next received data frame.</description>
               <description>DATA2</description>
               <bitOffset>16</bitOffset>
               <bitWidth>8</bitWidth>
-			  <writeConstraint>
+              <writeConstraint>
                 <range>
                   <minimum>0</minimum>
                   <maximum>255</maximum>
@@ -30288,7 +30201,7 @@ rate measurement on the next received data frame.</description>
               <description>TIME</description>
               <bitOffset>16</bitOffset>
               <bitWidth>16</bitWidth>
-			  <writeConstraint>
+              <writeConstraint>
                 <range>
                   <minimum>0</minimum>
                   <maximum>65535</maximum>
@@ -30434,7 +30347,7 @@ rate measurement on the next received data frame.</description>
               <description>TIME</description>
               <bitOffset>16</bitOffset>
               <bitWidth>16</bitWidth>
-			  <writeConstraint>
+              <writeConstraint>
                 <range>
                   <minimum>0</minimum>
                   <maximum>65535</maximum>
@@ -30574,7 +30487,7 @@ rate measurement on the next received data frame.</description>
               <description>TIME</description>
               <bitOffset>16</bitOffset>
               <bitWidth>16</bitWidth>
-			  <writeConstraint>
+              <writeConstraint>
                 <range>
                   <minimum>0</minimum>
                   <maximum>65535</maximum>
@@ -30714,7 +30627,7 @@ rate measurement on the next received data frame.</description>
               <description>TIME</description>
               <bitOffset>16</bitOffset>
               <bitWidth>16</bitWidth>
-			  <writeConstraint>
+              <writeConstraint>
                 <range>
                   <minimum>0</minimum>
                   <maximum>65535</maximum>

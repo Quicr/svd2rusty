@@ -16,9 +16,7 @@ Copyright (c) 2024 STMicroelectronics.
  See the License for the specific language governing permissions and
  limitations under the License.
 -->
-<device schemaVersion="1.1"
-xmlns:xs="http://www.w3.org/2001/XMLSchema-instance"
-xs:noNamespaceSchemaLocation="CMSIS-SVD_Schema_1_1.xsd">
+<device xmlns:xs="http://www.w3.org/2001/XMLSchema-instance" schemaVersion="1.1" xs:noNamespaceSchemaLocation="CMSIS-SVD_Schema_1_1.xsd">
   <name>STM32F405</name>
   <version>1.7</version>
   <description>STM32F405</description>
@@ -30,391 +28,866 @@ xs:noNamespaceSchemaLocation="CMSIS-SVD_Schema_1_1.xsd">
     <fpuPresent>true</fpuPresent>
     <nvicPrioBits>4</nvicPrioBits>
     <vendorSystickConfig>false</vendorSystickConfig>
-  </cpu> 
+  </cpu>
   <addressUnitBits>8</addressUnitBits>
   <width>32</width>
   <size>0x20</size>
   <resetValue>0x0</resetValue>
   <resetMask>0xFFFFFFFF</resetMask>
   <peripherals>
-
-  <peripheral>
-    <name>SCB</name>
-    <description>System control block</description>
-    <groupName>SCB</groupName>
-    <baseAddress>0xE000ED00</baseAddress>
-    <addressBlock><offset>0x0</offset><size>0x40</size><usage>registers</usage></addressBlock>
-    <registers>
-      <register>
-        <name>CPUID</name>
-        <description>CPUID base register</description>
-        <addressOffset>0x00</addressOffset>
-        <size>32</size>
-        <resetValue>0x410FC241</resetValue>
-        <fields>
-          <field><name>Revision</name><description>Patch release</description><bitOffset>0</bitOffset><bitWidth>4</bitWidth><access>read-only</access></field>
-          <field><name>PartNo</name><description>Part number</description><bitOffset>4</bitOffset><bitWidth>12</bitWidth><access>read-only</access></field>
-          <field><name>Constant</name><description>Reads as 0xF</description><bitOffset>16</bitOffset><bitWidth>4</bitWidth><access>read-only</access></field>
-          <field><name>Variant</name><description>Revision number</description><bitOffset>20</bitOffset><bitWidth>4</bitWidth><access>read-only</access></field>
-          <field><name>Implementer</name><description>0x41 is Arm</description><bitOffset>24</bitOffset><bitWidth>8</bitWidth><access>read-only</access></field>
-        </fields>
-      </register>
-      <register>
-        <name>ICSR</name>
-        <description>Interrupt control and state register</description>
-        <addressOffset>0x04</addressOffset>
-        <size>32</size>
-        <resetValue>0x00000000</resetValue>
-        <fields>
-          <field><name>VECTACTIVE</name><description>Active exception number</description><bitOffset>0</bitOffset><bitWidth>9</bitWidth><access>read-only</access></field>
-          <field><name>RETTOBASE</name><description>No preempted active exceptions</description><bitOffset>11</bitOffset><bitWidth>1</bitWidth><access>read-only</access></field>
-          <field><name>VECTPENDING</name><description>Highest priority pending exception</description><bitOffset>12</bitOffset><bitWidth>7</bitWidth><access>read-only</access></field>
-          <field><name>ISRPENDING</name><description>Interrupt pending</description><bitOffset>22</bitOffset><bitWidth>1</bitWidth><access>read-only</access></field>
-          <field><name>PENDSTCLR</name><description>Clear pending SysTick</description><bitOffset>25</bitOffset><bitWidth>1</bitWidth><access>write-only</access></field>
-          <field><name>PENDSTSET</name><description>Set pending SysTick</description><bitOffset>26</bitOffset><bitWidth>1</bitWidth><access>read-write</access></field>
-          <field><name>PENDSVCLR</name><description>Clear pending PendSV</description><bitOffset>27</bitOffset><bitWidth>1</bitWidth><access>write-only</access></field>
-          <field><name>PENDSVSET</name><description>Set pending PendSV</description><bitOffset>28</bitOffset><bitWidth>1</bitWidth><access>read-write</access></field>
-          <field><name>NMIPENDSET</name><description>Set pending NMI</description><bitOffset>31</bitOffset><bitWidth>1</bitWidth><access>read-write</access></field>
-        </fields>
-      </register>
-      <register>
-        <name>VTOR</name>
-        <description>Vector table offset register</description>
-        <addressOffset>0x08</addressOffset>
-        <size>32</size>
-        <resetValue>0x00000000</resetValue>
-        <fields>
-          <field><name>TBLOFF</name><description>Vector table base offset, bits 29:9</description><bitOffset>9</bitOffset><bitWidth>21</bitWidth><access>read-write</access></field>
-        </fields>
-      </register>
-      <register>
-        <name>AIRCR</name>
-        <description>Application interrupt and reset control register</description>
-        <addressOffset>0x0C</addressOffset>
-        <size>32</size>
-        <resetValue>0xFA050000</resetValue>
-        <fields>
-          <field><name>VECTRESET</name><description>Reserved for debug, write 0</description><bitOffset>0</bitOffset><bitWidth>1</bitWidth><access>write-only</access></field>
-          <field><name>VECTCLRACTIVE</name><description>Reserved for debug, write 0</description><bitOffset>1</bitOffset><bitWidth>1</bitWidth><access>write-only</access></field>
-          <field><name>SYSRESETREQ</name><description>Request a system reset</description><bitOffset>2</bitOffset><bitWidth>1</bitWidth><access>write-only</access></field>
-          <field><name>PRIGROUP</name><description>Priority grouping</description><bitOffset>8</bitOffset><bitWidth>3</bitWidth><access>read-write</access></field>
-          <field><name>ENDIANESS</name><description>0 is little endian</description><bitOffset>15</bitOffset><bitWidth>1</bitWidth><access>read-only</access></field>
-          <field><name>VECTKEY</name><description>Write 0x5FA, reads 0xFA05</description><bitOffset>16</bitOffset><bitWidth>16</bitWidth><access>read-write</access></field>
-        </fields>
-      </register>
-      <register>
-        <name>SCR</name>
-        <description>System control register</description>
-        <addressOffset>0x10</addressOffset>
-        <size>32</size>
-        <resetValue>0x00000000</resetValue>
-        <fields>
-          <field><name>SLEEPONEXIT</name><description>Sleep on return to thread mode</description><bitOffset>1</bitOffset><bitWidth>1</bitWidth><access>read-write</access></field>
-          <field><name>SLEEPDEEP</name><description>Use deep sleep</description><bitOffset>2</bitOffset><bitWidth>1</bitWidth><access>read-write</access></field>
-          <field><name>SEVONPEND</name><description>Wake from WFE on any pending interrupt</description><bitOffset>4</bitOffset><bitWidth>1</bitWidth><access>read-write</access></field>
-        </fields>
-      </register>
-      <register>
-        <name>CCR</name>
-        <description>Configuration and control register</description>
-        <addressOffset>0x14</addressOffset>
-        <size>32</size>
-        <resetValue>0x00000200</resetValue>
-        <fields>
-          <field><name>NONBASETHRDENA</name><description>Enter thread mode from any level</description><bitOffset>0</bitOffset><bitWidth>1</bitWidth><access>read-write</access></field>
-          <field><name>USERSETMPEND</name><description>Unprivileged STIR access</description><bitOffset>1</bitOffset><bitWidth>1</bitWidth><access>read-write</access></field>
-          <field><name>UNALIGN_TRP</name><description>Trap unaligned access</description><bitOffset>3</bitOffset><bitWidth>1</bitWidth><access>read-write</access></field>
-          <field><name>DIV_0_TRP</name><description>Trap divide by zero</description><bitOffset>4</bitOffset><bitWidth>1</bitWidth><access>read-write</access></field>
-          <field><name>BFHFNMIGN</name><description>Ignore bus faults at priority -1 and -2</description><bitOffset>8</bitOffset><bitWidth>1</bitWidth><access>read-write</access></field>
-          <field><name>STKALIGN</name><description>8 byte stack alignment</description><bitOffset>9</bitOffset><bitWidth>1</bitWidth><access>read-write</access></field>
-        </fields>
-      </register>
-      <register>
-        <name>SHPR1</name>
-        <description>System handler priority register 1</description>
-        <addressOffset>0x18</addressOffset>
-        <size>32</size>
-        <resetValue>0x00000000</resetValue>
-        <fields>
-          <field><name>PRI_4</name><description>MemManage priority</description><bitOffset>0</bitOffset><bitWidth>8</bitWidth><access>read-write</access></field>
-          <field><name>PRI_5</name><description>BusFault priority</description><bitOffset>8</bitOffset><bitWidth>8</bitWidth><access>read-write</access></field>
-          <field><name>PRI_6</name><description>UsageFault priority</description><bitOffset>16</bitOffset><bitWidth>8</bitWidth><access>read-write</access></field>
-        </fields>
-      </register>
-      <register>
-        <name>SHPR2</name>
-        <description>System handler priority register 2</description>
-        <addressOffset>0x1C</addressOffset>
-        <size>32</size>
-        <resetValue>0x00000000</resetValue>
-        <fields>
-          <field><name>PRI_11</name><description>SVCall priority</description><bitOffset>24</bitOffset><bitWidth>8</bitWidth><access>read-write</access></field>
-        </fields>
-      </register>
-      <register>
-        <name>SHPR3</name>
-        <description>System handler priority register 3</description>
-        <addressOffset>0x20</addressOffset>
-        <size>32</size>
-        <resetValue>0x00000000</resetValue>
-        <fields>
-          <field><name>PRI_14</name><description>PendSV priority</description><bitOffset>16</bitOffset><bitWidth>8</bitWidth><access>read-write</access></field>
-          <field><name>PRI_15</name><description>SysTick priority</description><bitOffset>24</bitOffset><bitWidth>8</bitWidth><access>read-write</access></field>
-        </fields>
-      </register>
-      <register>
-        <name>SHCSR</name>
-        <description>System handler control and state register</description>
-        <addressOffset>0x24</addressOffset>
-        <size>32</size>
-        <resetValue>0x00000000</resetValue>
-        <fields>
-          <field><name>MEMFAULTACT</name><description>MemManage active</description><bitOffset>0</bitOffset><bitWidth>1</bitWidth><access>read-write</access></field>
-          <field><name>BUSFAULTACT</name><description>BusFault active</description><bitOffset>1</bitOffset><bitWidth>1</bitWidth><access>read-write</access></field>
-          <field><name>USGFAULTACT</name><description>UsageFault active</description><bitOffset>3</bitOffset><bitWidth>1</bitWidth><access>read-write</access></field>
-          <field><name>SVCALLACT</name><description>SVCall active</description><bitOffset>7</bitOffset><bitWidth>1</bitWidth><access>read-write</access></field>
-          <field><name>MONITORACT</name><description>DebugMonitor active</description><bitOffset>8</bitOffset><bitWidth>1</bitWidth><access>read-write</access></field>
-          <field><name>PENDSVACT</name><description>PendSV active</description><bitOffset>10</bitOffset><bitWidth>1</bitWidth><access>read-write</access></field>
-          <field><name>SYSTICKACT</name><description>SysTick active</description><bitOffset>11</bitOffset><bitWidth>1</bitWidth><access>read-write</access></field>
-          <field><name>USGFAULTPENDED</name><description>UsageFault pending</description><bitOffset>12</bitOffset><bitWidth>1</bitWidth><access>read-write</access></field>
-          <field><name>MEMFAULTPENDED</name><description>MemManage pending</description><bitOffset>13</bitOffset><bitWidth>1</bitWidth><access>read-write</access></field>
-          <field><name>BUSFAULTPENDED</name><description>BusFault pending</description><bitOffset>14</bitOffset><bitWidth>1</bitWidth><access>read-write</access></field>
-          <field><name>SVCALLPENDED</name><description>SVCall pending</description><bitOffset>15</bitOffset><bitWidth>1</bitWidth><access>read-write</access></field>
-          <field><name>MEMFAULTENA</name><description>Enable MemManage</description><bitOffset>16</bitOffset><bitWidth>1</bitWidth><access>read-write</access></field>
-          <field><name>BUSFAULTENA</name><description>Enable BusFault</description><bitOffset>17</bitOffset><bitWidth>1</bitWidth><access>read-write</access></field>
-          <field><name>USGFAULTENA</name><description>Enable UsageFault</description><bitOffset>18</bitOffset><bitWidth>1</bitWidth><access>read-write</access></field>
-        </fields>
-      </register>
-      <register>
-        <name>CFSR</name>
-        <description>Configurable fault status register (MMFSR, BFSR, UFSR)</description>
-        <addressOffset>0x28</addressOffset>
-        <size>32</size>
-        <resetValue>0x00000000</resetValue>
-        <fields>
-          <field><name>IACCVIOL</name><description>Instruction access violation</description><bitOffset>0</bitOffset><bitWidth>1</bitWidth><access>read-write</access><modifiedWriteValues>oneToClear</modifiedWriteValues></field>
-          <field><name>DACCVIOL</name><description>Data access violation</description><bitOffset>1</bitOffset><bitWidth>1</bitWidth><access>read-write</access><modifiedWriteValues>oneToClear</modifiedWriteValues></field>
-          <field><name>MUNSTKERR</name><description>MemManage on unstacking</description><bitOffset>3</bitOffset><bitWidth>1</bitWidth><access>read-write</access><modifiedWriteValues>oneToClear</modifiedWriteValues></field>
-          <field><name>MSTKERR</name><description>MemManage on stacking</description><bitOffset>4</bitOffset><bitWidth>1</bitWidth><access>read-write</access><modifiedWriteValues>oneToClear</modifiedWriteValues></field>
-          <field><name>MLSPERR</name><description>MemManage on lazy FP save</description><bitOffset>5</bitOffset><bitWidth>1</bitWidth><access>read-write</access><modifiedWriteValues>oneToClear</modifiedWriteValues></field>
-          <field><name>MMARVALID</name><description>MMFAR holds the address</description><bitOffset>7</bitOffset><bitWidth>1</bitWidth><access>read-write</access><modifiedWriteValues>oneToClear</modifiedWriteValues></field>
-          <field><name>IBUSERR</name><description>Instruction bus error</description><bitOffset>8</bitOffset><bitWidth>1</bitWidth><access>read-write</access><modifiedWriteValues>oneToClear</modifiedWriteValues></field>
-          <field><name>PRECISERR</name><description>Precise data bus error</description><bitOffset>9</bitOffset><bitWidth>1</bitWidth><access>read-write</access><modifiedWriteValues>oneToClear</modifiedWriteValues></field>
-          <field><name>IMPRECISERR</name><description>Imprecise data bus error</description><bitOffset>10</bitOffset><bitWidth>1</bitWidth><access>read-write</access><modifiedWriteValues>oneToClear</modifiedWriteValues></field>
-          <field><name>UNSTKERR</name><description>BusFault on unstacking</description><bitOffset>11</bitOffset><bitWidth>1</bitWidth><access>read-write</access><modifiedWriteValues>oneToClear</modifiedWriteValues></field>
-          <field><name>STKERR</name><description>BusFault on stacking</description><bitOffset>12</bitOffset><bitWidth>1</bitWidth><access>read-write</access><modifiedWriteValues>oneToClear</modifiedWriteValues></field>
-          <field><name>LSPERR</name><description>BusFault on lazy FP save</description><bitOffset>13</bitOffset><bitWidth>1</bitWidth><access>read-write</access><modifiedWriteValues>oneToClear</modifiedWriteValues></field>
-          <field><name>BFARVALID</name><description>BFAR holds the address</description><bitOffset>15</bitOffset><bitWidth>1</bitWidth><access>read-write</access><modifiedWriteValues>oneToClear</modifiedWriteValues></field>
-          <field><name>UNDEFINSTR</name><description>Undefined instruction</description><bitOffset>16</bitOffset><bitWidth>1</bitWidth><access>read-write</access><modifiedWriteValues>oneToClear</modifiedWriteValues></field>
-          <field><name>INVSTATE</name><description>Invalid EPSR use</description><bitOffset>17</bitOffset><bitWidth>1</bitWidth><access>read-write</access><modifiedWriteValues>oneToClear</modifiedWriteValues></field>
-          <field><name>INVPC</name><description>Invalid EXC_RETURN</description><bitOffset>18</bitOffset><bitWidth>1</bitWidth><access>read-write</access><modifiedWriteValues>oneToClear</modifiedWriteValues></field>
-          <field><name>NOCP</name><description>Coprocessor not available</description><bitOffset>19</bitOffset><bitWidth>1</bitWidth><access>read-write</access><modifiedWriteValues>oneToClear</modifiedWriteValues></field>
-          <field><name>UNALIGNED</name><description>Unaligned access</description><bitOffset>24</bitOffset><bitWidth>1</bitWidth><access>read-write</access><modifiedWriteValues>oneToClear</modifiedWriteValues></field>
-          <field><name>DIVBYZERO</name><description>Divide by zero</description><bitOffset>25</bitOffset><bitWidth>1</bitWidth><access>read-write</access><modifiedWriteValues>oneToClear</modifiedWriteValues></field>
-        </fields>
-      </register>
-      <register>
-        <name>HFSR</name>
-        <description>HardFault status register</description>
-        <addressOffset>0x2C</addressOffset>
-        <size>32</size>
-        <resetValue>0x00000000</resetValue>
-        <fields>
-          <field><name>VECTTBL</name><description>Bus fault reading the vector table</description><bitOffset>1</bitOffset><bitWidth>1</bitWidth><access>read-write</access><modifiedWriteValues>oneToClear</modifiedWriteValues></field>
-          <field><name>FORCED</name><description>Escalated fault</description><bitOffset>30</bitOffset><bitWidth>1</bitWidth><access>read-write</access><modifiedWriteValues>oneToClear</modifiedWriteValues></field>
-          <field><name>DEBUG_VT</name><description>Reserved for debug, write 0</description><bitOffset>31</bitOffset><bitWidth>1</bitWidth><access>read-write</access><modifiedWriteValues>oneToClear</modifiedWriteValues></field>
-        </fields>
-      </register>
-      <register>
-        <name>MMFAR</name>
-        <description>MemManage fault address register</description>
-        <addressOffset>0x34</addressOffset>
-        <size>32</size>
-        <fields>
-          <field><name>MMFAR</name><description>Fault address</description><bitOffset>0</bitOffset><bitWidth>32</bitWidth><access>read-write</access></field>
-        </fields>
-      </register>
-      <register>
-        <name>BFAR</name>
-        <description>BusFault address register</description>
-        <addressOffset>0x38</addressOffset>
-        <size>32</size>
-        <fields>
-          <field><name>BFAR</name><description>Fault address</description><bitOffset>0</bitOffset><bitWidth>32</bitWidth><access>read-write</access></field>
-        </fields>
-      </register>
-      <register>
-        <name>AFSR</name>
-        <description>Auxiliary fault status register</description>
-        <addressOffset>0x3C</addressOffset>
-        <size>32</size>
-        <fields>
-          <field><name>IMPDEF</name><description>Implementation defined</description><bitOffset>0</bitOffset><bitWidth>32</bitWidth><access>read-write</access><modifiedWriteValues>oneToClear</modifiedWriteValues></field>
-        </fields>
-      </register>
-    </registers>
-  </peripheral>
-
-      <peripheral>
-        <name>FPU</name>
-        <description>Floating point unit</description>
-        <groupName>FPU</groupName>
-        <baseAddress>0xE000EF34</baseAddress>
-        <addressBlock>
-          <offset>0x0</offset>
-          <size>0xC</size>
-          <usage>registers</usage>
-        </addressBlock>
-        <registers>
-          <register>
-            <name>FPCCR</name>
-            <displayName>FPCCR</displayName>
-            <description>Floating-point context control register</description>
-            <addressOffset>0x0</addressOffset>
-            <size>0x20</size>
-            <access>read-write</access>
-            <resetValue>0xC0000000</resetValue>
-            <fields>
-              <field>
-                <name>LSPACT</name>
-                <description>Lazy state preservation is active</description>
-                <bitOffset>0</bitOffset>
-                <bitWidth>1</bitWidth>
-              </field>
-              <field>
-                <name>USER</name>
-                <description>Privilege level was user when the stack frame was allocated</description>
-                <bitOffset>1</bitOffset>
-                <bitWidth>1</bitWidth>
-              </field>
-              <field>
-                <name>THREAD</name>
-                <description>Mode was Thread mode when the stack frame was allocated</description>
-                <bitOffset>3</bitOffset>
-                <bitWidth>1</bitWidth>
-              </field>
-              <field>
-                <name>HFRDY</name>
-                <description>HardFault could be set pending when the stack frame was allocated</description>
-                <bitOffset>4</bitOffset>
-                <bitWidth>1</bitWidth>
-              </field>
-              <field>
-                <name>MMRDY</name>
-                <description>MemManage could be set pending when the stack frame was allocated</description>
-                <bitOffset>5</bitOffset>
-                <bitWidth>1</bitWidth>
-              </field>
-              <field>
-                <name>BFRDY</name>
-                <description>BusFault could be set pending when the stack frame was allocated</description>
-                <bitOffset>6</bitOffset>
-                <bitWidth>1</bitWidth>
-              </field>
-              <field>
-                <name>MONRDY</name>
-                <description>DebugMonitor could be set pending when the stack frame was allocated</description>
-                <bitOffset>8</bitOffset>
-                <bitWidth>1</bitWidth>
-              </field>
-              <field>
-                <name>LSPEN</name>
-                <description>Enable automatic lazy state preservation</description>
-                <bitOffset>30</bitOffset>
-                <bitWidth>1</bitWidth>
-              </field>
-              <field>
-                <name>ASPEN</name>
-                <description>Enable automatic state preservation</description>
-                <bitOffset>31</bitOffset>
-                <bitWidth>1</bitWidth>
-              </field>
-            </fields>
-          </register>
-          <register>
-            <name>FPCAR</name>
-            <displayName>FPCAR</displayName>
-            <description>Floating-point context address register</description>
-            <addressOffset>0x4</addressOffset>
-            <size>0x20</size>
-            <access>read-write</access>
-            <resetValue>0x00000000</resetValue>
-            <fields>
-              <field>
-                <name>ADDRESS</name>
-                <description>Bits 31:3 of the address of the unpopulated floating-point register space</description>
-                <bitOffset>3</bitOffset>
-                <bitWidth>29</bitWidth>
-              </field>
-            </fields>
-          </register>
-          <register>
-            <name>FPDSCR</name>
-            <displayName>FPDSCR</displayName>
-            <description>Floating-point default status control register</description>
-            <addressOffset>0x8</addressOffset>
-            <size>0x20</size>
-            <access>read-write</access>
-            <resetValue>0x00000000</resetValue>
-            <fields>
-              <field>
-                <name>RMode</name>
-                <description>Default value for FPSCR.RMode</description>
-                <bitOffset>22</bitOffset>
-                <bitWidth>2</bitWidth>
-              </field>
-              <field>
-                <name>FZ</name>
-                <description>Default value for FPSCR.FZ</description>
-                <bitOffset>24</bitOffset>
-                <bitWidth>1</bitWidth>
-              </field>
-              <field>
-                <name>DN</name>
-                <description>Default value for FPSCR.DN</description>
-                <bitOffset>25</bitOffset>
-                <bitWidth>1</bitWidth>
-              </field>
-              <field>
-                <name>AHP</name>
-                <description>Default value for FPSCR.AHP</description>
-                <bitOffset>26</bitOffset>
-                <bitWidth>1</bitWidth>
-              </field>
-            </fields>
-          </register>
-        </registers>
-      </peripheral>
-      <peripheral>
-        <name>FPU_CPACR</name>
-        <description>Floating point unit CPACR</description>
-        <groupName>FPU</groupName>
-        <baseAddress>0xE000ED88</baseAddress>
-        <addressBlock>
-          <offset>0x0</offset>
-          <size>0x4</size>
-          <usage>registers</usage>
-        </addressBlock>
-        <registers>
-          <register>
-            <name>CPACR</name>
-            <displayName>CPACR</displayName>
-            <description>Coprocessor access control register</description>
-            <addressOffset>0x0</addressOffset>
-            <size>0x20</size>
-            <access>read-write</access>
-            <resetValue>0x00000000</resetValue>
-            <fields>
-              <field>
-                <name>CP</name>
-                <description>Access privileges for coprocessors 10 and 11</description>
-                <bitOffset>20</bitOffset>
-                <bitWidth>4</bitWidth>
-              </field>
-            </fields>
-          </register>
-        </registers>
-      </peripheral>
+    <peripheral>
+      <name>SCB</name>
+      <description>System control block</description>
+      <groupName>SCB</groupName>
+      <baseAddress>0xE000ED00</baseAddress>
+      <addressBlock>
+        <offset>0x0</offset>
+        <size>0x40</size>
+        <usage>registers</usage>
+      </addressBlock>
+      <registers>
+        <register>
+          <name>CPUID</name>
+          <description>CPUID base register</description>
+          <addressOffset>0x00</addressOffset>
+          <size>32</size>
+          <resetValue>0x410FC241</resetValue>
+          <fields>
+            <field>
+              <name>Revision</name>
+              <description>Patch release</description>
+              <bitOffset>0</bitOffset>
+              <bitWidth>4</bitWidth>
+              <access>read-only</access>
+            </field>
+            <field>
+              <name>PartNo</name>
+              <description>Part number</description>
+              <bitOffset>4</bitOffset>
+              <bitWidth>12</bitWidth>
+              <access>read-only</access>
+            </field>
+            <field>
+              <name>Constant</name>
+              <description>Reads as 0xF</description>
+              <bitOffset>16</bitOffset>
+              <bitWidth>4</bitWidth>
+              <access>read-only</access>
+            </field>
+            <field>
+              <name>Variant</name>
+              <description>Revision number</description>
+              <bitOffset>20</bitOffset>
+              <bitWidth>4</bitWidth>
+              <access>read-only</access>
+            </field>
+            <field>
+              <name>Implementer</name>
+              <description>0x41 is Arm</description>
+              <bitOffset>24</bitOffset>
+              <bitWidth>8</bitWidth>
+              <access>read-only</access>
+            </field>
+          </fields>
+        </register>
+        <register>
+          <name>ICSR</name>
+          <description>Interrupt control and state register</description>
+          <addressOffset>0x04</addressOffset>
+          <size>32</size>
+          <resetValue>0x00000000</resetValue>
+          <fields>
+            <field>
+              <name>VECTACTIVE</name>
+              <description>Active exception number</description>
+              <bitOffset>0</bitOffset>
+              <bitWidth>9</bitWidth>
+              <access>read-only</access>
+            </field>
+            <field>
+              <name>RETTOBASE</name>
+              <description>No preempted active exceptions</description>
+              <bitOffset>11</bitOffset>
+              <bitWidth>1</bitWidth>
+              <access>read-only</access>
+            </field>
+            <field>
+              <name>VECTPENDING</name>
+              <description>Highest priority pending exception</description>
+              <bitOffset>12</bitOffset>
+              <bitWidth>7</bitWidth>
+              <access>read-only</access>
+            </field>
+            <field>
+              <name>ISRPENDING</name>
+              <description>Interrupt pending</description>
+              <bitOffset>22</bitOffset>
+              <bitWidth>1</bitWidth>
+              <access>read-only</access>
+            </field>
+            <field>
+              <name>PENDSTCLR</name>
+              <description>Clear pending SysTick</description>
+              <bitOffset>25</bitOffset>
+              <bitWidth>1</bitWidth>
+              <access>write-only</access>
+            </field>
+            <field>
+              <name>PENDSTSET</name>
+              <description>Set pending SysTick</description>
+              <bitOffset>26</bitOffset>
+              <bitWidth>1</bitWidth>
+              <access>read-write</access>
+            </field>
+            <field>
+              <name>PENDSVCLR</name>
+              <description>Clear pending PendSV</description>
+              <bitOffset>27</bitOffset>
+              <bitWidth>1</bitWidth>
+              <access>write-only</access>
+            </field>
+            <field>
+              <name>PENDSVSET</name>
+              <description>Set pending PendSV</description>
+              <bitOffset>28</bitOffset>
+              <bitWidth>1</bitWidth>
+              <access>read-write</access>
+            </field>
+            <field>
+              <name>NMIPENDSET</name>
+              <description>Set pending NMI</description>
+              <bitOffset>31</bitOffset>
+              <bitWidth>1</bitWidth>
+              <access>read-write</access>
+            </field>
+          </fields>
+        </register>
+        <register>
+          <name>VTOR</name>
+          <description>Vector table offset register</description>
+          <addressOffset>0x08</addressOffset>
+          <size>32</size>
+          <resetValue>0x00000000</resetValue>
+          <fields>
+            <field>
+              <name>TBLOFF</name>
+              <description>Vector table base offset, bits 29:9</description>
+              <bitOffset>9</bitOffset>
+              <bitWidth>21</bitWidth>
+              <access>read-write</access>
+            </field>
+          </fields>
+        </register>
+        <register>
+          <name>AIRCR</name>
+          <description>Application interrupt and reset control register</description>
+          <addressOffset>0x0C</addressOffset>
+          <size>32</size>
+          <resetValue>0xFA050000</resetValue>
+          <fields>
+            <field>
+              <name>VECTRESET</name>
+              <description>Reserved for debug, write 0</description>
+              <bitOffset>0</bitOffset>
+              <bitWidth>1</bitWidth>
+              <access>write-only</access>
+            </field>
+            <field>
+              <name>VECTCLRACTIVE</name>
+              <description>Reserved for debug, write 0</description>
+              <bitOffset>1</bitOffset>
+              <bitWidth>1</bitWidth>
+              <access>write-only</access>
+            </field>
+            <field>
+              <name>SYSRESETREQ</name>
+              <description>Request a system reset</description>
+              <bitOffset>2</bitOffset>
+              <bitWidth>1</bitWidth>
+              <access>write-only</access>
+            </field>
+            <field>
+              <name>PRIGROUP</name>
+              <description>Priority grouping</description>
+              <bitOffset>8</bitOffset>
+              <bitWidth>3</bitWidth>
+              <access>read-write</access>
+            </field>
+            <field>
+              <name>ENDIANESS</name>
+              <description>0 is little endian</description>
+              <bitOffset>15</bitOffset>
+              <bitWidth>1</bitWidth>
+              <access>read-only</access>
+            </field>
+            <field>
+              <name>VECTKEY</name>
+              <description>Write 0x5FA, reads 0xFA05</description>
+              <bitOffset>16</bitOffset>
+              <bitWidth>16</bitWidth>
+              <access>read-write</access>
+            </field>
+          </fields>
+        </register>
+        <register>
+          <name>SCR</name>
+          <description>System control register</description>
+          <addressOffset>0x10</addressOffset>
+          <size>32</size>
+          <resetValue>0x00000000</resetValue>
+          <fields>
+            <field>
+              <name>SLEEPONEXIT</name>
+              <description>Sleep on return to thread mode</description>
+              <bitOffset>1</bitOffset>
+              <bitWidth>1</bitWidth>
+              <access>read-write</access>
+            </field>
+            <field>
+              <name>SLEEPDEEP</name>
+              <description>Use deep sleep</description>
+              <bitOffset>2</bitOffset>
+              <bitWidth>1</bitWidth>
+              <access>read-write</access>
+            </field>
+            <field>
+              <name>SEVONPEND</name>
+              <description>Wake from WFE on any pending interrupt</description>
+              <bitOffset>4</bitOffset>
+              <bitWidth>1</bitWidth>
+              <access>read-write</access>
+            </field>
+          </fields>
+        </register>
+        <register>
+          <name>CCR</name>
+          <description>Configuration and control register</description>
+          <addressOffset>0x14</addressOffset>
+          <size>32</size>
+          <resetValue>0x00000200</resetValue>
+          <fields>
+            <field>
+              <name>NONBASETHRDENA</name>
+              <description>Enter thread mode from any level</description>
+              <bitOffset>0</bitOffset>
+              <bitWidth>1</bitWidth>
+              <access>read-write</access>
+            </field>
+            <field>
+              <name>USERSETMPEND</name>
+              <description>Unprivileged STIR access</description>
+              <bitOffset>1</bitOffset>
+              <bitWidth>1</bitWidth>
+              <access>read-write</access>
+            </field>
+            <field>
+              <name>UNALIGN_TRP</name>
+              <description>Trap unaligned access</description>
+              <bitOffset>3</bitOffset>
+              <bitWidth>1</bitWidth>
+              <access>read-write</access>
+            </field>
+            <field>
+              <name>DIV_0_TRP</name>
+              <description>Trap divide by zero</description>
+              <bitOffset>4</bitOffset>
+              <bitWidth>1</bitWidth>
+              <access>read-write</access>
+            </field>
+            <field>
+              <name>BFHFNMIGN</name>
+              <description>Ignore bus faults at priority -1 and -2</description>
+              <bitOffset>8</bitOffset>
+              <bitWidth>1</bitWidth>
+              <access>read-write</access>
+            </field>
+            <field>
+              <name>STKALIGN</name>
+              <description>8 byte stack alignment</description>
+              <bitOffset>9</bitOffset>
+              <bitWidth>1</bitWidth>
+              <access>read-write</access>
+            </field>
+          </fields>
+        </register>
+        <register>
+          <name>SHPR1</name>
+          <description>System handler priority register 1</description>
+          <addressOffset>0x18</addressOffset>
+          <size>32</size>
+          <resetValue>0x00000000</resetValue>
+          <fields>
+            <field>
+              <name>PRI_4</name>
+              <description>MemManage priority</description>
+              <bitOffset>0</bitOffset>
+              <bitWidth>8</bitWidth>
+              <access>read-write</access>
+            </field>
+            <field>
+              <name>PRI_5</name>
+              <description>BusFault priority</description>
+              <bitOffset>8</bitOffset>
+              <bitWidth>8</bitWidth>
+              <access>read-write</access>
+            </field>
+            <field>
+              <name>PRI_6</name>
+              <description>UsageFault priority</description>
+              <bitOffset>16</bitOffset>
+              <bitWidth>8</bitWidth>
+              <access>read-write</access>
+            </field>
+          </fields>
+        </register>
+        <register>
+          <name>SHPR2</name>
+          <description>System handler priority register 2</description>
+          <addressOffset>0x1C</addressOffset>
+          <size>32</size>
+          <resetValue>0x00000000</resetValue>
+          <fields>
+            <field>
+              <name>PRI_11</name>
+              <description>SVCall priority</description>
+              <bitOffset>24</bitOffset>
+              <bitWidth>8</bitWidth>
+              <access>read-write</access>
+            </field>
+          </fields>
+        </register>
+        <register>
+          <name>SHPR3</name>
+          <description>System handler priority register 3</description>
+          <addressOffset>0x20</addressOffset>
+          <size>32</size>
+          <resetValue>0x00000000</resetValue>
+          <fields>
+            <field>
+              <name>PRI_14</name>
+              <description>PendSV priority</description>
+              <bitOffset>16</bitOffset>
+              <bitWidth>8</bitWidth>
+              <access>read-write</access>
+            </field>
+            <field>
+              <name>PRI_15</name>
+              <description>SysTick priority</description>
+              <bitOffset>24</bitOffset>
+              <bitWidth>8</bitWidth>
+              <access>read-write</access>
+            </field>
+          </fields>
+        </register>
+        <register>
+          <name>SHCSR</name>
+          <description>System handler control and state register</description>
+          <addressOffset>0x24</addressOffset>
+          <size>32</size>
+          <resetValue>0x00000000</resetValue>
+          <fields>
+            <field>
+              <name>MEMFAULTACT</name>
+              <description>MemManage active</description>
+              <bitOffset>0</bitOffset>
+              <bitWidth>1</bitWidth>
+              <access>read-write</access>
+            </field>
+            <field>
+              <name>BUSFAULTACT</name>
+              <description>BusFault active</description>
+              <bitOffset>1</bitOffset>
+              <bitWidth>1</bitWidth>
+              <access>read-write</access>
+            </field>
+            <field>
+              <name>USGFAULTACT</name>
+              <description>UsageFault active</description>
+              <bitOffset>3</bitOffset>
+              <bitWidth>1</bitWidth>
+              <access>read-write</access>
+            </field>
+            <field>
+              <name>SVCALLACT</name>
+              <description>SVCall active</description>
+              <bitOffset>7</bitOffset>
+              <bitWidth>1</bitWidth>
+              <access>read-write</access>
+            </field>
+            <field>
+              <name>MONITORACT</name>
+              <description>DebugMonitor active</description>
+              <bitOffset>8</bitOffset>
+              <bitWidth>1</bitWidth>
+              <access>read-write</access>
+            </field>
+            <field>
+              <name>PENDSVACT</name>
+              <description>PendSV active</description>
+              <bitOffset>10</bitOffset>
+              <bitWidth>1</bitWidth>
+              <access>read-write</access>
+            </field>
+            <field>
+              <name>SYSTICKACT</name>
+              <description>SysTick active</description>
+              <bitOffset>11</bitOffset>
+              <bitWidth>1</bitWidth>
+              <access>read-write</access>
+            </field>
+            <field>
+              <name>USGFAULTPENDED</name>
+              <description>UsageFault pending</description>
+              <bitOffset>12</bitOffset>
+              <bitWidth>1</bitWidth>
+              <access>read-write</access>
+            </field>
+            <field>
+              <name>MEMFAULTPENDED</name>
+              <description>MemManage pending</description>
+              <bitOffset>13</bitOffset>
+              <bitWidth>1</bitWidth>
+              <access>read-write</access>
+            </field>
+            <field>
+              <name>BUSFAULTPENDED</name>
+              <description>BusFault pending</description>
+              <bitOffset>14</bitOffset>
+              <bitWidth>1</bitWidth>
+              <access>read-write</access>
+            </field>
+            <field>
+              <name>SVCALLPENDED</name>
+              <description>SVCall pending</description>
+              <bitOffset>15</bitOffset>
+              <bitWidth>1</bitWidth>
+              <access>read-write</access>
+            </field>
+            <field>
+              <name>MEMFAULTENA</name>
+              <description>Enable MemManage</description>
+              <bitOffset>16</bitOffset>
+              <bitWidth>1</bitWidth>
+              <access>read-write</access>
+            </field>
+            <field>
+              <name>BUSFAULTENA</name>
+              <description>Enable BusFault</description>
+              <bitOffset>17</bitOffset>
+              <bitWidth>1</bitWidth>
+              <access>read-write</access>
+            </field>
+            <field>
+              <name>USGFAULTENA</name>
+              <description>Enable UsageFault</description>
+              <bitOffset>18</bitOffset>
+              <bitWidth>1</bitWidth>
+              <access>read-write</access>
+            </field>
+          </fields>
+        </register>
+        <register>
+          <name>CFSR</name>
+          <description>Configurable fault status register (MMFSR, BFSR, UFSR)</description>
+          <addressOffset>0x28</addressOffset>
+          <size>32</size>
+          <resetValue>0x00000000</resetValue>
+          <fields>
+            <field>
+              <name>IACCVIOL</name>
+              <description>Instruction access violation</description>
+              <bitOffset>0</bitOffset>
+              <bitWidth>1</bitWidth>
+              <access>read-write</access>
+              <modifiedWriteValues>oneToClear</modifiedWriteValues>
+            </field>
+            <field>
+              <name>DACCVIOL</name>
+              <description>Data access violation</description>
+              <bitOffset>1</bitOffset>
+              <bitWidth>1</bitWidth>
+              <access>read-write</access>
+              <modifiedWriteValues>oneToClear</modifiedWriteValues>
+            </field>
+            <field>
+              <name>MUNSTKERR</name>
+              <description>MemManage on unstacking</description>
+              <bitOffset>3</bitOffset>
+              <bitWidth>1</bitWidth>
+              <access>read-write</access>
+              <modifiedWriteValues>oneToClear</modifiedWriteValues>
+            </field>
+            <field>
+              <name>MSTKERR</name>
+              <description>MemManage on stacking</description>
+              <bitOffset>4</bitOffset>
+              <bitWidth>1</bitWidth>
+              <access>read-write</access>
+              <modifiedWriteValues>oneToClear</modifiedWriteValues>
+            </field>
+            <field>
+              <name>MLSPERR</name>
+              <description>MemManage on lazy FP save</description>
+              <bitOffset>5</bitOffset>
+              <bitWidth>1</bitWidth>
+              <access>read-write</access>
+              <modifiedWriteValues>oneToClear</modifiedWriteValues>
+            </field>
+            <field>
+              <name>MMARVALID</name>
+              <description>MMFAR holds the address</description>
+              <bitOffset>7</bitOffset>
+              <bitWidth>1</bitWidth>
+              <access>read-write</access>
+              <modifiedWriteValues>oneToClear</modifiedWriteValues>
+            </field>
+            <field>
+              <name>IBUSERR</name>
+              <description>Instruction bus error</description>
+              <bitOffset>8</bitOffset>
+              <bitWidth>1</bitWidth>
+              <access>read-write</access>
+              <modifiedWriteValues>oneToClear</modifiedWriteValues>
+            </field>
+            <field>
+              <name>PRECISERR</name>
+              <description>Precise data bus error</description>
+              <bitOffset>9</bitOffset>
+              <bitWidth>1</bitWidth>
+              <access>read-write</access>
+              <modifiedWriteValues>oneToClear</modifiedWriteValues>
+            </field>
+            <field>
+              <name>IMPRECISERR</name>
+              <description>Imprecise data bus error</description>
+              <bitOffset>10</bitOffset>
+              <bitWidth>1</bitWidth>
+              <access>read-write</access>
+              <modifiedWriteValues>oneToClear</modifiedWriteValues>
+            </field>
+            <field>
+              <name>UNSTKERR</name>
+              <description>BusFault on unstacking</description>
+              <bitOffset>11</bitOffset>
+              <bitWidth>1</bitWidth>
+              <access>read-write</access>
+              <modifiedWriteValues>oneToClear</modifiedWriteValues>
+            </field>
+            <field>
+              <name>STKERR</name>
+              <description>BusFault on stacking</description>
+              <bitOffset>12</bitOffset>
+              <bitWidth>1</bitWidth>
+              <access>read-write</access>
+              <modifiedWriteValues>oneToClear</modifiedWriteValues>
+            </field>
+            <field>
+              <name>LSPERR</name>
+              <description>BusFault on lazy FP save</description>
+              <bitOffset>13</bitOffset>
+              <bitWidth>1</bitWidth>
+              <access>read-write</access>
+              <modifiedWriteValues>oneToClear</modifiedWriteValues>
+            </field>
+            <field>
+              <name>BFARVALID</name>
+              <description>BFAR holds the address</description>
+              <bitOffset>15</bitOffset>
+              <bitWidth>1</bitWidth>
+              <access>read-write</access>
+              <modifiedWriteValues>oneToClear</modifiedWriteValues>
+            </field>
+            <field>
+              <name>UNDEFINSTR</name>
+              <description>Undefined instruction</description>
+              <bitOffset>16</bitOffset>
+              <bitWidth>1</bitWidth>
+              <access>read-write</access>
+              <modifiedWriteValues>oneToClear</modifiedWriteValues>
+            </field>
+            <field>
+              <name>INVSTATE</name>
+              <description>Invalid EPSR use</description>
+              <bitOffset>17</bitOffset>
+              <bitWidth>1</bitWidth>
+              <access>read-write</access>
+              <modifiedWriteValues>oneToClear</modifiedWriteValues>
+            </field>
+            <field>
+              <name>INVPC</name>
+              <description>Invalid EXC_RETURN</description>
+              <bitOffset>18</bitOffset>
+              <bitWidth>1</bitWidth>
+              <access>read-write</access>
+              <modifiedWriteValues>oneToClear</modifiedWriteValues>
+            </field>
+            <field>
+              <name>NOCP</name>
+              <description>Coprocessor not available</description>
+              <bitOffset>19</bitOffset>
+              <bitWidth>1</bitWidth>
+              <access>read-write</access>
+              <modifiedWriteValues>oneToClear</modifiedWriteValues>
+            </field>
+            <field>
+              <name>UNALIGNED</name>
+              <description>Unaligned access</description>
+              <bitOffset>24</bitOffset>
+              <bitWidth>1</bitWidth>
+              <access>read-write</access>
+              <modifiedWriteValues>oneToClear</modifiedWriteValues>
+            </field>
+            <field>
+              <name>DIVBYZERO</name>
+              <description>Divide by zero</description>
+              <bitOffset>25</bitOffset>
+              <bitWidth>1</bitWidth>
+              <access>read-write</access>
+              <modifiedWriteValues>oneToClear</modifiedWriteValues>
+            </field>
+          </fields>
+        </register>
+        <register>
+          <name>HFSR</name>
+          <description>HardFault status register</description>
+          <addressOffset>0x2C</addressOffset>
+          <size>32</size>
+          <resetValue>0x00000000</resetValue>
+          <fields>
+            <field>
+              <name>VECTTBL</name>
+              <description>Bus fault reading the vector table</description>
+              <bitOffset>1</bitOffset>
+              <bitWidth>1</bitWidth>
+              <access>read-write</access>
+              <modifiedWriteValues>oneToClear</modifiedWriteValues>
+            </field>
+            <field>
+              <name>FORCED</name>
+              <description>Escalated fault</description>
+              <bitOffset>30</bitOffset>
+              <bitWidth>1</bitWidth>
+              <access>read-write</access>
+              <modifiedWriteValues>oneToClear</modifiedWriteValues>
+            </field>
+            <field>
+              <name>DEBUG_VT</name>
+              <description>Reserved for debug, write 0</description>
+              <bitOffset>31</bitOffset>
+              <bitWidth>1</bitWidth>
+              <access>read-write</access>
+              <modifiedWriteValues>oneToClear</modifiedWriteValues>
+            </field>
+          </fields>
+        </register>
+        <register>
+          <name>MMFAR</name>
+          <description>MemManage fault address register</description>
+          <addressOffset>0x34</addressOffset>
+          <size>32</size>
+          <fields>
+            <field>
+              <name>MMFAR</name>
+              <description>Fault address</description>
+              <bitOffset>0</bitOffset>
+              <bitWidth>32</bitWidth>
+              <access>read-write</access>
+            </field>
+          </fields>
+        </register>
+        <register>
+          <name>BFAR</name>
+          <description>BusFault address register</description>
+          <addressOffset>0x38</addressOffset>
+          <size>32</size>
+          <fields>
+            <field>
+              <name>BFAR</name>
+              <description>Fault address</description>
+              <bitOffset>0</bitOffset>
+              <bitWidth>32</bitWidth>
+              <access>read-write</access>
+            </field>
+          </fields>
+        </register>
+        <register>
+          <name>AFSR</name>
+          <description>Auxiliary fault status register</description>
+          <addressOffset>0x3C</addressOffset>
+          <size>32</size>
+          <fields>
+            <field>
+              <name>IMPDEF</name>
+              <description>Implementation defined</description>
+              <bitOffset>0</bitOffset>
+              <bitWidth>32</bitWidth>
+              <access>read-write</access>
+              <modifiedWriteValues>oneToClear</modifiedWriteValues>
+            </field>
+          </fields>
+        </register>
+      </registers>
+    </peripheral>
+    <peripheral>
+      <name>FPU</name>
+      <description>Floating point unit</description>
+      <groupName>FPU</groupName>
+      <baseAddress>0xE000EF34</baseAddress>
+      <addressBlock>
+        <offset>0x0</offset>
+        <size>0xC</size>
+        <usage>registers</usage>
+      </addressBlock>
+      <registers>
+        <register>
+          <name>FPCCR</name>
+          <displayName>FPCCR</displayName>
+          <description>Floating-point context control register</description>
+          <addressOffset>0x0</addressOffset>
+          <size>0x20</size>
+          <access>read-write</access>
+          <resetValue>0xC0000000</resetValue>
+          <fields>
+            <field>
+              <name>LSPACT</name>
+              <description>Lazy state preservation is active</description>
+              <bitOffset>0</bitOffset>
+              <bitWidth>1</bitWidth>
+            </field>
+            <field>
+              <name>USER</name>
+              <description>Privilege level was user when the stack frame was allocated</description>
+              <bitOffset>1</bitOffset>
+              <bitWidth>1</bitWidth>
+            </field>
+            <field>
+              <name>THREAD</name>
+              <description>Mode was Thread mode when the stack frame was allocated</description>
+              <bitOffset>3</bitOffset>
+              <bitWidth>1</bitWidth>
+            </field>
+            <field>
+              <name>HFRDY</name>
+              <description>HardFault could be set pending when the stack frame was allocated</description>
+              <bitOffset>4</bitOffset>
+              <bitWidth>1</bitWidth>
+            </field>
+            <field>
+              <name>MMRDY</name>
+              <description>MemManage could be set pending when the stack frame was allocated</description>
+              <bitOffset>5</bitOffset>
+              <bitWidth>1</bitWidth>
+            </field>
+            <field>
+              <name>BFRDY</name>
+              <description>BusFault could be set pending when the stack frame was allocated</description>
+              <bitOffset>6</bitOffset>
+              <bitWidth>1</bitWidth>
+            </field>
+            <field>
+              <name>MONRDY</name>
+              <description>DebugMonitor could be set pending when the stack frame was allocated</description>
+              <bitOffset>8</bitOffset>
+              <bitWidth>1</bitWidth>
+            </field>
+            <field>
+              <name>LSPEN</name>
+              <description>Enable automatic lazy state preservation</description>
+              <bitOffset>30</bitOffset>
+              <bitWidth>1</bitWidth>
+            </field>
+            <field>
+              <name>ASPEN</name>
+              <description>Enable automatic state preservation</description>
+              <bitOffset>31</bitOffset>
+              <bitWidth>1</bitWidth>
+            </field>
+          </fields>
+        </register>
+        <register>
+          <name>FPCAR</name>
+          <displayName>FPCAR</displayName>
+          <description>Floating-point context address register</description>
+          <addressOffset>0x4</addressOffset>
+          <size>0x20</size>
+          <access>read-write</access>
+          <resetValue>0x00000000</resetValue>
+          <fields>
+            <field>
+              <name>ADDRESS</name>
+              <description>Bits 31:3 of the address of the unpopulated floating-point register space</description>
+              <bitOffset>3</bitOffset>
+              <bitWidth>29</bitWidth>
+            </field>
+          </fields>
+        </register>
+        <register>
+          <name>FPDSCR</name>
+          <displayName>FPDSCR</displayName>
+          <description>Floating-point default status control register</description>
+          <addressOffset>0x8</addressOffset>
+          <size>0x20</size>
+          <access>read-write</access>
+          <resetValue>0x00000000</resetValue>
+          <fields>
+            <field>
+              <name>RMode</name>
+              <description>Default value for FPSCR.RMode</description>
+              <bitOffset>22</bitOffset>
+              <bitWidth>2</bitWidth>
+            </field>
+            <field>
+              <name>FZ</name>
+              <description>Default value for FPSCR.FZ</description>
+              <bitOffset>24</bitOffset>
+              <bitWidth>1</bitWidth>
+            </field>
+            <field>
+              <name>DN</name>
+              <description>Default value for FPSCR.DN</description>
+              <bitOffset>25</bitOffset>
+              <bitWidth>1</bitWidth>
+            </field>
+            <field>
+              <name>AHP</name>
+              <description>Default value for FPSCR.AHP</description>
+              <bitOffset>26</bitOffset>
+              <bitWidth>1</bitWidth>
+            </field>
+          </fields>
+        </register>
+      </registers>
+    </peripheral>
+    <peripheral>
+      <name>FPU_CPACR</name>
+      <description>Floating point unit CPACR</description>
+      <groupName>FPU</groupName>
+      <baseAddress>0xE000ED88</baseAddress>
+      <addressBlock>
+        <offset>0x0</offset>
+        <size>0x4</size>
+        <usage>registers</usage>
+      </addressBlock>
+      <registers>
+        <register>
+          <name>CPACR</name>
+          <displayName>CPACR</displayName>
+          <description>Coprocessor access control register</description>
+          <addressOffset>0x0</addressOffset>
+          <size>0x20</size>
+          <access>read-write</access>
+          <resetValue>0x00000000</resetValue>
+          <fields>
+            <field>
+              <name>CP</name>
+              <description>Access privileges for coprocessors 10 and 11</description>
+              <bitOffset>20</bitOffset>
+              <bitWidth>4</bitWidth>
+            </field>
+          </fields>
+        </register>
+      </registers>
+    </peripheral>
     <peripheral>
       <name>RNG</name>
       <description>Random number generator</description>
@@ -2290,7 +2763,7 @@ xs:noNamespaceSchemaLocation="CMSIS-SVD_Schema_1_1.xsd">
               <bitOffset>16</bitOffset>
               <bitWidth>4</bitWidth>
             </field>
-			<field>
+            <field>
               <name>DATAST</name>
               <description>DATAST</description>
               <bitOffset>8</bitOffset>
@@ -2331,7 +2804,7 @@ xs:noNamespaceSchemaLocation="CMSIS-SVD_Schema_1_1.xsd">
               <description>BUSTURN</description>
               <bitOffset>16</bitOffset>
               <bitWidth>4</bitWidth>
-            </field> 
+            </field>
             <field>
               <name>DATAST</name>
               <description>DATAST</description>
@@ -2374,7 +2847,7 @@ xs:noNamespaceSchemaLocation="CMSIS-SVD_Schema_1_1.xsd">
               <description>BUSTURN</description>
               <bitOffset>16</bitOffset>
               <bitWidth>4</bitWidth>
-            </field> 
+            </field>
             <field>
               <name>DATAST</name>
               <description>DATAST</description>
@@ -2417,7 +2890,7 @@ xs:noNamespaceSchemaLocation="CMSIS-SVD_Schema_1_1.xsd">
               <description>BUSTURN</description>
               <bitOffset>16</bitOffset>
               <bitWidth>4</bitWidth>
-            </field> 
+            </field>
             <field>
               <name>DATAST</name>
               <description>DATAST</description>
@@ -6748,7 +7221,7 @@ xs:noNamespaceSchemaLocation="CMSIS-SVD_Schema_1_1.xsd">
               <bitOffset>21</bitOffset>
               <bitWidth>1</bitWidth>
             </field>
-			<field>
+            <field>
               <name>CCMDATARAMEN</name>
               <description>CCM data RAM clock enable</description>
               <bitOffset>20</bitOffset>
@@ -18334,8 +18807,7 @@ xs:noNamespaceSchemaLocation="CMSIS-SVD_Schema_1_1.xsd">
             </field>
           </fields>
         </register>
-
-         <register>
+        <register>
           <name>RCR</name>
           <displayName>RCR</displayName>
           <description>repetition counter register</description>
@@ -18352,9 +18824,6 @@ xs:noNamespaceSchemaLocation="CMSIS-SVD_Schema_1_1.xsd">
             </field>
           </fields>
         </register>
-
-        
-
         <register>
           <name>CCR1</name>
           <displayName>CCR1</displayName>
@@ -18423,8 +18892,7 @@ xs:noNamespaceSchemaLocation="CMSIS-SVD_Schema_1_1.xsd">
             </field>
           </fields>
         </register>
-
-                <register>
+        <register>
           <name>BDTR</name>
           <displayName>BDTR</displayName>
           <description>break and dead-time register</description>
@@ -18485,8 +18953,6 @@ xs:noNamespaceSchemaLocation="CMSIS-SVD_Schema_1_1.xsd">
             </field>
           </fields>
         </register>
-
-
         <register>
           <name>DCR</name>
           <displayName>DCR</displayName>
@@ -18528,7 +18994,6 @@ xs:noNamespaceSchemaLocation="CMSIS-SVD_Schema_1_1.xsd">
             </field>
           </fields>
         </register>
-        
       </registers>
     </peripheral>
     <peripheral derivedFrom="TIM1">
@@ -46154,7 +46619,7 @@ xs:noNamespaceSchemaLocation="CMSIS-SVD_Schema_1_1.xsd">
               <bitOffset>0</bitOffset>
               <bitWidth>16</bitWidth>
             </field>
-			<field>
+            <field>
               <name>RLDCTRL</name>
               <description>Reload control</description>
               <bitOffset>16</bitOffset>
@@ -47235,7 +47700,7 @@ xs:noNamespaceSchemaLocation="CMSIS-SVD_Schema_1_1.xsd">
             </field>
           </fields>
         </register>
-		<register>
+        <register>
           <name>OTG_HS_HCCHAR12</name>
           <displayName>OTG_HS_HCCHAR12</displayName>
           <description>OTG_HS host channel-12 characteristics
@@ -47308,7 +47773,7 @@ xs:noNamespaceSchemaLocation="CMSIS-SVD_Schema_1_1.xsd">
             </field>
           </fields>
         </register>
-		<register>
+        <register>
           <name>OTG_HS_HCCHAR13</name>
           <displayName>OTG_HS_HCCHAR13</displayName>
           <description>OTG_HS host channel-13 characteristics
@@ -47381,7 +47846,7 @@ xs:noNamespaceSchemaLocation="CMSIS-SVD_Schema_1_1.xsd">
             </field>
           </fields>
         </register>
-		<register>
+        <register>
           <name>OTG_HS_HCCHAR14</name>
           <displayName>OTG_HS_HCCHAR14</displayName>
           <description>OTG_HS host channel-14 characteristics
@@ -47454,7 +47919,7 @@ xs:noNamespaceSchemaLocation="CMSIS-SVD_Schema_1_1.xsd">
             </field>
           </fields>
         </register>
-		<register>
+        <register>
           <name>OTG_HS_HCCHAR15</name>
           <displayName>OTG_HS_HCCHAR15</displayName>
           <description>OTG_HS host channel-15 characteristics
@@ -48030,8 +48495,8 @@ xs:noNamespaceSchemaLocation="CMSIS-SVD_Schema_1_1.xsd">
               <bitWidth>1</bitWidth>
             </field>
           </fields>
-        </register>		
-		<register>
+        </register>
+        <register>
           <name>OTG_HS_HCSPLT12</name>
           <displayName>OTG_HS_HCSPLT12</displayName>
           <description>OTG_HS host channel-12 split control
@@ -48073,7 +48538,7 @@ xs:noNamespaceSchemaLocation="CMSIS-SVD_Schema_1_1.xsd">
             </field>
           </fields>
         </register>
-		<register>
+        <register>
           <name>OTG_HS_HCSPLT13</name>
           <displayName>OTG_HS_HCSPLT13</displayName>
           <description>OTG_HS host channel-13 split control
@@ -48115,7 +48580,7 @@ xs:noNamespaceSchemaLocation="CMSIS-SVD_Schema_1_1.xsd">
             </field>
           </fields>
         </register>
-		<register>
+        <register>
           <name>OTG_HS_HCSPLT14</name>
           <displayName>OTG_HS_HCSPLT14</displayName>
           <description>OTG_HS host channel-14 split control
@@ -48157,7 +48622,7 @@ xs:noNamespaceSchemaLocation="CMSIS-SVD_Schema_1_1.xsd">
             </field>
           </fields>
         </register>
-		<register>
+        <register>
           <name>OTG_HS_HCSPLT15</name>
           <displayName>OTG_HS_HCSPLT15</displayName>
           <description>OTG_HS host channel-15 split control
@@ -49170,7 +49635,7 @@ xs:noNamespaceSchemaLocation="CMSIS-SVD_Schema_1_1.xsd">
             </field>
           </fields>
         </register>
-		<register>
+        <register>
           <name>OTG_HS_HCINT12</name>
           <displayName>OTG_HS_HCINT12</displayName>
           <description>OTG_HS host channel-12 interrupt
@@ -49252,7 +49717,7 @@ xs:noNamespaceSchemaLocation="CMSIS-SVD_Schema_1_1.xsd">
             </field>
           </fields>
         </register>
-		<register>
+        <register>
           <name>OTG_HS_HCINT13</name>
           <displayName>OTG_HS_HCINT13</displayName>
           <description>OTG_HS host channel-13 interrupt
@@ -49334,7 +49799,7 @@ xs:noNamespaceSchemaLocation="CMSIS-SVD_Schema_1_1.xsd">
             </field>
           </fields>
         </register>
-		<register>
+        <register>
           <name>OTG_HS_HCINT14</name>
           <displayName>OTG_HS_HCINT14</displayName>
           <description>OTG_HS host channel-14 interrupt
@@ -49416,7 +49881,7 @@ xs:noNamespaceSchemaLocation="CMSIS-SVD_Schema_1_1.xsd">
             </field>
           </fields>
         </register>
-		<register>
+        <register>
           <name>OTG_HS_HCINT15</name>
           <displayName>OTG_HS_HCINT15</displayName>
           <description>OTG_HS host channel-15 interrupt
@@ -49497,7 +49962,7 @@ xs:noNamespaceSchemaLocation="CMSIS-SVD_Schema_1_1.xsd">
               <bitWidth>1</bitWidth>
             </field>
           </fields>
-        </register>		
+        </register>
         <register>
           <name>OTG_HS_HCINTMSK0</name>
           <displayName>OTG_HS_HCINTMSK0</displayName>
@@ -50482,7 +50947,7 @@ xs:noNamespaceSchemaLocation="CMSIS-SVD_Schema_1_1.xsd">
             </field>
           </fields>
         </register>
-		<register>
+        <register>
           <name>OTG_HS_HCINTMSK12</name>
           <displayName>OTG_HS_HCINTMSK12</displayName>
           <description>OTG_HS host channel-12 interrupt mask
@@ -50564,7 +51029,7 @@ xs:noNamespaceSchemaLocation="CMSIS-SVD_Schema_1_1.xsd">
             </field>
           </fields>
         </register>
-		<register>
+        <register>
           <name>OTG_HS_HCINTMSK13</name>
           <displayName>OTG_HS_HCINTMSK13</displayName>
           <description>OTG_HS host channel-13 interrupt mask
@@ -50646,7 +51111,7 @@ xs:noNamespaceSchemaLocation="CMSIS-SVD_Schema_1_1.xsd">
             </field>
           </fields>
         </register>
-		<register>
+        <register>
           <name>OTG_HS_HCINTMSK14</name>
           <displayName>OTG_HS_HCINTMSK14</displayName>
           <description>OTG_HS host channel-14 interrupt mask
@@ -50728,7 +51193,7 @@ xs:noNamespaceSchemaLocation="CMSIS-SVD_Schema_1_1.xsd">
             </field>
           </fields>
         </register>
-		<register>
+        <register>
           <name>OTG_HS_HCINTMSK15</name>
           <displayName>OTG_HS_HCINTMSK15</displayName>
           <description>OTG_HS host channel-15 interrupt mask
@@ -50809,7 +51274,7 @@ xs:noNamespaceSchemaLocation="CMSIS-SVD_Schema_1_1.xsd">
               <bitWidth>1</bitWidth>
             </field>
           </fields>
-        </register>		
+        </register>
         <register>
           <name>OTG_HS_HCTSIZ0</name>
           <displayName>OTG_HS_HCTSIZ0</displayName>
@@ -51169,8 +51634,8 @@ xs:noNamespaceSchemaLocation="CMSIS-SVD_Schema_1_1.xsd">
               <bitWidth>2</bitWidth>
             </field>
           </fields>
-        </register>		
-		<register>
+        </register>
+        <register>
           <name>OTG_HS_HCTSIZ12</name>
           <displayName>OTG_HS_HCTSIZ12</displayName>
           <description>OTG_HS host channel-12 transfer size
@@ -51200,7 +51665,7 @@ xs:noNamespaceSchemaLocation="CMSIS-SVD_Schema_1_1.xsd">
             </field>
           </fields>
         </register>
-		<register>
+        <register>
           <name>OTG_HS_HCTSIZ13</name>
           <displayName>OTG_HS_HCTSIZ13</displayName>
           <description>OTG_HS host channel-13 transfer size
@@ -51230,7 +51695,7 @@ xs:noNamespaceSchemaLocation="CMSIS-SVD_Schema_1_1.xsd">
             </field>
           </fields>
         </register>
-		<register>
+        <register>
           <name>OTG_HS_HCTSIZ14</name>
           <displayName>OTG_HS_HCTSIZ14</displayName>
           <description>OTG_HS host channel-14 transfer size
@@ -51260,7 +51725,7 @@ xs:noNamespaceSchemaLocation="CMSIS-SVD_Schema_1_1.xsd">
             </field>
           </fields>
         </register>
-		<register>
+        <register>
           <name>OTG_HS_HCTSIZ15</name>
           <displayName>OTG_HS_HCTSIZ15</displayName>
           <description>OTG_HS host channel-15 transfer size
@@ -51289,7 +51754,7 @@ xs:noNamespaceSchemaLocation="CMSIS-SVD_Schema_1_1.xsd">
               <bitWidth>2</bitWidth>
             </field>
           </fields>
-        </register>		
+        </register>
         <register>
           <name>OTG_HS_HCDMA0</name>
           <displayName>OTG_HS_HCDMA0</displayName>
@@ -51505,8 +51970,8 @@ xs:noNamespaceSchemaLocation="CMSIS-SVD_Schema_1_1.xsd">
               <bitWidth>32</bitWidth>
             </field>
           </fields>
-        </register>		
-		<register>
+        </register>
+        <register>
           <name>OTG_HS_HCDMA12</name>
           <displayName>OTG_HS_HCDMA12</displayName>
           <description>OTG_HS host channel-12 DMA address
@@ -51524,7 +51989,7 @@ xs:noNamespaceSchemaLocation="CMSIS-SVD_Schema_1_1.xsd">
             </field>
           </fields>
         </register>
-		<register>
+        <register>
           <name>OTG_HS_HCDMA13</name>
           <displayName>OTG_HS_HCDMA13</displayName>
           <description>OTG_HS host channel-13 DMA address
@@ -51542,7 +52007,7 @@ xs:noNamespaceSchemaLocation="CMSIS-SVD_Schema_1_1.xsd">
             </field>
           </fields>
         </register>
-		<register>
+        <register>
           <name>OTG_HS_HCDMA14</name>
           <displayName>OTG_HS_HCDMA14</displayName>
           <description>OTG_HS host channel-14 DMA address
@@ -51560,7 +52025,7 @@ xs:noNamespaceSchemaLocation="CMSIS-SVD_Schema_1_1.xsd">
             </field>
           </fields>
         </register>
-		<register>
+        <register>
           <name>OTG_HS_HCDMA15</name>
           <displayName>OTG_HS_HCDMA15</displayName>
           <description>OTG_HS host channel-15 DMA address
@@ -60517,4 +60982,3 @@ xs:noNamespaceSchemaLocation="CMSIS-SVD_Schema_1_1.xsd">
     </peripheral>
   </peripherals>
 </device>
-
